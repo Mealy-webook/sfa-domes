@@ -31,6 +31,7 @@
     { id: 'programs-3', kind: 'program', min: 3, pct: 25, from: '2026-11-01', to: '2026-12-31' },
   ];
   const r2 = x => Math.round(x * 100) / 100;
+  const vat = total => r2(total * 15 / 115);   // prices include 15% VAT
   const dayKey = at => { const d = new Date(at == null ? Date.now() : at); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fits = (o, kind, item) => o.kind === kind && (!o.sport || o.sport === item.sport) && (o.court == null || o.court === item.court) && (!o.program || o.program === item.program);
   const active = (kind, item, at) => { const k = dayKey(at); return W.SFA_OFFERS.filter(o => fits(o, kind, item || {}) && o.from <= k && k <= o.to).sort((a, b) => a.min - b.min); };
@@ -74,22 +75,42 @@
     const OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     const U1 = { court: 'time', game: 'player', program: 'subscription' };
     const up = (kind, nx) => tt(`Add ${nx.need === 1 ? '1 more ' + U1[kind] : '{n} more ' + U1[kind] + 's'} to ${nx.o.pct ? 'get {p}% off' : 'save {amount}'}`, { n: nx.need, p: nx.o.pct, amount: money(nx.o.upto) });
+    const U2 = { court: ['time', 'times'], game: ['player', 'players'], program: ['subscription', 'subscriptions'] };
+    const CPT = { court: 'Book {n} or more times', game: 'Book for {n} or more players', program: 'Book {n} or more subscriptions' };
+    const more = (kind, k) => tt(k === 1 ? `1 more ${U2[kind][0]}` : `{n} more ${U2[kind][1]}`, { n: k });
+    // the offers box opens and closes (Ahmed, 2026-12-02: "contained, collapsed and expanded"); closed at first, and it
+    // stays as the person left it while the page re-renders
+    const OPEN = {};
+    document.addEventListener('toggle', e => { const d = e.target; if (d && d.matches && d.matches('details.of--box')) OPEN[d.dataset.ofKind] = d.open; }, true);
     W.SFA_OFFER_UI = {
-      // every offer running for this court / game / program; the one that applies to n tickets is marked, with a nudge
-      // to the next one. unit = the price of one ticket; note = a line under the list (e.g. "applied at checkout")
+      // E · coupons (Ahmed, 2026-12-02 picked D + E): every offer running for this court / game / program as a coupon; the one
+      // that applies to n tickets is filled orange with the saving, the others say how many more it takes. The nudge to the next
+      // offer lives in the summary (nudge() below). unit = the price of one ticket; note = a line under the coupons
       block(kind, item, n, unit, note, base){   // base: what the n tickets cost, when not n × unit (free first games)
         const list = active(kind, item); if (!list.length) return '';
-        const on = n ? best(kind, item, n, base == null ? unit * n : base) : null, nx = n ? next(kind, item, n, unit) : null;   // the nudge once something is picked
-        return `<section class="of" aria-label="${tt('Available offers')}"><p class="of-h">${TAG}<span>${tt('Available offers')}</span></p><ul class="of-l">${list.map(o => { const x = text(o, tt, money, date), hit = on && on.o.id === o.id;
-            return `<li class="${hit ? 'is-on' : ''}"><span class="of-ic" aria-hidden="true">${hit ? OK : TAG}</span><span class="of-t"><b>${x.title}</b><small>${x.until}</small></span>${hit ? `<em>${tt('Applied')} · −${money(on.save)}</em>` : ''}</li>`; }).join('')}</ul>
-          ${nx ? `<p class="of-next">${up(kind, nx)}</p>` : ''}${note ? `<p class="of-note">${note}</p>` : ''}</section>`;
+        const on = n ? best(kind, item, n, base == null ? unit * n : base) : null;
+        const top = Math.max(0, ...list.map(o => o.pct || 0)), amt = Math.max(0, ...list.map(o => o.upto || 0));
+        const hint = on ? `<em class="of-hint is-on">${OK}${tt('Applied')} · −${money(on.save)}</em>` : `<span class="of-hint">${top ? tt('Up to {p}% off', { p: top }) : tt('Save up to {amount}', { amount: money(amt) })}</span>`;
+        const open = OPEN[kind] ? ' open' : '';
+        return `<details class="of of--cp of--box" data-of-kind="${kind}"${open}><summary class="of-sum"><span class="of-h">${TAG}<span>${tt('Available offers')}</span></span>${hint}<span class="of-chev" aria-hidden="true"></span></summary><ul class="of-l">${list.map(o => { const x = text(o, tt, money, date), hit = on && on.o.id === o.id, need = o.min - (n || 0);
+            const state = hit ? `<em class="cp-ok">${OK}${tt('Applied')} · −${money(on.save)}</em>` : n && need > 0 ? `<span class="cp-need">${more(kind, need)}</span>` : n && need <= 0 ? `<span class="cp-mut">${tt('A bigger offer applies')}</span>` : '';
+            return `<li class="cp${hit ? ' is-on' : ''}"><span class="cp-v" aria-hidden="true"><b>${o.pct ? o.pct + '%' : money(o.upto)}</b><small>${tt('OFF')}</small></span><span class="cp-t"><b>${tt(CPT[kind], { n: o.min })}</b><span class="vh">${x.title}. </span><small>${x.until}</small>${state ? `<span class="cp-s">${state}</span>` : ''}</span></li>`; }).join('')}</ul>
+          ${note ? `<p class="of-note">${note}</p>` : ''}</details>`;
       },
-      // checkout (Ahmed, 2026-11-18: "remove Available offers from checkout, show only the applied"): just the offer that
-      // applies to these n tickets, or nothing
+      // D · the saving as a line in the summary (checkout): "Offer · 20% off 3+   − SAR 138", or nothing
       applied(kind, item, n, unit, base){
         const on = n ? best(kind, item, n, base == null ? unit * n : base) : null; if (!on) return '';
-        const x = text(on.o, tt, money, date);
-        return `<section class="of of--on" aria-label="${tt('Offer applied')}"><ul class="of-l"><li class="is-on"><span class="of-ic" aria-hidden="true">${OK}</span><span class="of-t"><b>${x.title}</b><small>${x.until}</small></span><em>${tt('Applied')} · −${money(on.save)}</em></li></ul></section>`;
+        const L = this.line({ id: on.o.id, save: on.save });
+        return `<div class="of-sumline" aria-label="${tt('Offer applied')}"><span>${TAG}${L[0]}</span><span>${L[1]}</span></div>`;
+      },
+      // D · the nudge to the next offer, in the summary (and, with strip, on the phone bottom bar): what to add, a short
+      // progress bar to that offer's size, and what it saves. Nothing when n is 0 or no bigger offer is left
+      nudge(kind, item, n, unit, base, strip){
+        if (!n) return ''; const nx = next(kind, item, n, unit); if (!nx) return '';
+        const on = best(kind, item, n, base == null ? unit * n : base), m = nx.o.min;
+        const seg = `<span class="of-seg" style="--m:${m}" aria-hidden="true">${Array.from({ length: m }, (_, i) => `<i${i < n ? ' class="f"' : ''}></i>`).join('')}</span>`;
+        const sv = tt(on ? 'Save {amount} in total' : 'Save {amount}', { amount: money(nx.save) });
+        return `<div class="of-nudge${strip ? ' of-nudge--strip' : ''}" role="status"><p><span class="of-nt">${strip ? '' : TAG}<span>${up(kind, nx)}</span></span><span class="of-sv">${sv}</span></p>${seg}</div>`;
       },
       // the card tag: "Up to 30% off", or "Save up to SAR 100" when every offer is an amount
       tag(kind, item){
@@ -100,8 +121,21 @@
       // the offer as one summary line: [label, "− SAR 90"]
       line(f){ if (!f || !f.save) return null; const o = W.SFA_OFFERS.find(x => x.id === f.id) || { kind: 'court', ...f, to: '2026-12-31' };
         return [`${tt('Offer')} · ${o.pct || f.pct ? tt('{p}% off {n}+', { p: o.pct || f.pct, n: o.min || f.min }) : tt('{amount} off {n}+', { amount: money(o.upto || f.upto), n: o.min || f.min })}`, `− ${money(f.save)}`]; },
-      best: (kind, item, n, base) => best(kind, item, n, base)
+      best: (kind, item, n, base) => best(kind, item, n, base),
+      // the price breakdown (Ahmed, 2026-12-02: "add price breakdown; VAT and discounts will be in the breakdown"): prices
+      // include 15% VAT, so totals don't change. Subtotal (only when something comes off), every discount, then the VAT
+      // inside the total. o = { subtotal, discounts: [[label, amount]], total }; the page keeps its own Total row.
+      breakdown(o){
+        const ds = (o.discounts || []).filter(d => d && d[1] > 0), total = Math.max(0, o.total || 0);
+        const rows = [];
+        if (ds.length && o.subtotal > 0) rows.push(['', tt('Subtotal'), money(o.subtotal)]);
+        ds.forEach(([k, v]) => rows.push(['pb-off', k, '− ' + money(v)]));
+        if (total > 0) rows.push(['pb-vat', tt('VAT (15%) included'), money(vat(total))]);
+        return rows.length ? `<dl class="pb">${rows.map(([c, k, v]) => `<div class="pb-r${c ? ' ' + c : ''}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
+      },
+      // an offer as a discount row for breakdown(): [label, amount]
+      offerRow(f){ const L = this.line(f); return L ? [L[0], f.save] : null; }
     };
   }
-  Object.assign(W, { SFA_OFFER_ACTIVE: active, SFA_OFFER_BEST: best, SFA_OFFER_NEXT: next, SFA_OFFER_SHARE: share, SFA_OFFER_TEXT: text, SFA_OFFER_STAMP: stamp });
+  Object.assign(W, { SFA_VAT: vat, SFA_OFFER_ACTIVE: active, SFA_OFFER_BEST: best, SFA_OFFER_NEXT: next, SFA_OFFER_SHARE: share, SFA_OFFER_TEXT: text, SFA_OFFER_STAMP: stamp });
 })();

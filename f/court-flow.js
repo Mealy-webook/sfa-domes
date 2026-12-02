@@ -8,13 +8,18 @@
   const icon = (src, w, h, cls) => `<img class="${cls || ''}" src="${src}" width="${w}" height="${h}" alt="">`;
   // the checkout header and the Back title, shared by step 1 (here) and step 2 Details (checkout.html, courts):
   // Date & time → Details → Checkout (Ahmed, 2026-11-18: "Details" in place of the frame's "Addons"; Checkout is the payment page)
-  const STEPS = ['Date & time', 'Details', 'Checkout'];
+  // two steps like the Webook journey (Ahmed, 2026-12-01: "details and checkout is one step"): the page with Booking for /
+  // participants / tickets is where you pay, so it is the Checkout step
+  const STEPS = ['Date & time', 'Checkout'];
   const fig = () => { if (!document.querySelector('link[href*="family=Figtree"]')){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Figtree:wght@600;700&display=swap'; document.head.appendChild(l); } };
   window.SFA_CF = {
-    icon, STEPS, PROGRAM_STEPS: ['Date & time', 'Participants & add-ons', 'Checkout'],   // programs: start day, time and plan on one step (Figma 145:9511, 2026-11-19)
-    LADIES_STEPS: ['Date & time', 'Tickets & add-ons', 'Checkout'],   // ladies hours as tickets (Ahmed, 2026-11-19)
-    header: (now, close, steps = STEPS) => { fig(); return `<header class="cf-hd">
-      <a class="cf-logo" href="index.html" aria-label="SFA Domes"><img src="f/hdr-logo.svg" width="73" height="58" alt=""></a>
+    icon, STEPS, PROGRAM_STEPS: ['Date & time', 'Checkout'],   // programs: start day, time and plan on one step (Figma 145:9511, 2026-11-19)
+    LADIES_STEPS: ['Date & time', 'Checkout'],   // ladies hours as tickets (Ahmed, 2026-11-19)
+    // back works like the Webook booking journey (Ahmed, 2026-12-01): from step 2 on, the header's start shows a round back
+    // button with the logo beside it ("keep the logo"); step 1 shows the logo alone. No Back row on the page.
+    header: (now, close, steps = STEPS, back) => { fig(); return `<header class="cf-hd">
+      ${now > 0 && back ? `<div class="cf-start"><a class="cf-back" href="${back}" aria-label="${t('Back')}">${icon('f/flow/chevron-left.svg', 6.66667, 11.6667, 'cf-flip')}</a><a class="cf-logo" href="index.html" aria-label="SFA Domes"><img src="f/hdr-logo.svg" width="73" height="58" alt=""></a></div>`
+        : `<a class="cf-logo" href="index.html" aria-label="SFA Domes"><img src="f/hdr-logo.svg" width="73" height="58" alt=""></a>`}
       <ol class="cf-steps" aria-label="${t('Booking steps')}">${steps.map((s, i) => `<li class="${i < now ? 'done' : i === now ? 'now' : ''}"${i === now ? ' aria-current="step"' : ''}>${i ? '<i class="cf-line" aria-hidden="true"></i>' : ''}<span class="cf-n">${i < now ? icon('f/flow/step-check.svg', 14, 14) : i + 1}</span><span class="cf-l">${t(s)}</span></li>`).join('')}</ol>
       <a class="cf-x" href="${close}" aria-label="${t('Close')}">${icon('f/flow/icon-x.svg', 11.6667, 11.6667)}</a>
     </header>`; },
@@ -42,7 +47,7 @@
             <ul class="cf-key"><li><i class="sw pk"></i>${t('Has times picked')}</li><li><i class="sw op"></i>${t('Open day')}</li></ul>
           </div>
         </section>
-        <div class="cf-side"><aside class="cf-sum" aria-label="${t('Booking summary')}" id="cfSum"></aside><div class="cf-of" id="cfOffers"></div></div>
+        <div class="cf-side"><aside class="cf-sum" aria-label="${t('Booking summary')}" id="cfSum"></aside><div class="cf-go"><button type="button" class="cf-btn" id="cfGoSide" disabled>${t('Pick a time')}</button></div><div class="cf-of" id="cfOffers"></div></div>
       </div>
     </main>`;
   }
@@ -63,17 +68,19 @@
     const X = icon('f/flow/close-sm.svg', 10.8284, 10.8284);
     box.innerHTML = `<div class="cf-photo"><img src="${window.SFA_COURT_IMG(D.key, sp.courts[D.court])}" alt=""><span class="cf-scrim" aria-hidden="true"></span>
         <div class="cf-ph-t"><small>${t(sp.name)} · ${t('SFA Domes Dammam')}</small><b>${esc(t(D.name))}</b></div></div>
-      <div class="cf-lines">${keys.length ? keys.map(k => `<div class="cf-day"><p class="cf-date">${dayFmt(D.fromKey(k))}</p>${[...D.picks.get(k)].sort((a, b) => a - b).map(s => `<div class="cf-row"><span class="cf-time">${D.fmtSlot(s)}</span><span class="cf-p">${P.money(D.SLOT_PRICE)}</span><button type="button" class="cf-rm" data-k="${k}" data-s="${s}" aria-label="${t('Remove {slot}', { slot: D.fmtSlot(s) })}">${X}</button></div>`).join('')}</div>`).join('')
+      <div class="cf-lines"><p class="cf-sum-h">${t('Booking summary')}</p>${keys.length ? keys.map(k => `<div class="cf-day"><p class="cf-date">${dayFmt(D.fromKey(k))}</p>${[...D.picks.get(k)].sort((a, b) => a - b).map(s => `<div class="cf-row"><span class="cf-time">${D.fmtSlot(s)}</span><span class="cf-p">${P.money(D.SLOT_PRICE)}</span><button type="button" class="cf-rm" data-k="${k}" data-s="${s}" aria-label="${t('Remove {slot}', { slot: D.fmtSlot(s) })}">${X}</button></div>`).join('')}</div>`).join('')
           : `<p class="cf-empty">${t('No times picked yet. Tap a day, then pick one or more slots.')}</p>`}</div>
-      ${B ? `<div class="cf-line-of"><span>${OF.line({ id: B.o.id, save: B.save })[0]}</span><span>${OF.line({ id: B.o.id, save: B.save })[1]}</span></div>` : ''}
-      <div class="cf-total"><span>${t('Total')}</span><strong>${B ? `<s>${P.money(full)}</s> ` : ''}${P.money(total)}</strong></div>
+      <div class="cf-of-nudge">${OF ? OF.nudge('court', { sport: D.key, court: D.court }, n, D.SLOT_PRICE) : ''}</div>
+      <div class="cf-totals">${OF && n ? `<div class="cf-pb">${OF.breakdown({ subtotal: full, discounts: [B ? OF.offerRow({ id: B.o.id, save: B.save }) : null], total })}</div>` : ''}
+      <div class="cf-total"><span>${t('Total')}</span><strong>${B ? `<s>${P.money(full)}</s> ` : ''}${P.money(total)}</strong></div></div>
       <div class="cf-go"><button type="button" class="cf-btn" id="cfGo"${n ? '' : ' disabled'}>${t(n ? 'Continue' : 'Pick a time')}</button></div>`;
     // offers that count times are shown in this step (Ahmed, 2026-11-18), the one that applies marked, with a nudge to the next
     const of = $('cfOffers'); if (of) of.innerHTML = OF ? OF.block('court', { sport: D.key, court: D.court }, n, D.SLOT_PRICE) : '';
+    const gs = $('cfGoSide'); if (gs){ gs.disabled = !n; gs.textContent = t(n ? 'Continue' : 'Pick a time'); }
   }
   root.addEventListener('click', e => {
     const rm = e.target.closest('.cf-rm'); if (rm){ D.remove(rm.dataset.k, +rm.dataset.s); return; }
-    if (e.target.closest('#cfGo')) D.book();
+    if (e.target.closest('#cfGo, #cfGoSide')) D.book();
   });
   frame(); mount(); sum();
   document.addEventListener('sfa:render', sum);

@@ -4,6 +4,12 @@
    layer (the homepage sets it on <html>). Pages keep short local aliases (--ink, --bg, --line…) that point here.
    See colors.html. */
 :root{
+  /* corner radius (Ahmed, 2026-12-02: Figma 208:49447 rounds controls and cards at 8px, applied site-wide) */
+  --radius-8:8px; --radius-full:999px;
+  /* 📏 Spacing scale (Figma Spacing collection, 4px grid; Ahmed 2026-12-01: "gaps and spacing should follow the design system").
+     Every gap, padding and margin uses these; off-scale values were snapped to the nearest step (ties down). */
+  --space-0:0px; --space-2:2px; --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-20:20px; --space-24:24px;
+  --space-32:32px; --space-40:40px; --space-48:48px; --space-56:56px; --space-64:64px; --space-80:80px; --space-96:96px;
   /* 🔒 Colour primitives · brand orange */
   --orange-300:#FFB18F; --orange-500:#FF5A19; --orange-600:#E85217;
   --orange-700:#C2410C;   /* white text on orange at 5.2:1 (Ahmed, 2026-11-17): main buttons and offer tags; white on 500 is only 3.1:1 */

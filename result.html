@@ -18,64 +18,78 @@
    Rebuild: scratchpad rv/gen3.py o, then rv/golive.py. DS tokens only, square corners. No QR codes, directions or cancellation rule on this page. */
 body[data-state=paid] .cf-head{display:none}
 body[data-state=paid] .cf-grid{display:block}
-.o-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(20px,3vw,40px);align-items:start}
-.o-main{display:grid;gap:16px;min-width:0}
+.o-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(var(--space-20),3vw,var(--space-40));align-items:start}
+.o-main{display:grid;gap:var(--space-16);min-width:0}
 .o-hero{display:grid;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);animation:up .6s var(--ease) both}
-.o-ok{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-default-bold)}
+.o-ok{justify-self:start;display:inline-flex;align-items:center;gap:var(--space-8);padding:var(--space-4) var(--space-12);background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-default-bold)}
 .o-ok svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square}
-.o-in{display:grid;align-content:center;gap:20px;padding:clamp(24px,3vw,40px)}
+.o-in{display:grid;align-content:center;gap:var(--space-20);padding:clamp(var(--space-24),3vw,var(--space-40))}
 .o-in h1{font:var(--ts-display-s);text-transform:var(--type-case-display)}
 .o-in > p{margin:0;font:var(--ts-body-default);color:var(--color-content-secondary)}
-.o-in > .o-mail{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;margin-top:-12px;font:var(--ts-body-s)}
+.o-in > .o-mail{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);align-items:start;margin-top:-12px;font:var(--ts-body-s)}
 .o-in > .o-mail[hidden]{display:none}
 .o-mail svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .o-mail b{font-weight:500;color:var(--color-content-primary);overflow-wrap:anywhere}
-.o-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin:4px 0 0}
-.o-facts > div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:center}
+.o-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-24);margin:var(--space-4) 0 0}
+.o-facts > div{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:var(--space-16);align-items:center}
 .o-fic{display:grid;place-items:center;width:40px;height:40px;background:var(--color-bg-secondary)}
 .o-fic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .o-facts dt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* labels for screen readers only: the icon says what each row is */
 .o-facts dd{margin:0;font:var(--ts-body-l-bold);overflow-wrap:anywhere}
-.o-facts dd small{display:block;margin-top:2px;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.o-facts dd small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
 .o-refrow{grid-column:1/-1;grid-template-columns:40px max-content auto!important;justify-content:start}   /* the ref spans the row; Copy sits right after it */
 .o-refrow dd bdi{white-space:nowrap}
 .o-refrow dd bdi{font:var(--ts-body-l-bold)}
-.o-copy{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.o-copy{display:inline-flex;align-items:center;gap:var(--space-4);height:40px;padding:0 var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .o-copy:hover{border-color:var(--color-content-primary)}
 .o-copy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .o-copy.done{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
 .o-list{list-style:none;margin:0;padding:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);animation:up .6s var(--ease) .1s both}
 .o-list > li + li{border-top:1px solid var(--color-border-primary)}
-.o-row{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border:0;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.o-row{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-16);align-items:center;padding:var(--space-16) var(--space-20);border:0;background:none;color:inherit;font:inherit;text-align:start;text-decoration:none;cursor:pointer;transition:background-color .2s}
 .o-row:hover{background:var(--color-bg-secondary)}
 .o-ic{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-secondary)}
 .o-row.lead .o-ic{background:var(--color-brand);color:var(--neutral-0)}
 .o-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .o-row b{display:block;font:var(--ts-body-l-bold)}
-.o-row small{display:block;margin-top:2px;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.o-go{width:10px;height:10px;margin-inline-end:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;rotate:45deg}
+.o-row small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.o-go{width:10px;height:10px;margin-inline-end:var(--space-4);border-top:2px solid currentColor;border-right:2px solid currentColor;rotate:45deg}
 [dir=rtl] .o-go{rotate:-135deg}
 .o-row[aria-expanded] .o-go,[dir=rtl] .o-row[aria-expanded] .o-go{rotate:135deg;transition:rotate .2s}
 .o-row[aria-expanded=true] .o-go,[dir=rtl] .o-row[aria-expanded=true] .o-go{rotate:-45deg}
-.o-pan{padding:0 20px 20px 84px}
-[dir=rtl] .o-pan{padding:0 84px 20px 20px}
+.o-pan{padding:0 var(--space-20) var(--space-20) 84px}
+[dir=rtl] .o-pan{padding:0 84px var(--space-20) var(--space-20)}
 .o-pan[hidden]{display:none}
-.o-dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}
-.o-dates li{display:grid;gap:2px;padding:10px 12px;background:var(--color-bg-secondary)}
+.o-dates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--space-4)}
+.o-dates li{display:grid;gap:var(--space-2);padding:var(--space-8) var(--space-12);background:var(--color-bg-secondary)}
 .o-dates small{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
 .o-dates b{font:var(--ts-body-default-bold)}
 .o-dates span{font:var(--ts-caption-1);color:var(--color-content-secondary)}
-.o-side{position:sticky;top:calc(var(--nav) + 24px);display:grid;gap:8px;animation:up .6s var(--ease) .15s both}
-.o-side h2{margin:0 0 8px;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.o-side{position:sticky;top:calc(var(--nav) + 24px);display:grid;gap:var(--space-8);animation:up .6s var(--ease) .15s both}
+.o-side h2{margin:0 0 var(--space-8);font:var(--ts-title-body);text-transform:var(--type-case-title)}
 .o-rec{display:grid;grid-template-columns:112px minmax(0,1fr);background:var(--color-bg-primary);border:1px solid var(--color-border-primary);text-decoration:none;transition:border-color .2s}
 .o-rec:hover{border-color:var(--color-brand)}
 .o-rec img{width:112px;height:112px;object-fit:cover}
-.o-rec div{display:grid;align-content:center;gap:4px;padding:12px 16px}
+.o-rec div{display:grid;align-content:center;gap:var(--space-4);padding:var(--space-12) var(--space-16)}
 .o-rec small{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
 .o-rec b{font:var(--ts-body-l-bold)}
 .o-rec span{font:var(--ts-body-s);color:var(--color-content-secondary)}
 @media (max-width:1023px){.o-wrap{grid-template-columns:minmax(0,1fr)}.o-side{position:static}}
-@media (max-width:1023px){.o-facts{grid-template-columns:minmax(0,1fr);gap:16px}.o-refrow{grid-template-columns:40px minmax(0,1fr) auto!important}.o-refrow dd bdi{font:var(--ts-body-default-bold)}.o-copy{width:40px;padding:0;justify-content:center}.o-copy span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.o-in h1{font:var(--ts-title-screen)}.o-row{grid-template-columns:40px minmax(0,1fr) auto;gap:12px;padding:14px 16px}.o-ic{width:40px;height:40px}.o-pan,[dir=rtl] .o-pan{padding:0 16px 16px}}
+@media (max-width:1023px){.o-facts{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}.o-refrow{grid-template-columns:40px minmax(0,1fr) auto!important}.o-refrow dd bdi{font:var(--ts-body-default-bold)}.o-copy{width:40px;padding:0;justify-content:center}.o-copy span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.o-in h1{font:var(--ts-title-screen)}.o-row{grid-template-columns:40px minmax(0,1fr) auto;gap:var(--space-12);padding:var(--space-12) var(--space-16)}.o-ic{width:40px;height:40px}.o-pan,[dir=rtl] .o-pan{padding:0 var(--space-16) var(--space-16)}}
+/* Payment didn't go through (2026-12-01): the same card and action list as the confirmation, in red. What failed and that nothing was charged, the booking
+   that's waiting, then Try again (same details) / Change the time / Call us, and beside it why payments usually fail. */
+body[data-view=own] .cf-head{display:none}
+body[data-view=own] .cf-grid{display:block}
+.st-box.bad{border-inline-start-color:var(--color-danger)}
+.st-box.bad .st-box-ic{color:var(--color-danger)}
+.f-test{justify-self:start;margin-top:-8px;padding:var(--space-2) var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+.f-why{list-style:none;margin:0;padding:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary)}
+.f-why li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:var(--space-12);align-items:start;padding:var(--space-16)}
+.f-why li + li{border-top:1px solid var(--color-border-primary)}
+.f-why b{display:block;font:var(--ts-body-default-bold)}
+.f-why small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.f-note{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.f-note svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 </style>
 <link rel="stylesheet" href="f/ui.css">
 </head>
@@ -142,6 +156,46 @@ window.RESULT_VIEW = {
         ${acts.more ? `<li>${row('a', `href="${acts.more.href}"`, PLUS, acts.more.label, t('Keep playing at SFA Domes'))}</li>` : ''}
       </ul></div>
       <aside class="o-side"><h2>${t('More at SFA Domes')}</h2>${recs.slice(0, 3).map(([h, img, k, b, s]) => `<a class="o-rec" href="${h}"><img src="${img}" alt="" loading="lazy"><div><small>${k}</small><b>${esc(b)}</b><span>${s}</span></div></a>`).join('')}</aside></div>`;
+  },
+  failed: m => { const { t, esc, ICON } = m, T = window.SFA_TICKETS, n = m.days.length, s0 = m.days[0], b = m.b, many = T.people(b).length > 1;
+    const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const X = svg('<path d="M6 6l12 12M18 6 6 18"/>'), TAG = svg('<path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/>'), USER = svg('<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/>');
+    const HASH = svg('<path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/>'), COPY = svg('<path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/>');
+    const RETRY = svg('<path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/>'), PHONE = svg('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>');
+    const CARD = svg('<path d="M3 6h18v12H3zM3 10h18M7 15h4"/>'), LIMIT = svg('<path d="M12 3v18M17 7H9.5a2.5 2.5 0 0 0 0 5h5a2.5 2.5 0 0 1 0 5H6"/>'), CODE = svg('<path d="M7 3h10v18H7zM11 18h2"/>'), STOP = svg('<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM5.6 5.6l12.8 12.8"/>');
+    const facts = [
+      [TAG, t('What'), m.prog ? esc(m.D.label) : esc(t(m.sport?.name || '')) + (m.game ? ` · ${t('Open game')}` : m.ladies ? ` · ${t('Ladies hours')}` : ''), m.prog ? t('{n} sessions', { n }) : n > 1 ? t('{n} sessions', { n }) : ''],
+      [ICON.cal, t('When'), n === 1 ? m.date(s0) : m.when, n === 1 ? m.time(s0) : m.pattern],
+      [ICON.pin, t('Where'), m.place, m.prog ? '' : esc(t(m.court?.[0] || ''))],
+      [USER, t(m.prog ? (many ? 'Participants' : 'Participant') : m.game && b.order.participants ? (many ? 'Players' : 'Player') : 'Booked for'), m.who, '']
+    ];
+    const row = (tag, attrs, ic, h, sub, lead) => `<${tag} class="o-row${lead ? ' lead' : ''}" ${attrs}><span class="o-ic">${ic}</span><span><b>${h}</b><small>${sub}</small></span><span class="o-go" aria-hidden="true"></span></${tag}>`;
+    const why = [[CARD, 'Card details', 'A mistyped card number, expiry date or CVV.'], [LIMIT, 'Balance or limit', 'Not enough balance, or online payments are off for this card.'],
+      [CODE, 'Bank check', "The one-time code from your bank wasn't entered in time."], [STOP, 'Payment cancelled', 'The payment page was closed or cancelled.']];
+    const reason = String(t(b.message || 'The payment was declined or cancelled.')).replace(/\.$/, '');
+    return `<div class="o-wrap"><div class="o-main">
+      <section class="o-hero"><div class="o-in"><h1>${t("Payment didn't go through")}</h1>
+        <div class="st-box bad" role="alert"><span class="st-box-ic">${X}</span><div><b>${t('Nothing was charged')}</b><p>${esc(reason)}. ${t("This time isn't held for you, so try again soon.")}</p></div></div>
+        ${b.test ? `<span class="f-test">${t('Test payment · nothing was charged')}</span>` : ''}
+        <dl class="o-facts">${facts.map(([ic, k, v, sub]) => `<div><span class="o-fic">${ic}</span><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`).join('')}
+          <div class="o-refrow"><span class="o-fic">${HASH}</span><dt>${t('Booking ref')}</dt><dd><bdi id="oRef">${esc(b.cartId)}</bdi></dd>
+            <button type="button" class="o-copy" id="oCopy" aria-label="${t('Copy booking ref')}">${COPY}<span>${t('Copy')}</span></button></div></dl></div></section>
+      <ul class="o-list">
+        <li>${row('button', 'type="button" id="fRetry"', RETRY, t('Try again'), b.free ? t('Same details, nothing to re-enter') : t('Pay {amount} · your details are kept', { amount: m.money(b.amount) }), 1)}</li>
+        <li>${row('a', `href="${m.back}"`, ICON.cal, t(m.prog ? 'Change the start or time' : m.game ? 'Back to the game' : 'Change date or time'), t('Pick again, then pay'))}</li>
+        <li>${row('a', 'href="tel:+966555129139"', PHONE, t('Call us'), `<bdi dir="ltr">+966 55 512 9139</bdi> · ${t('Quote your booking ref')}`)}</li>
+      </ul></div>
+      <aside class="o-side"><h2>${t('Why a payment fails')}</h2>
+        <ul class="f-why">${why.map(([ic, h, sub]) => `<li><span class="o-fic">${ic}</span><span><b>${t(h)}</b><small>${t(sub)}</small></span></li>`).join('')}</ul>
+        <p class="f-note">${svg('<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"/>')}<span>${t('If your bank shows a pending amount, it is released automatically.')}</span></p></aside></div>`;
+  },
+  afterFailed: m => {
+    // Try again: back to checkout with this order (kept from the booking if this tab no longer has it)
+    document.getElementById('fRetry')?.addEventListener('click', () => {
+      try { if (!sessionStorage.getItem('sfaOrder')){ const o = Object.assign({}, m.b.order); delete o.waiver; sessionStorage.setItem('sfaOrder', JSON.stringify(o)); } } catch (e) {}
+      location.href = 'checkout.html';
+    });
+    window.RESULT_VIEW.after();
   },
   after: async () => {
     const cp = document.getElementById('oCopy');

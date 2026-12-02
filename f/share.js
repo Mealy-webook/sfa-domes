@@ -15,10 +15,10 @@
   };
   const svg = k => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
   const CSS = `
-.shm{position:fixed;z-index:80;min-width:240px;margin:0;padding:4px;list-style:none;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}
+.shm{position:fixed;z-index:80;min-width:240px;margin:0;padding:var(--space-4);list-style:none;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);box-shadow:0 18px 40px -16px rgba(0,0,0,.35)}
 .shm[hidden]{display:none}
-.shm-h{margin:0;padding:12px 12px 8px;font:var(--ts-caption-1-bold);color:var(--color-content-tertiary);text-transform:var(--type-case-label)}
-.shm a,.shm button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-align:start;text-decoration:none;cursor:pointer}
+.shm-h{margin:0;padding:var(--space-12) var(--space-12) var(--space-8);font:var(--ts-caption-1-bold);color:var(--color-content-tertiary);text-transform:var(--type-case-label)}
+.shm a,.shm button{display:flex;align-items:center;gap:var(--space-12);width:100%;min-height:48px;padding:var(--space-8) var(--space-12);border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-align:start;text-decoration:none;cursor:pointer}
 .shm a:hover,.shm button:hover,.shm a:focus-visible,.shm button:focus-visible{background:var(--color-bg-secondary)}
 .shm .ic{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid var(--color-border-secondary)}
 .shm .done .ic{border-color:var(--color-brand);color:var(--color-brand)}

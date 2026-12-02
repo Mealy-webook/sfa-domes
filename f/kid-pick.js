@@ -23,63 +23,63 @@
   // ---- styles (DS tokens, square corners)
   const css = document.createElement('style');
   css.textContent = `
-.kd{position:relative;display:grid;gap:8px}
+.kd{position:relative;display:grid;gap:var(--space-8)}
 .kd-l{font:var(--ts-body-default-bold);text-transform:var(--type-case-label);color:var(--ink-2)}
-.kd-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 16px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);text-align:start;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.kd-btn{display:flex;align-items:center;gap:var(--space-12);width:100%;min-height:64px;padding:var(--space-8) var(--space-16);border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);text-align:start;cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .kd-btn:hover{border-color:var(--ink)}
 .kd-btn[aria-expanded=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .kd-btn > svg{flex:none;width:20px;height:20px;margin-inline-start:auto;transition:transform .2s}
 .kd-btn[aria-expanded=true] > svg{transform:rotate(180deg)}
-.kd-v{display:flex;align-items:center;gap:12px;min-width:0}
+.kd-v{display:flex;align-items:center;gap:var(--space-12);min-width:0}
 .kd-ph{font:var(--ts-body-default);color:var(--ink-3)}
 .kd-av{flex:none;display:grid;place-items:center;width:40px;height:40px;background:var(--bg-soft);font:var(--ts-body-default-bold);color:var(--ink-2)}
-.kd-t{display:grid;gap:2px;min-width:0}
+.kd-t{display:grid;gap:var(--space-2);min-width:0}
 .kd-t strong{font:var(--ts-body-l-bold);overflow-wrap:anywhere}
 .kd-t small{font:var(--ts-body-s);color:var(--ink-2)}
-.kd-list{margin:0;padding:4px 0;list-style:none;max-height:min(360px,50vh);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--ink)}
+.kd-list{margin:0;padding:var(--space-4) 0;list-style:none;max-height:min(360px,50vh);overflow:auto;overscroll-behavior:contain;background:var(--bg);border:1px solid var(--ink)}
 .kd-list[hidden]{display:none}
 .kd-list:focus-visible{outline:none}   /* the active option carries the highlight */
-.kd-list li{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer}
+.kd-list li{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-8) var(--space-16);cursor:pointer}
 .kd-list li.act{background:var(--bg-soft)}
 .kd-list li[aria-selected=true]{background:var(--color-bg-accent-subtle)}
 .kd-list li[aria-selected=true] .kd-av{background:var(--bg);color:var(--ink)}
 .kd-list li[aria-disabled=true]{cursor:not-allowed}
 .kd-list li[aria-disabled=true] .kd-t strong,.kd-list li[aria-disabled=true] .kd-av{opacity:.45}
 .kd-list li[aria-disabled=true] .kd-t small{color:var(--danger)}
-.kd-list .kd-new{margin-top:4px;border-top:1px solid var(--line);padding-block:14px;font:var(--ts-body-default-bold)}
+.kd-list .kd-new{margin-top:var(--space-4);border-top:1px solid var(--line);padding-block:var(--space-12);font:var(--ts-body-default-bold)}
 .kd-list .kd-new svg{flex:none;width:18px;height:18px}
 .kd .err{margin:0}
 .kd.bad .kd-btn{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
 .kd.bad .err{display:block}
 .kd-note{margin:0;font:var(--ts-body-s);color:var(--ink-2)}
-.kf{display:grid;gap:16px;padding:16px;border:1px solid var(--ink);background:var(--bg)}
+.kf{display:grid;gap:var(--space-16);padding:var(--space-16);border:1px solid var(--ink);background:var(--bg)}
 .kf-h{margin:0;font:var(--ts-body-l-bold)}
-.kf-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.kf-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
 .kf .field{margin:0}
 .kf-row .field:has(> .dobp-pan:not([hidden])){grid-column:1/-1}   /* the open date-of-birth picker takes the full row */
-.kf-hint{margin:8px 0 0;font:var(--ts-body-s);color:var(--ink-3)}
+.kf-hint{margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--ink-3)}
 .kf .field.bad .kf-hint{display:none}
-.kf-gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kf-gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
 .kf-gen button{height:48px;border:1px solid var(--line-strong);background:var(--bg);font:var(--ts-body-default-bold);cursor:pointer}
 .kf-gen button[aria-checked=true]{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle);color:var(--color-content-primary)}
 .kf .field.bad .kf-gen button{border-color:var(--danger)}
 .kf-why{margin:0;font:var(--ts-body-s);color:var(--danger)}
-.kf-acts{display:flex;align-items:center;gap:16px}
-.kf-go{height:44px;padding:0 20px;border:0;background:var(--ink);color:var(--neutral-0);font:var(--ts-body-default-bold);cursor:pointer}
+.kf-acts{display:flex;align-items:center;gap:var(--space-16)}
+.kf-go{height:44px;padding:0 var(--space-20);border:0;background:var(--ink);color:var(--neutral-0);font:var(--ts-body-default-bold);cursor:pointer}
 .kf-go:disabled{background:var(--line);color:var(--ink-3);cursor:progress}
 .kf-x{padding:0;border:0;background:none;color:var(--ink-2);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:640px){.kf{padding:12px}.kf-row{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.kf{padding:var(--space-12)}.kf-row{grid-template-columns:minmax(0,1fr)}}
 .kp{width:min(480px,calc(100vw - 32px));padding:0;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .kp::backdrop{background:var(--color-overlay,rgba(9,9,11,.6))}
-.kp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 20px 0}
+.kp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-16);padding:var(--space-20) var(--space-20) 0}
 .kp-head h2{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
 .kp-x{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line-strong);background:var(--bg);cursor:pointer}
 .kp-x svg{width:18px;height:18px}
-.kp-body{display:grid;gap:16px;padding:16px 20px 20px}
+.kp-body{display:grid;gap:var(--space-16);padding:var(--space-16) var(--space-20) var(--space-20)}
 .kp-body p{margin:0;font:var(--ts-body-default);color:var(--ink-2)}
-.kp-who{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line)}
+.kp-who{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border:1px solid var(--line)}
 .kp-err{color:var(--danger)!important;font:var(--ts-body-s)!important}
-.kp-acts{display:flex;gap:8px;padding:0 20px 20px}
+.kp-acts{display:flex;gap:var(--space-8);padding:0 var(--space-20) var(--space-20)}
 .kp-acts button{flex:1;height:52px;font:var(--ts-body-l-bold);text-transform:var(--type-case-label);cursor:pointer}
 .kp-save{border:0;background:var(--brand);color:var(--neutral-0)}
 .kp-save:hover:not(:disabled){background:var(--brand-600)}
@@ -154,7 +154,7 @@
     return `<div class="kf" id="${p}Form" role="group" aria-labelledby="${p}H"><p class="kf-h" id="${p}H">${esc(o.title || t('Child details'))}</p>
       <div class="kf-row">${field('first', 'First name', `type="text" autocomplete="off" placeholder="${t('e.g. Yousef')}" value="${esc(f.first)}"`)}${field('last', 'Last name', `type="text" autocomplete="off" placeholder="${t('e.g. Al-Qahtani')}" value="${esc(f.last)}"`)}</div>
       <div class="kf-row">${field('dob', 'Date of birth', `type="date" data-dob value="${esc(f.dob)}"${o.min ? ` min="${o.min}"` : ''}${o.max ? ` max="${o.max}"` : ''}${o.hint ? ` aria-describedby="${p}dobH"` : ''}`)}
-        <div class="field${er.gender ? ' bad' : ''}" id="${p}genderF"><span class="kd-l" id="${p}GL" style="display:block;margin-bottom:8px">${t('Gender')}</span><div class="kf-gen" role="radiogroup" aria-labelledby="${p}GL">${['female', 'male'].map(g => `<button type="button" role="radio" aria-checked="${f.gender === g}" data-kgen="${g}">${t(g === 'female' ? 'Female' : 'Male')}</button>`).join('')}</div><p class="err">${t(er.gender || '')}</p></div></div>
+        <div class="field${er.gender ? ' bad' : ''}" id="${p}genderF"><span class="kd-l" id="${p}GL" style="display:block;margin-bottom:var(--space-8)">${t('Gender')}</span><div class="kf-gen" role="radiogroup" aria-labelledby="${p}GL">${['female', 'male'].map(g => `<button type="button" role="radio" aria-checked="${f.gender === g}" data-kgen="${g}">${t(g === 'female' ? 'Female' : 'Male')}</button>`).join('')}</div><p class="err">${t(er.gender || '')}</p></div></div>
       ${er._ ? `<p class="kf-why" role="alert">${esc(er._)}</p>` : ''}
       <div class="kf-acts"><button type="button" class="kf-go" data-kgo>${esc(o.go || t('Continue'))}</button>${o.cancel ? `<button type="button" class="kf-x" data-kx>${t('Cancel')}</button>` : ''}</div></div>`;
   }

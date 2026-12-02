@@ -32,29 +32,29 @@ button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
 .inner{max-width:1440px;margin:0 auto;padding-inline:var(--gutter)}
 .lbl{font-family:var(--type-font);font-weight:var(--type-w-label)}
-.sar{display:inline-block;width:.8em;height:.8em;margin-right:3px;background:currentColor;-webkit-mask:url(f/sar.svg) center/contain no-repeat;mask:url(f/sar.svg) center/contain no-repeat}
+.sar{display:inline-block;width:.8em;height:.8em;margin-right:var(--space-2);background:currentColor;-webkit-mask:url(f/sar.svg) center/contain no-repeat;mask:url(f/sar.svg) center/contain no-repeat}
 
 .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--color-border-primary)}
-.bar .inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.bar-start{display:flex;align-items:center;gap:16px}
+.bar .inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-24)}
+.bar-start{display:flex;align-items:center;gap:var(--space-16)}
 .back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);text-decoration:none;font:var(--ts-body-default);line-height:1;transition:background-color .25s,color .25s,border-color .25s}
 .back svg{width:20px;height:20px;transition:transform .35s var(--ease)}
 .back:hover{background:var(--color-content-primary);color:var(--neutral-0);border-color:var(--color-content-primary)}
 .back:hover svg{transform:translateX(-3px)}
 .bar-logo img{display:block;height:44px;width:auto}
-.bar-end{justify-self:end;display:flex;gap:8px;align-items:center}
-@media (max-width:639px){.bar .inner{gap:8px}.bar-end{gap:8px}.bar-logo img{height:34px}}
+.bar-end{justify-self:end;display:flex;gap:var(--space-8);align-items:center}
+@media (max-width:639px){.bar .inner{gap:var(--space-8)}.bar-end{gap:var(--space-8)}.bar-logo img{height:34px}}
 .back span{display:none}
 
-.page{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"crumbs crumbs" "head head" "main side";gap:0 clamp(32px,4vw,64px);align-items:start;padding-top:calc(90px + clamp(28px,5vh,56px));padding-bottom:80px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"crumbs crumbs" "head head" "main side";gap:0 clamp(var(--space-32),4vw,var(--space-64));align-items:start;padding-top:calc(90px + clamp(var(--space-24),5vh,var(--space-56)));padding-bottom:var(--space-80)}
 /* phones: title, then what you're booking and what it costs, then who it's for, the consents and Pay */
 @media (max-width:1023px){.page{grid-template-columns:minmax(0,1fr);grid-template-areas:"crumbs" "head" "side" "main"}}
 .ck-h{grid-area:head}
 .ck-main{grid-area:main;min-width:0}
 /* the right-hand card: heading row, booking, then the payment summary, all in one container */
 .ck-card{padding:0}
-.ck-card .ck-card-head{margin:0;padding:16px 24px;border-bottom:1px solid var(--color-border-primary)}   /* beats .step-head's 20px bottom margin, so the options get even space above and below */
-.ck-sum{padding:20px;border-top:1px solid var(--color-border-primary)}
+.ck-card .ck-card-head{margin:0;padding:var(--space-16) var(--space-24);border-bottom:1px solid var(--color-border-primary)}   /* beats .step-head's 20px bottom margin, so the options get even space above and below */
+.ck-sum{padding:var(--space-20);border-top:1px solid var(--color-border-primary)}
 .ck-sum .total{margin-bottom:0}
 /* the booking card leads with the court photo: name on it, Change in its corner (Ahmed picked option 2) */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -66,48 +66,57 @@ button,input{font:inherit;color:inherit}
 .ck-card .ck-photo strong{font:var(--ts-title-section);text-transform:var(--type-case-title);color:var(--neutral-0)}
 .ck-card .ck-photo small{display:none}
 /* a program's start day and time sit on the photo (Ahmed, 2026-11-11) */
-.ck-card .ck-photo .ck-when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;font:var(--ts-body-default-bold);color:var(--neutral-0)}
-.ck-card .ck-photo .ck-when b{padding:2px 8px;background:var(--color-brand);font:var(--ts-caption-1-bold)}
+.ck-card .ck-photo .ck-when{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8);margin-top:var(--space-8);font:var(--ts-body-default-bold);color:var(--neutral-0)}
+.ck-card .ck-photo .ck-when b{padding:var(--space-2) var(--space-8);background:var(--color-brand);font:var(--ts-caption-1-bold)}
 .ck-card .ck-photo .ck-when[hidden]{display:none}
-.ck-days-h{margin:0;padding:16px 24px 0;font:var(--ts-title-body);text-transform:var(--type-case-title)}   /* title over the days and times */
-.ck-card .days{padding:8px 24px 0}
-.ck-card .ck-sum{padding:16px 24px 24px}
+.ck-days-h{margin:0;padding:var(--space-16) var(--space-24) 0;font:var(--ts-title-body);text-transform:var(--type-case-title)}   /* title over the days and times */
+.ck-card .days{padding:var(--space-8) var(--space-24) 0}
+.ck-card .ck-sum{padding:var(--space-16) var(--space-24) var(--space-24)}
 .ck-card .total{margin:0;padding-top:0;border-top:0}
 .ck-card .total strong{font:var(--ts-display-xs)}
 /* Booking for sits in the same kind of card; the guest form inside it has no second border */
 .ck-main .ck-who{margin-top:0}
-.ck-h{margin-bottom:clamp(20px,3vh,28px)}   /* the title runs across the top; both columns start under it */
-.ck-who-body{padding:20px}
+.ck-h{margin-bottom:clamp(var(--space-20),3vh,var(--space-24))}   /* the title runs across the top; both columns start under it */
+.ck-who-body{padding:var(--space-20)}
 .ck-who .guest .panel{border:0;background:none}
-.ck-who .guest .form{padding:20px 0 0}
+.ck-who .guest .form{padding:var(--space-20) 0 0}
 /* the booking card in the narrower right column: a smaller photo so the court name has room */
 @media (min-width:1024px){.pay .court{grid-template-columns:112px minmax(0,1fr)}}
 /* stacked (phone/tablet): the summary card sits above the main cards with the same gap they have between them */
-@media (max-width:1023px){.pay{margin-bottom:clamp(28px,4.5vh,44px)}#progMain > .step:first-child{margin-top:0}}
+@media (max-width:1023px){.pay{margin-bottom:clamp(var(--space-24),4.5vh,var(--space-40))}#progMain > .step:first-child{margin-top:0}}
 /* consents + Pay sit straight under Booking for, on the page background (no panel) */
-.confirm{margin-top:clamp(28px,4.5vh,44px)}
-.confirm .btn{display:inline-flex;width:auto;padding:0 32px}   /* Pay hugs its label */
+.confirm{margin-top:clamp(var(--space-24),4.5vh,var(--space-40))}
+.confirm .btn{display:inline-flex;width:auto;padding:0 var(--space-32)}   /* Pay hugs its label */
 .doc-link{display:inline;padding:0;border:0;background:none;color:var(--color-content-primary);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .doc-link:hover{color:var(--color-content-accent)}
 /* the terms / waiver reader: both documents in one, each under its own heading; "I agree" ticks the one checkbox */
-.doc-sec + .doc-sec{margin-top:24px;padding-top:24px;border-top:1px solid var(--color-border-primary)}
-.doc-sec h3{margin:0 0 12px;font:var(--ts-body-l-bold);color:var(--color-content-primary);scroll-margin-top:96px}
+.doc-sec + .doc-sec{margin-top:var(--space-24);padding-top:var(--space-24);border-top:1px solid var(--color-border-primary)}
+.doc-sec h3{margin:0 0 var(--space-12);font:var(--ts-body-l-bold);color:var(--color-content-primary);scroll-margin-top:96px}
 .doc{width:min(640px,calc(100vw - 32px));max-height:min(80vh,720px);padding:0;border:1px solid var(--color-border-primary);background:var(--color-bg-primary);color:var(--color-content-primary)}
 .doc::backdrop{background:var(--color-overlay)}
-.doc-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-primary)}
+.doc-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-20);background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-primary)}
 .doc-head h2{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
 .doc-x{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer}
 .doc-x svg{width:18px;height:18px}
-.doc-body{padding:20px;font:var(--ts-body-default);color:var(--color-content-secondary)}
-.doc-body p{margin:0 0 12px}
-.doc-body ul{margin:0;padding-inline-start:20px;display:grid;gap:8px}
-.doc-note{padding:8px 12px;background:var(--warn-bg);color:var(--warn-ink);font:var(--ts-body-s)}
-.doc-foot{position:sticky;bottom:0;padding:16px 20px;background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
+.doc-body{padding:var(--space-20);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.doc-body p{margin:0 0 var(--space-12)}
+.doc-body ul{margin:0;padding-inline-start:var(--space-20);display:grid;gap:var(--space-8)}
+.doc-note{padding:var(--space-8) var(--space-12);background:var(--warn-bg);color:var(--warn-ink);font:var(--ts-body-s)}
+.doc-foot{position:sticky;bottom:0;padding:var(--space-16) var(--space-20);background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
+.slot-dlg{width:min(480px,calc(100vw - 32px))}
+.slot-dlg .doc-body p{margin:0}
+.slot-when{display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-16) !important;padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-primary);border-inline-start:3px solid var(--danger);background:var(--color-bg-secondary)}
+.slot-when b{font:var(--ts-body-default-bold);color:var(--color-content-primary)}
+.slot-when span{font:var(--ts-body-s);color:var(--color-content-tertiary);text-decoration:line-through}
+.slot-foot{display:flex;flex-direction:column;gap:var(--space-8)}
+.slot-foot .btn{width:100%}
+.slot-stay{min-height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.slot-stay:hover{border-color:var(--color-content-primary)}
 /* type as on the court page (option Q): an Oswald title, section headings with an orange bar */
 h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
-.step{margin-top:clamp(28px,4.5vh,44px)}
-.step-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 20px}
-.step-head h2{font:var(--ts-title-body);display:flex;align-items:center;gap:12px;margin:0;text-transform:var(--type-case-title)}
+.step{margin-top:clamp(var(--space-24),4.5vh,var(--space-40))}
+.step-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin:0 0 var(--space-20)}
+.step-head h2{font:var(--ts-title-body);display:flex;align-items:center;gap:var(--space-12);margin:0;text-transform:var(--type-case-title)}
 /* (no bar before section headings on checkout: Ahmed) */
 .step-head a{font:var(--ts-body-s);color:var(--color-content-secondary);text-underline-offset:3px}
 .step-head a:hover{color:var(--color-content-accent)}
@@ -116,19 +125,19 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 /* order review */
 .court{display:grid;grid-template-columns:180px minmax(0,1fr);border-bottom:1px solid var(--color-border-primary)}
 .court img{width:100%;height:100%;min-height:120px;object-fit:cover;display:block}
-.court div{padding:16px 20px}
+.court div{padding:var(--space-16) var(--space-20)}
 .court p{margin:0}
 .court .eb{font:var(--ts-body-default);color:var(--color-content-accent)}
 .court strong{font:var(--ts-title-section);text-transform:var(--type-case-title);display:block}
-.court small{display:block;margin-top:4px;font:var(--ts-body-s);line-height:18px;color:var(--color-content-tertiary)}
+.court small{display:block;margin-top:var(--space-4);font:var(--ts-body-s);line-height:18px;color:var(--color-content-tertiary)}
 @media (max-width:639px){.court{grid-template-columns:110px minmax(0,1fr)}.court strong{font-size:var(--fs-20)}}
-.days{list-style:none;margin:0;padding:0 20px}
-.days > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--color-border-primary)}
+.days{list-style:none;margin:0;padding:0 var(--space-20)}
+.days > li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-4) var(--space-16);padding:var(--space-16) 0;border-bottom:1px solid var(--color-border-primary)}
 .days > li:last-child{border-bottom:0}
 .days > li > b{font:var(--ts-body-l-bold);text-transform:var(--type-case-label)}
 .days > li > span{font:var(--ts-body-s-bold);white-space:nowrap}
 .days ul{grid-column:1/-1;list-style:none;margin:0;padding:0;font:var(--ts-body-s);line-height:22px;color:var(--color-content-secondary)}
-.days ul li{display:flex;align-items:center;gap:12px;min-height:32px}
+.days ul li{display:flex;align-items:center;gap:var(--space-12);min-height:32px}
 .days ul li > span:first-child{flex:1;min-width:0}
 .slot-p{font:var(--ts-body-default-bold);color:var(--color-content-primary);white-space:nowrap}
 .days ul li:not(:has(.rm-slot)) .slot-p{margin-inline-end:0}
@@ -137,11 +146,11 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .rm-slot:hover{color:var(--danger);background:var(--color-bg-secondary)}
 
 /* booking for */
-.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
 .ck-who .who{grid-template-columns:repeat(3,minmax(0,1fr))}   /* courts: myself, a child, someone else */
 /* a court booked for one of the account's children: their list opens under the options */
-.kid-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;padding-top:8px}
-.kid-opt{position:relative;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.kid-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--space-8);padding-top:var(--space-8)}
+.kid-opt{position:relative;display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .kid-opt:hover{border-color:var(--color-content-primary)}
 .kid-opt input{position:absolute;opacity:0;pointer-events:none}
 .kid-opt:has(input:focus-visible){outline:2px solid var(--color-brand);outline-offset:3px}
@@ -149,10 +158,10 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .kid-opt .pp-av{flex:none}
 .kid-opt strong{display:block;font:var(--ts-body-l-bold)}
 .kid-opt small{display:block;font:var(--ts-body-s);color:var(--color-content-tertiary)}
-#kidErr{display:none;margin:8px 0 0}
+#kidErr{display:none;margin:var(--space-8) 0 0}
 .kids.bad #kidErr{display:block}
 .kids.bad .kid-opt{border-color:var(--danger)}
-.who-opt{position:relative;display:flex;align-items:center;gap:16px;padding:16px 16px;background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.who-opt{position:relative;display:flex;align-items:center;gap:var(--space-16);padding:var(--space-16) var(--space-16);background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);cursor:pointer;transition:border-color .2s,box-shadow .2s}
 .who-opt:hover{border-color:var(--color-content-primary)}
 .who-opt input{position:absolute;opacity:0;pointer-events:none}
 .who-opt:has(input:focus-visible){outline:2px solid var(--color-brand);outline-offset:3px}
@@ -168,23 +177,23 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .guest{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
 .guest.on{grid-template-rows:1fr}
 .guest > div{overflow:hidden}
-.guest .panel{margin-top:8px}
+.guest .panel{margin-top:var(--space-8)}
 
 /* payer form */
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:20px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:var(--space-20)}
 .form .full{grid-column:1/-1}
 @media (max-width:639px){.form{grid-template-columns:minmax(0,1fr)}}
-.field label{font:var(--ts-body-default-bold);text-transform:var(--type-case-label);display:block;margin-bottom:8px;color:var(--color-content-secondary)}
+.field label{font:var(--ts-body-default-bold);text-transform:var(--type-case-label);display:block;margin-bottom:var(--space-8);color:var(--color-content-secondary)}
 .field label span{text-transform:none;letter-spacing:0;font-family:var(--type-font);font:var(--ts-caption-1);color:var(--color-content-tertiary)}
 .input{display:flex;align-items:center;height:48px;background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);transition:border-color .2s,box-shadow .2s}
 .input:focus-within{border-color:var(--color-content-primary);box-shadow:inset 0 0 0 1px var(--color-content-primary)}
-.input input{flex:1;min-width:0;height:100%;padding:0 16px;border:0;background:transparent;outline:0;font:var(--ts-body-default)}
-.input .pre{display:grid;place-items:center;height:100%;padding:0 12px;border-right:1px solid var(--color-border-primary);background:var(--color-bg-secondary);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.input input{flex:1;min-width:0;height:100%;padding:0 var(--space-16);border:0;background:transparent;outline:0;font:var(--ts-body-default)}
+.input .pre{display:grid;place-items:center;height:100%;padding:0 var(--space-12);border-right:1px solid var(--color-border-primary);background:var(--color-bg-secondary);font:var(--ts-body-default);color:var(--color-content-secondary)}
 .field.bad .input{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
-.err{display:none;margin:8px 0 0;font:var(--ts-body-s);line-height:18px;color:var(--danger)}
+.err{display:none;margin:var(--space-8) 0 0;font:var(--ts-body-s);line-height:18px;color:var(--danger)}
 .field.bad .err{display:block}
-.agree{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 16px}   /* the column is capped, so a long terms line wraps on phones */
-.terms{display:flex;gap:12px;align-items:flex-start;margin:0;font:var(--ts-body-s);line-height:20px;color:var(--color-content-secondary);cursor:pointer;width:max-content;max-width:100%}
+.agree{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-12);margin:0 0 var(--space-16)}   /* the column is capped, so a long terms line wraps on phones */
+.terms{display:flex;gap:var(--space-12);align-items:flex-start;margin:0;font:var(--ts-body-s);line-height:20px;color:var(--color-content-secondary);cursor:pointer;width:max-content;max-width:100%}
 .agree-err{display:none;margin:0;font:var(--ts-body-s);line-height:18px;color:var(--danger)}
 .agree:has(.terms.bad) .agree-err{display:block}
 .terms input{position:absolute;opacity:0;pointer-events:none}
@@ -208,59 +217,59 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .pay .ck-card .days::-webkit-scrollbar-thumb:hover{background:var(--color-content-tertiary)}
 @supports not selector(::-webkit-scrollbar){.pay .ck-card .days{scrollbar-width:thin;scrollbar-color:var(--color-content-disabled) var(--color-bg-secondary)}}
 @media (max-width:1023px){.pay{position:static;display:block;max-height:none}.pay .ck-card{display:block;max-height:none}.pay .ck-card .days{overflow:visible}}
-.pay-title{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);margin:0 0 12px;color:var(--color-content-secondary)}
-.rows{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font:var(--ts-body-s);line-height:20px}
+.pay-title{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);margin:0 0 var(--space-12);color:var(--color-content-secondary)}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:var(--space-8) var(--space-16);margin:0;font:var(--ts-body-s);line-height:20px}
 .rows dt{color:var(--color-content-tertiary)}
 .rows dd{margin:0;text-align:end}
-.total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:16px 0 16px;padding-top:16px;border-top:1px solid var(--color-border-secondary)}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-16);margin:var(--space-16) 0 var(--space-16);padding-top:var(--space-16);border-top:1px solid var(--color-border-secondary)}
 .total small{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);color:var(--color-content-secondary)}
 /* the total matches the court page's bottom bar: label face, 22px (Ahmed: 40px Anton was too large) */
 .total strong{font:var(--ts-title-body)}
-.charge{margin:-6px 0 16px;font:var(--ts-body-s);line-height:18px;color:var(--color-content-secondary)}
-.btn{font:var(--ts-body-l-bold);display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;padding:0 24px;background:var(--color-brand);border:0;color:var(--neutral-0);text-decoration:none;cursor:pointer;transition:background-color .25s;text-transform:var(--type-case-label)}
+.charge{margin:-4px 0 var(--space-16);font:var(--ts-body-s);line-height:18px;color:var(--color-content-secondary)}
+.btn{font:var(--ts-body-l-bold);display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:56px;padding:0 var(--space-24);background:var(--color-brand);border:0;color:var(--neutral-0);text-decoration:none;cursor:pointer;transition:background-color .25s;text-transform:var(--type-case-label)}
 .btn:hover:not(:disabled){background:var(--color-bg-accent-hover)}
 .btn:disabled{background:var(--color-border-primary);color:var(--color-content-tertiary);cursor:progress}
 .btn svg{width:20px;height:20px}
 .btn .spin{width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.secure{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;font:var(--ts-body-s);line-height:18px;color:var(--color-content-tertiary)}
+.secure{display:flex;gap:var(--space-8);align-items:flex-start;margin:var(--space-16) 0 0;font:var(--ts-body-s);line-height:18px;color:var(--color-content-tertiary)}
 .secure svg{flex:none;width:16px;height:16px;margin-top:1px}
-.alert{margin:16px 0 0;padding:12px 16px;font:var(--ts-body-s);line-height:18px;border-left:3px solid var(--danger);background:#FEF2F2;color:#991B1B}
+.alert{margin:var(--space-16) 0 0;padding:var(--space-12) var(--space-16);font:var(--ts-body-s);line-height:18px;border-left:3px solid var(--danger);background:#FEF2F2;color:#991B1B}
 .alert.warn{border-color:#D97706;background:var(--warn-bg);color:var(--warn-ink)}
 .alert code{font:var(--ts-caption-1)}
 
 /* training program checkout (order.kind 'program', from program.html): sessions, add-ons and player in the main column */
-.pk-body{padding:16px 24px 24px}
-.pk-note{margin:0 0 12px;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.pk-body{padding:var(--space-16) var(--space-24) var(--space-24)}
+.pk-note{margin:0 0 var(--space-12);font:var(--ts-body-s);color:var(--color-content-secondary)}
 /* Your sessions, "soonest first" (Ahmed's pick from sessions-options.html, option H): the next three sessions in
    full, the first one marked; the rest behind "Show all" with a line saying how many and until when */
-.pk-ses-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pk-ses-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
 .pk-ses-head a{font:var(--ts-body-default-bold);color:var(--color-content-primary);text-underline-offset:3px}
 /* view only (Ahmed): a plain list with dividers, nothing that reads as a choice: no boxes, no brand ring, neutral numbers */
 .pk-next{list-style:none;margin:-12px 0 0;padding:0}   /* the first row sits under the card heading's divider, so no line of its own */
-.pk-next li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--color-border-primary)}
-.pk-next li > span:nth-child(2){display:grid;gap:4px;min-width:0}
+.pk-next li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:var(--space-16);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary)}
+.pk-next li > span:nth-child(2){display:grid;gap:var(--space-4);min-width:0}
 .pk-next b{font:var(--ts-body-l-bold)}
 .pk-next small{font:var(--ts-body-s);color:var(--color-content-secondary)}
 .pk-next bdi{white-space:nowrap}
 .pk-n{display:grid;place-items:center;width:32px;height:32px;font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
 .pk-next em,.ses-dlg-b em{font:var(--ts-caption-1-bold);font-style:normal;color:var(--color-content-tertiary)}
-.pk-rest{margin:16px 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.pk-more{display:block;margin-top:8px;padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pk-rest{margin:var(--space-16) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.pk-more{display:block;margin-top:var(--space-8);padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pk-save span{color:var(--color-content-accent)!important;white-space:normal!important}
-.pk-kit{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px;border:1px solid var(--color-border-secondary)}
-.pk-kit.on{border:2px solid var(--color-brand);padding:15px;background:var(--color-bg-accent-subtle)}
+.pk-kit{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:var(--space-4) var(--space-16);align-items:center;padding:var(--space-16);border:1px solid var(--color-border-secondary)}
+.pk-kit.on{border:2px solid var(--color-brand);padding:var(--space-16);background:var(--color-bg-accent-subtle)}
 .pk-ic{grid-row:span 2;display:grid;place-items:center;width:64px;aspect-ratio:1;background:var(--color-bg-secondary);color:var(--color-content-accent)}
 .pk-ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
 .pk-kit strong{font:var(--ts-body-l-bold)}
 .pk-kit p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
 .pk-pr{font:var(--ts-title-body);white-space:nowrap}
-.pk-add{grid-column:3;height:40px;padding:0 16px;border:1px solid var(--color-content-primary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.pk-add{grid-column:3;height:40px;padding:0 var(--space-16);border:1px solid var(--color-content-primary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
 .pk-add[aria-pressed=true]{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle);color:var(--color-content-primary)}
-.pk-opts{grid-column:1/-1;display:grid;gap:12px;padding-top:12px;margin-top:8px;border-top:1px solid var(--color-border-primary)}
-.pk-lbl{display:block;margin-bottom:8px;font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
-.pk-chips{display:flex;flex-wrap:wrap;gap:8px}
-.pk-chip{height:40px;padding:0 12px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.pk-opts{grid-column:1/-1;display:grid;gap:var(--space-12);padding-top:var(--space-12);margin-top:var(--space-8);border-top:1px solid var(--color-border-primary)}
+.pk-lbl{display:block;margin-bottom:var(--space-8);font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
+.pk-chips{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.pk-chip{height:40px;padding:0 var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
 /* selected = the plan card's style everywhere: 2px brand, tint, ink text */
 .pk-chip[aria-checked=true]{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle);color:var(--color-content-primary)}
 .pk-qty{display:inline-flex;align-items:center;border:1px solid var(--color-border-secondary)}
@@ -270,19 +279,19 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .pk-kit .err{grid-column:1/-1}
 .pk-pr small{font:var(--ts-body-s);color:var(--color-content-tertiary)}
 /* the kit, per participant: one row each (name + Add), sizes under it once added */
-.pk-people{grid-column:1/-1;display:grid;margin-top:12px;border-top:1px solid var(--color-border-primary)}
-.pk-person{display:grid;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-border-primary)}
+.pk-people{grid-column:1/-1;display:grid;margin-top:var(--space-12);border-top:1px solid var(--color-border-primary)}
+.pk-person{display:grid;gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary)}
 .pk-person:last-child{border-bottom:0;padding-bottom:0}
-.pk-person-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pk-person-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16)}
 .pk-person-row strong{font:var(--ts-body-l-bold);min-width:0}
 .pk-person .pk-add{grid-column:auto}
 .pk-person.on .pk-add{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle);color:var(--color-content-primary)}
 .pk-person .err{margin:0}
 .pk-person.bad .err{display:block}
-.pk-empty{margin:12px 0 0}
+.pk-empty{margin:var(--space-12) 0 0}
 /* participants: a list of people to tick, then "Add new participant" (opens a short form in place) */
-.pp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.pp{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:16px;width:100%;padding:12px 16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pp-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8)}
+.pp{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;align-items:center;gap:var(--space-16);width:100%;padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background-color .2s}
 .pp:hover:not(:disabled){border-color:var(--color-content-primary)}
 .pp[aria-checked=true]{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle);color:var(--color-content-primary)}
 .pp:disabled{cursor:default}
@@ -291,7 +300,7 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .pp:disabled:not(.no){opacity:.5}
 .pp-av{display:grid;place-items:center;width:40px;height:40px;background:var(--color-bg-secondary);font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
 .pp[aria-checked=true] .pp-av{background:var(--color-bg-primary);color:var(--color-content-primary)}
-.pp-txt{display:grid;gap:4px;min-width:0}
+.pp-txt{display:grid;gap:var(--space-4);min-width:0}
 .pp-txt strong{font:var(--ts-body-l-bold)}
 .pp-txt small{font:var(--ts-body-s);color:var(--color-content-secondary)}
 .pp.no small{color:var(--color-content-tertiary)}
@@ -300,14 +309,14 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .pp[aria-checked=true] .pp-box{border-color:var(--color-brand);background:var(--color-brand);color:var(--neutral-0)}
 .pp[aria-checked=true] .pp-box svg{opacity:1}
 .pp.no .pp-box{visibility:hidden}
-.pp-cap{margin:12px 0 0}
-#ppCard .err#ppErr{margin:12px 0 0}
+.pp-cap{margin:var(--space-12) 0 0}
+#ppCard .err#ppErr{margin:var(--space-12) 0 0}
 /* the add-a-child popup (program checkout): the child form + "Save to My children", ticked by default */
 .kid-dlg{width:min(600px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto}
-.kid-dlg .kf{border:0;padding:24px}
-.kid-dlg .kf-h{font:var(--ts-title-body);text-transform:var(--type-case-title);padding-inline-end:48px}
+.kid-dlg .kf{border:0;padding:var(--space-24)}
+.kid-dlg .kf-h{font:var(--ts-title-body);text-transform:var(--type-case-title);padding-inline-end:var(--space-48)}
 .kid-x{position:absolute;top:16px;inset-inline-end:16px}
-.kf-save{position:relative;display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--color-bg-secondary);cursor:pointer}
+.kf-save{position:relative;display:flex;align-items:flex-start;gap:var(--space-12);padding:var(--space-16);background:var(--color-bg-secondary);cursor:pointer}
 .kf-save input{position:absolute;opacity:0;pointer-events:none}
 .kf-sbox{display:grid;place-items:center;flex:none;width:22px;height:22px;border:1.5px solid var(--color-border-secondary);background:var(--color-bg-primary)}
 .kf-sbox svg{width:14px;height:14px;opacity:0}
@@ -315,101 +324,101 @@ h1{font:var(--ts-title-screen);margin:0;text-transform:var(--type-case-title)}
 .kf-save input:checked + .kf-sbox svg{opacity:1}
 .kf-save input:focus-visible + .kf-sbox{outline:2px solid var(--color-brand);outline-offset:2px}
 .kf-save strong{display:block;font:var(--ts-body-l-bold)}
-.kf-save small{display:block;margin-top:4px;font:var(--ts-body-s);color:var(--color-content-secondary)}
-@media (max-width:639px){.kid-dlg .kf{padding:16px}}
+.kf-save small{display:block;margin-top:var(--space-4);font:var(--ts-body-s);color:var(--color-content-secondary)}
+@media (max-width:639px){.kid-dlg .kf{padding:var(--space-16)}}
 #ppCard.bad #ppErr{display:block}
 #ppCard.bad .pp:not(:disabled){border-color:var(--danger)}
-.pp-addbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;padding:0 16px;margin-top:8px;border:1px dashed var(--color-content-disabled);background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s}
+.pp-addbtn{display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:48px;padding:0 var(--space-16);margin-top:var(--space-8);border:1px dashed var(--color-content-disabled);background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s}
 .pp-addbtn:hover{border-color:var(--color-content-primary)}
 .pp-addbtn svg{width:18px;height:18px}
-.pp-form{display:grid;gap:16px;margin-top:8px;padding:16px;border:1px solid var(--color-content-primary);background:var(--color-bg-primary)}
+.pp-form{display:grid;gap:var(--space-16);margin-top:var(--space-8);padding:var(--space-16);border:1px solid var(--color-content-primary);background:var(--color-bg-primary)}
 .pp-form-h{margin:0;font:var(--ts-body-l-bold)}
-.pp-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pp-row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16)}
 .pp-gender .pk-chip{flex:1;height:48px}
 .pp-save{margin:0}
 .pp-why{margin:0}
 .pp-why.on{display:block}
-.pp-actions{display:flex;align-items:center;gap:16px}
+.pp-actions{display:flex;align-items:center;gap:var(--space-16)}
 .pp-ok{background:var(--color-content-primary);color:var(--neutral-0)}
 .pp-cancel{padding:0;border:0;background:none;color:var(--color-content-secondary);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media (max-width:639px){.ck-card .ck-card-head{padding:16px}.pk-body{padding:16px}.ck-card .days{padding:8px 16px 0}.ck-card .ck-sum{padding:16px}.ck-days-h{padding:16px 16px 0}.pp{padding:12px;gap:12px}.pp-row2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:639px){.ck-card .ck-card-head{padding:var(--space-16)}.pk-body{padding:var(--space-16)}.ck-card .days{padding:var(--space-8) var(--space-16) 0}.ck-card .ck-sum{padding:var(--space-16)}.ck-days-h{padding:var(--space-16) var(--space-16) 0}.pp{padding:var(--space-12);gap:var(--space-12)}.pp-row2{grid-template-columns:minmax(0,1fr)}}
 .pk-kit.bad .err{display:block}
 .pk-kit.bad{border-color:var(--danger)}
 .days li span bdi{white-space:nowrap}
-@media (max-width:639px){.pk-next li{gap:12px}.pk-kit{grid-template-columns:56px minmax(0,1fr)}.pk-ic{width:56px}.pk-kit .pk-pr{grid-column:2}.pk-add{grid-column:1/-1}}
+@media (max-width:639px){.pk-next li{gap:var(--space-12)}.pk-kit{grid-template-columns:56px minmax(0,1fr)}.pk-ic{width:56px}.pk-kit .pk-pr{grid-column:2}.pk-add{grid-column:1/-1}}
 .ck-main .ck-who[hidden]{display:none}
 #ckCrumbs{grid-area:crumbs}
-.gp-list{list-style:none;margin:0;padding:0 24px 8px}.gp-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;padding:14px 0;border-top:1px solid var(--color-border-primary)}.gp-list li:first-child{border-top:0}.gp-list b{font:var(--ts-body-default-bold)}.gp-list span{grid-column:1;font:var(--ts-body-s);color:var(--color-content-secondary)}.gp-list em{grid-column:2;grid-row:1/3;align-self:center}.gp-list .gp-x{grid-column:3;grid-row:1/3}
+.gp-list{list-style:none;margin:0;padding:0 var(--space-24) var(--space-8)}.gp-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--space-2) var(--space-12);padding:var(--space-12) 0;border-top:1px solid var(--color-border-primary)}.gp-list li:first-child{border-top:0}.gp-list b{font:var(--ts-body-default-bold)}.gp-list span{grid-column:1;font:var(--ts-body-s);color:var(--color-content-secondary)}.gp-list em{grid-column:2;grid-row:1/3;align-self:center}.gp-list .gp-x{grid-column:3;grid-row:1/3}
 /* who's playing, picked here (Ahmed, 2026-11-18): tick rows, guests, add a guest; the same look as game.html had */
 .gp-left{font:var(--ts-body-s-bold);color:var(--color-content-secondary)}
-.gp-body{display:grid;gap:8px;padding:0 24px 24px}
-.gp-hint{margin:0 0 4px;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.ck-card > .gp-hint{padding:0 24px 24px}
-.gp-opt{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 18px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);text-align:start;font:inherit;color:inherit;cursor:pointer}
+.gp-body{display:grid;gap:var(--space-8);padding:0 var(--space-24) var(--space-24)}
+.gp-hint{margin:0 0 var(--space-4);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ck-card > .gp-hint{padding:0 var(--space-24) var(--space-24)}
+.gp-opt{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:var(--space-12);padding:var(--space-16) var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);text-align:start;font:inherit;color:inherit;cursor:pointer}
 .gp-opt:hover:not(:disabled){border-color:var(--color-content-primary)}
 .gp-opt:disabled{cursor:not-allowed}
 .gp-opt:disabled b{opacity:.5}
 .gp-opt:disabled small{color:var(--danger)}
 .gp-opt .box{display:grid;place-items:center;width:20px;height:20px;border:2px solid var(--color-border-strong);background:var(--color-bg-primary)}
 .gp-opt .box svg{width:14px;height:14px;opacity:0}
-.gp-opt[aria-checked=true],.gp-gst{padding:15px 17px;border:2px solid var(--color-brand);background:var(--color-bg-accent-subtle)}
+.gp-opt[aria-checked=true],.gp-gst{padding:var(--space-16) var(--space-16);border:2px solid var(--color-brand);background:var(--color-bg-accent-subtle)}
 .gp-opt[aria-checked=true] .box,.gp-gst .box{border-color:var(--color-brand);background:var(--color-brand)}
 .gp-opt[aria-checked=true] .box svg,.gp-gst .box svg{opacity:1}
 .gp-opt b{display:block;font:var(--ts-body-l-bold)}
 .gp-opt small{display:block;font:var(--ts-body-s);color:var(--color-content-secondary)}
 .gp-gst{grid-template-columns:20px minmax(0,1fr) auto auto;cursor:default}
-.gp-x{display:grid;place-items:center;width:32px;height:32px;margin:-6px -8px;padding:0;border:0;background:none;color:var(--color-content-primary);cursor:pointer}
+.gp-x{display:grid;place-items:center;width:32px;height:32px;margin:-4px -8px;padding:0;border:0;background:none;color:var(--color-content-primary);cursor:pointer}
 .gp-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .gp-x:hover{color:var(--danger)}
-.gp-add-b{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;border:1px dashed var(--color-border-strong);background:var(--color-bg-primary);font:var(--ts-body-default-bold);color:var(--color-content-primary);cursor:pointer}
+.gp-add-b{display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:52px;border:1px dashed var(--color-border-strong);background:var(--color-bg-primary);font:var(--ts-body-default-bold);color:var(--color-content-primary);cursor:pointer}
 .gp-add-b:hover:not(:disabled){border-color:var(--color-content-primary)}
 .gp-add-b:disabled{cursor:not-allowed;color:var(--color-content-disabled)}
 .gp-add-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-.gp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px;border:1px solid var(--color-border-secondary)}
+.gp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-secondary)}
 .gp-form .full{grid-column:1/-1}
-.gp-form-acts{display:flex;gap:8px}
+.gp-form-acts{display:flex;gap:var(--space-8)}
 .gp-err{margin:0;font:var(--ts-body-s);color:var(--danger)}
 .ck-card.bad{border-color:var(--danger)}
-@media (max-width:639px){.gp-list{padding:0 16px 8px}.gp-body{padding:0 16px 16px}.ck-card > .gp-hint{padding:0 16px 16px}.gp-form{grid-template-columns:minmax(0,1fr)}}
-.missing{max-width:560px;margin:calc(90px + 12vh) auto;padding:32px;text-align:center}
+@media (max-width:639px){.gp-list{padding:0 var(--space-16) var(--space-8)}.gp-body{padding:0 var(--space-16) var(--space-16)}.ck-card > .gp-hint{padding:0 var(--space-16) var(--space-16)}.gp-form{grid-template-columns:minmax(0,1fr)}}
+.missing{max-width:560px;margin:calc(90px + 12vh) auto;padding:var(--space-32);text-align:center}
 .missing h1{font:var(--ts-title-screen);text-transform:var(--type-case-title)}
 .missing p{color:var(--color-content-secondary)}
-.missing .btn{width:auto;display:inline-flex;margin-top:12px}
+.missing .btn{width:auto;display:inline-flex;margin-top:var(--space-12)}
 /* participants by quantity: the Places stepper, then one row per place; the open place shows its picker */
-.pp-qty{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--color-border-primary)}
-.pp-qty-t{display:grid;gap:4px}
+.pp-qty{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding-bottom:var(--space-16);border-bottom:1px solid var(--color-border-primary)}
+.pp-qty-t{display:grid;gap:var(--space-4)}
 .pp-qty-t strong{font:var(--ts-body-l-bold)}
 .pp-qty-t small{font:var(--ts-body-s);color:var(--color-content-secondary)}
-.pp-note{margin:16px 0}
-.pp-places{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pp-note{margin:var(--space-16) 0}
+.pp-places{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8)}
 .pp-place{border:1px solid var(--color-border-secondary);background:var(--color-bg-primary)}
 .pp-place.empty{border-style:dashed}
 .pp-place.bad{border-color:var(--danger);border-style:solid}
-.pp-place-h{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:16px;min-height:64px;padding:12px 16px}
+.pp-place-h{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:var(--space-16);min-height:64px;padding:var(--space-12) var(--space-16)}
 .pp-place.empty .pp-place-h{grid-template-columns:64px minmax(0,1fr)}
 .pp-pn{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary);white-space:nowrap}
-.pp-who{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+.pp-who{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:var(--space-12);min-width:0}
 .pp-change{padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.pp-choose{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:40px;padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-align:start;cursor:pointer}
+.pp-choose{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);width:100%;height:40px;padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-align:start;cursor:pointer}
 .pp-choose svg{flex:none;width:18px;height:18px}
 .pp-place.open .pp-choose svg{transform:rotate(180deg)}
-.pp-pick{display:grid;gap:8px;padding:0 16px 16px}
+.pp-pick{display:grid;gap:var(--space-8);padding:0 var(--space-16) var(--space-16)}
 .pp-dot{width:20px;height:20px;border:2px solid var(--color-border-secondary);border-radius:50%}
 .pp[aria-checked=true] .pp-dot{border:6px solid var(--color-brand)}
 .pp.no .pp-dot,.pp:disabled .pp-dot{visibility:hidden}
 .pp-pick .pp-addbtn{margin-top:0}
-@media (max-width:639px){.pp-place-h{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px}.pp-place-h .pp-pn{grid-column:1/-1}.pp-place.empty .pp-place-h{grid-template-columns:minmax(0,1fr)}.pp-pick{padding:0 12px 12px}}
+@media (max-width:639px){.pp-place-h{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-8) var(--space-12);padding:var(--space-12)}.pp-place-h .pp-pn{grid-column:1/-1}.pp-place.empty .pp-place-h{grid-template-columns:minmax(0,1fr)}.pp-pick{padding:0 var(--space-12) var(--space-12)}}
 /* the kit: its own quantity, then a size row per kit */
-.pk-kq{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border-primary)}
+.pk-kq{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin-top:var(--space-16);padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
 .pk-kq .pk-lbl{margin:0}
-.pk-sizes{grid-column:1/-1;display:grid;gap:16px;margin-top:16px}
-.pk-size{display:grid;gap:8px}
+.pk-sizes{grid-column:1/-1;display:grid;gap:var(--space-16);margin-top:var(--space-16)}
+.pk-size{display:grid;gap:var(--space-8)}
 .pk-size .pk-lbl{margin:0}
 .pk-size .err{margin:0}
 .pk-size.bad .err{display:block}
 .pk-size.bad .pk-chip:not([aria-checked=true]){border-color:var(--danger)}
 /* booking for a child: the pane under the two options; the same options as buttons inside a program place */
-.kid-pane{display:grid;gap:12px;padding-top:16px}
+.kid-pane{display:grid;gap:var(--space-12);padding-top:var(--space-16)}
 .kids.bad .kd-btn{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
 .kids.bad .kd .err{display:block}
 button.who-opt{width:100%;text-align:start;font:inherit;color:inherit}
@@ -419,50 +428,50 @@ button.who-opt{width:100%;text-align:start;font:inherit;color:inherit}
 button.who-opt:disabled{cursor:not-allowed;border-color:var(--color-border-primary);background:var(--color-bg-secondary)}
 button.who-opt:disabled strong{opacity:.5}
 button.who-opt:disabled small{color:var(--danger)}
-.pp-pick .who{margin-bottom:4px}
-.pp-note2{margin:0 0 12px;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.pp-pick .who{margin-bottom:var(--space-4)}
+.pp-note2{margin:0 0 var(--space-12);font:var(--ts-body-s);color:var(--color-content-secondary)}
 /* ladies hours: the rule under Booking for; For myself is off for an account that isn't female */
-.lady-note{margin:16px 0 0;padding:12px 16px;border-inline-start:4px solid var(--color-programme-women);background:var(--color-bg-secondary);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.lady-note{margin:var(--space-16) 0 0;padding:var(--space-12) var(--space-16);border-inline-start:4px solid var(--color-programme-women);background:var(--color-bg-secondary);font:var(--ts-body-s);color:var(--color-content-secondary)}
 .who-opt.off{cursor:not-allowed;border-color:var(--color-border-primary);background:var(--color-bg-secondary)}
 .who-opt.off strong{opacity:.5}
 .who-opt.off small{color:var(--danger)}
-.alert .doc-link{margin-inline-start:6px;font-weight:600}
+.alert .doc-link{margin-inline-start:var(--space-4);font-weight:600}
 [hidden]{display:none!important}
 /* all sessions popup (from "Show all" on Your sessions) */
-.ses-dlg .doc-head{align-items:flex-start;padding:16px 24px}
-.ses-dlg-t{display:grid;gap:4px}
+.ses-dlg .doc-head{align-items:flex-start;padding:var(--space-16) var(--space-24)}
+.ses-dlg-t{display:grid;gap:var(--space-4)}
 .ses-dlg-t p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.ses-dlg-b{display:grid;gap:24px;padding:16px 24px 24px}
-.ses-dlg-b h3{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 8px;font:var(--ts-body-l-bold)}
+.ses-dlg-b{display:grid;gap:var(--space-24);padding:var(--space-16) var(--space-24) var(--space-24)}
+.ses-dlg-b h3{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-16);margin:0 0 var(--space-8);font:var(--ts-body-l-bold)}
 .ses-dlg-b h3 small{font:var(--ts-body-s);color:var(--color-content-tertiary)}
 .ses-dlg-b ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--color-border-primary)}
-.ses-dlg-b li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:16px;padding:8px 0;border-bottom:1px solid var(--color-border-primary)}
+.ses-dlg-b li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:var(--space-16);padding:var(--space-8) 0;border-bottom:1px solid var(--color-border-primary)}
 .ses-dlg-b li b{font:var(--ts-body-default-bold)}
 .ses-dlg-b li > span:last-child{font:var(--ts-body-s);color:var(--color-content-secondary)}
-@media (max-width:639px){.ses-dlg .doc-head{padding:16px}.ses-dlg-b{padding:16px}.ses-dlg-b li{gap:12px}}
+@media (max-width:639px){.ses-dlg .doc-head{padding:var(--space-16)}.ses-dlg-b{padding:var(--space-16)}.ses-dlg-b li{gap:var(--space-12)}}
 /* hover never hides a selection */
 .pk-chip[aria-checked=true]:hover,.pp[aria-checked=true]:hover:not(:disabled),.pk-add[aria-pressed=true]:hover{border-color:var(--color-brand)}
 /* ---------- Booking summary card, as in Figma (court 117:56299, program 117:56385; Ahmed 2026-11-17): photo with the sport,
    name (and a program's start day and time); "Booking summary"; groups (a day, or the plan / add-ons) under a grey heading,
    each line with its price and a remove (×), a line between groups; then the total ---------- */
-.ck-card .ck-photo > div{display:flex;flex-direction:column;gap:4px}
+.ck-card .ck-photo > div{display:flex;flex-direction:column;gap:var(--space-4)}
 .ck-card .ck-photo .eb,.ck-card .ck-photo strong{margin:0}
 .ck-card .ck-photo .ck-when{display:block;margin:0;font:var(--ts-body-s);color:var(--neutral-0)}
-.ck-sum-h{margin:0;padding:16px 16px 0;font:var(--ts-title-body);text-transform:var(--type-case-title);color:var(--color-content-primary)}
-.ck-card .days{padding:16px}
+.ck-sum-h{margin:0;padding:var(--space-16) var(--space-16) 0;font:var(--ts-title-body);text-transform:var(--type-case-title);color:var(--color-content-primary)}
+.ck-card .days{padding:var(--space-16)}
 .ck-card .days > li{display:block;padding:0;border:0}
-.ck-card .days > li + li{margin-top:16px;padding-top:16px;border-top:1px solid var(--color-border-primary)}
+.ck-card .days > li + li{margin-top:var(--space-16);padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
 .ck-card .days > li > b{display:block;font:var(--ts-body-default);text-transform:none;color:var(--color-content-secondary)}
-.ck-card .days ul{display:grid;gap:12px;margin-top:12px;font:var(--ts-body-default-bold);color:var(--color-content-primary)}
-.ck-card .days ul li{gap:16px;min-height:22px}
+.ck-card .days ul{display:grid;gap:var(--space-12);margin-top:var(--space-12);font:var(--ts-body-default-bold);color:var(--color-content-primary)}
+.ck-card .days ul li{gap:var(--space-16);min-height:22px}
 .ck-card .days ul li > span:first-child{overflow-wrap:anywhere}
 .ck-card .days .slot-p{font:var(--ts-body-default-bold);color:var(--color-content-primary)}
-.ck-card .days .rm-slot{width:32px;height:32px;margin:-5px -8px;color:var(--color-content-primary)}
+.ck-card .days .rm-slot{width:32px;height:32px;margin:-4px -8px;color:var(--color-content-primary)}
 .ck-card .days .rm-slot svg{width:16px;height:16px}
 .ck-card .days .rm-slot:hover{color:var(--danger)}
 .ck-card .days .ln-mut{font:var(--ts-body-default);color:var(--color-content-tertiary)}
 .ck-card .days .pk-save span{font:var(--ts-body-s)}
-.ck-card .ck-sum{padding:16px;border-top:1px solid var(--color-border-primary)}
+.ck-card .ck-sum{padding:var(--space-16);border-top:1px solid var(--color-border-primary)}
 .ck-card .total{align-items:center}
 .ck-card .total small{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);color:var(--color-content-primary)}
 .ck-card .total strong{font:var(--ts-display-xs)}
@@ -487,7 +496,8 @@ button.who-opt:disabled small{color:var(--danger)}
       <ul class="days" id="days"></ul>
       <div class="ck-sum">
         <div id="ckOffers"></div>
-        <div class="total"><small>Total</small><strong id="total"></strong></div>
+        <div class="ck-totals"><div id="ckBreak"></div>
+        <div class="total"><small>Total</small><strong id="total"></strong></div></div>
         <p class="charge" id="charge" hidden></p>
       </div>
     </section>
@@ -531,6 +541,12 @@ button.who-opt:disabled small{color:var(--danger)}
   <div class="doc-head"><h2 id="docTitle">Terms and health waiver</h2><button class="doc-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="doc-body" id="docBody"></div>
   <div class="doc-foot"><button class="btn" id="docAgree" type="button">I agree</button></div>
+</dialog>
+<!-- a slot someone else just took (or that started meanwhile): told in a popup, with a way back to step 1 -->
+<dialog class="doc slot-dlg" id="slotDlg" aria-labelledby="slotT" aria-describedby="slotB">
+  <div class="doc-head"><h2 id="slotT"></h2><button class="doc-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="doc-body"><p id="slotB"></p><p class="slot-when" id="slotW"></p></div>
+  <div class="doc-foot slot-foot"><button class="btn" id="slotGo" type="button"></button><button class="slot-stay" type="button" data-close></button></div>
 </dialog>
 <template id="doc-terms">
   <p class="doc-note">Placeholder text: SFA Domes to supply the final terms.</p>
@@ -616,6 +632,22 @@ button.who-opt:disabled small{color:var(--danger)}
   const { SLOT } = window.SFA_SCHEDULE;
   const fmtSlot = s => `${P.time(s)} – ${P.time(s + SLOT)}`;
   const fmtDay = k => { const [y, m, d] = k.split('-').map(Number); return P.date(new Date(y, m - 1, d), 'full'); };
+  // "4:30 PM on 2026-12-01 was just booked…" / "…has already started." → a popup instead of the inline note; returns false for any other error
+  const slotPop = (msg, back) => {
+    const m = /^(\d{1,2}):(\d{2}) ([AP]M) on (\d{4}-\d{2}-\d{2}) (was just booked|has already started)/.exec(msg || ''); if (!m) return false;
+    const min = (+m[1] % 12 + (m[3] === 'PM' ? 12 : 0)) * 60 + +m[2], taken = m[5] === 'was just booked', dlg = $('slotDlg');
+    $('slotT').textContent = t(taken ? 'This time was just booked' : 'This time has already started');
+    $('slotB').textContent = t(taken ? 'Someone booked it while you were checking out. Pick another time and we\'ll keep the rest of your booking.' : 'It started while you were checking out. Pick another time and we\'ll keep the rest of your booking.');
+    $('slotW').innerHTML = `<b>${esc(fmtDay(m[4]))}</b><span>${esc(fmtSlot(min))}</span>`;
+    $('slotGo').textContent = t('Pick another time'); dlg.querySelector('.slot-stay').textContent = t('Not now');
+    $('slotGo').onclick = () => {   // step 1 puts the saved order back, so drop just the lost slot from it first
+      try { const o = JSON.parse(sessionStorage.getItem('sfaOrder')); (o.days || []).forEach(d => { if (d.date === m[4]) d.starts = d.starts.filter(x => x !== min); }); sessionStorage.setItem('sfaOrder', JSON.stringify(o)); } catch (e) {}
+      location.href = back;
+    };
+    if (!dlg.dataset.wired){ dlg.dataset.wired = 1;
+      dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); }); }
+    $('alert').innerHTML = ''; dlg.showModal(); $('slotGo').focus(); return true;
+  };
 
   let order = null;
   try { order = JSON.parse(sessionStorage.getItem('sfaOrder')); } catch (e) {}
@@ -690,10 +722,12 @@ button.who-opt:disabled small{color:var(--danger)}
       $('days').innerHTML = ppl.length ? `<li><b>${t(ppl.length > 1 ? 'Players' : 'Player')}</b><ul>${ppl.map(x => `<li><span>${esc(x.type === 'me' ? t('You') : x.name)}${x.type === 'guest' ? ` <small class="ln-mut">· ${t('Guest')}</small>` : ''}</span><span class="slot-p">${x.free ? `<s>${money(g.price)}</s> ${t('Free')}` : money(g.price)}</span></li>`).join('')}</ul></li>`
         + (ppl.some(x => x.free) ? `<li><span class="ln-mut">${t('Each person’s first open game is free.')}</span></li>` : '')
         : `<li><b>${t('Players')}</b><ul><li><span class="ln-mut">${t("Choose who's playing")}</span><span class="slot-p">${money(g.price)} ${t('/ player')}</span></li></ul></li>`;
-      $('ckOffers').innerHTML = window.SFA_OFFER_UI && ppl.length ? window.SFA_OFFER_UI.applied('game', item, ppl.length, g.price, base) : '';
+      $('ckOffers').innerHTML = window.SFA_OFFER_UI && ppl.length ? window.SFA_OFFER_UI.nudge('game', item, ppl.length, g.price, base) : '';
+      $('ckBreak').innerHTML = window.SFA_OFFER_UI && ppl.length ? (() => { const U = window.SFA_OFFER_UI, free = ppl.filter(x => x.free).length, off = Math.max(0, Math.round((base - amount) * 100) / 100);
+        return U.breakdown({ subtotal: ppl.length * g.price, discounts: [free ? [t('First game free'), free * g.price] : null, off && quote.offer ? U.offerRow({ id: quote.offer.id, save: off }) : null], total: amount }); })() : '';   // price breakdown (Ahmed, 2026-12-02)
       const focused = document.activeElement && pm.contains(document.activeElement) ? (document.activeElement.id ? '#' + document.activeElement.id : document.activeElement.dataset.gpPick ? `[data-gp-pick="${CSS.escape(document.activeElement.dataset.gpPick)}"]` : null) : null;
       pm.innerHTML = players(); if (focused) pm.querySelector(focused)?.focus();
-      const gb = pm.querySelector('#gpCard .gp-body'), gof = window.SFA_OFFER_UI ? window.SFA_OFFER_UI.block('game', item, ppl.length, g.price, base) : '';   // offers that count players show here (Ahmed, 2026-11-18)
+      const gb = pm.querySelector('#gpCard .gp-body'), gof = window.SFA_OFFER_UI ? window.SFA_OFFER_UI.block('game', item, ppl.length, g.price, null, base) : '';   // offers that count players show here (Ahmed, 2026-11-18)
       if (gb && gof) gb.insertAdjacentHTML('beforeend', `<div class="ck-of">${gof}</div>`);
       $('total').innerHTML = !ppl.length ? '—' : amount ? (quote.offer ? `<s class="of-was">${money(base)}</s> ` : '') + money(amount) : t('Free of charge');
       $('charge').hidden = true;
@@ -846,7 +880,9 @@ button.who-opt:disabled small{color:var(--danger)}
       $('days').innerHTML = `<li><b>${plan} · ${t('{n} sessions', { n })}</b><ul>${people}${save}</ul></li>`
         + (k ? `<li><b>${t('Add-ons')}</b><ul><li><span>× ${k} ${esc(tx(K.name))}</span><span class="slot-p">${money(K.price * k)}</span>${rm('kit', 'kit', `${k} × ${tx(K.name)}`)}</li></ul></li>` : '');
       const o = offerP();
-      $('ckOffers').innerHTML = planPrice && window.SFA_OFFER_UI ? window.SFA_OFFER_UI.applied('program', { sport: p.sport, program: order.program }, picked().length, planPrice) : '';
+      $('ckOffers').innerHTML = planPrice && window.SFA_OFFER_UI ? window.SFA_OFFER_UI.nudge('program', { sport: p.sport, program: order.program }, picked().length, planPrice) : '';
+      $('ckBreak').innerHTML = planPrice && window.SFA_OFFER_UI ? (() => { const U = window.SFA_OFFER_UI, h = heads(), kits = kitsOn().length * K.price, save = Math.round((planFull - planPrice) * h * 100) / 100;
+        return U.breakdown({ subtotal: planFull * h + kits, discounts: [save > 0 ? [t(renewing ? 'Renewal discount' : 'Plan saving'), save] : null, o ? U.offerRow({ id: o.o.id, save: o.save }) : null], total: total() }); })() : '';   // price breakdown (Ahmed, 2026-12-02)
       $('total').innerHTML = total() ? (o ? `<s class="of-was">${money(total() + o.save)}</s> ` : '') + money(total()) : t('Free of charge');
       const sar = P.currency === 'SAR'; $('charge').hidden = sar || !total();
       if (!sar && total()) $('charge').innerHTML = t("You'll be charged {amount} in Saudi riyals.", { amount: `<span class="sfa-money"><span class="sfa-sar" role="img" aria-label="SAR"></span>${total().toLocaleString('en-US')}</span>` });
@@ -903,15 +939,13 @@ button.who-opt:disabled small{color:var(--danger)}
     function ppCard(focus){
       if (!$('ppBody')) return;
       const on = order.people.places, full = picked().length >= maxPick;
-      const each = planPrice ? t('{amount} each', { amount: money(planPrice) }) : t('Free of charge');
-      $('ppBody').innerHTML = `<p class="pk-note pp-note">${t('Tick everyone taking part. Each one gets their own tickets.')} ${each} · ${t('up to {n}', { n: maxPick })}</p>
+      $('ppBody').innerHTML = `${planPrice && window.SFA_OFFER_UI ? `<div class="ck-of ck-of-top">${window.SFA_OFFER_UI.block('program', { sport: p.sport, program: order.program }, picked().length, planPrice)}</div>` : ''}
         ${note ? `<p class="pp-note2" role="status">${esc(note)}</p>` : ''}
-        ${!me ? '' : !kidsLoaded ? `<p class="kd-note">${t('Loading your children…')}</p>` : `<ul class="pp-list">${cands().map(c => { const r = why(c), ck = on.includes(c.key) && !r, off = !!r || (!ck && full);
+        ${!me ? '' : !kidsLoaded ? `<p class="kd-note">${t('Loading your children…')}</p>` : `${cands().some(c => !why(c)) ? '' : `<p class="pp-note2">${t('No one in your account fits this program yet. Add a child who does.')}</p>`}<ul class="pp-list">${cands().filter(c => !why(c)).map(c => { const r = why(c), ck = on.includes(c.key) && !r, off = !!r || (!ck && full);   // only people who can take part are listed (Ahmed, 2026-12-02)
           return `<li><button type="button" class="pp${r ? ' no' : ''}" role="checkbox" aria-checked="${ck}" data-pick="${esc(c.key)}"${off ? ' disabled' : ''}><span class="pp-av" aria-hidden="true">${esc(initials(c.name))}</span>
             <span class="pp-txt"><strong>${esc(c.name)}${c.you ? ` (${t('You')})` : ''}</strong><small>${!r && off ? t('Up to {n} people', { n: maxPick }) : meta(c)}</small></span><span class="pp-box" aria-hidden="true">${CHECK}</span></button></li>`; }).join('')}</ul>`}
         <button type="button" class="pp-addbtn" data-kadd aria-haspopup="dialog"${full ? ' disabled' : ''}>${PLUS}${t('Add a new child')}</button>
-        <p class="err" id="ppErr">${t('Choose at least one participant.')}</p>
-        ${planPrice && window.SFA_OFFER_UI ? `<div class="ck-of">${window.SFA_OFFER_UI.block('program', { sport: p.sport, program: order.program }, picked().length, planPrice)}</div>` : ''}`;   // offers that count participants show here (Ahmed, 2026-11-18)
+        <p class="err" id="ppErr">${t('Choose at least one participant.')}</p>`;
       if (focus) $('ppBody').querySelector(focus)?.focus({ preventScroll: true });
     }
     const toggle = key => { const on = order.people.places, i = on.indexOf(key);
@@ -980,7 +1014,7 @@ button.who-opt:disabled small{color:var(--danger)}
     function kitCard(){
       if (!$('pkKit')) return;
       const n = order.kitSizes.length;
-      $('pkKit').innerHTML = `<p class="pk-note">${t('Optional extras for training.')}</p><div class="pk-kit" id="kitBox"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 6h14l10 6-4 9-5-2v23H16V19l-5 2-4-9z"/><path d="M19 6a5 5 0 0 0 10 0"/></svg></span>
+      $('pkKit').innerHTML = `<div class="pk-kit" id="kitBox"><span class="pk-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M17 6h14l10 6-4 9-5-2v23H16V19l-5 2-4-9z"/><path d="M19 6a5 5 0 0 0 10 0"/></svg></span>
         <div><strong>${esc(tx(K.name))}</strong><p>${esc(tx(K.items))}</p></div><span class="pk-pr">${money(K.price)} <small>${t('each')}</small></span>
         <div class="pk-kq"><span class="pk-lbl" id="kitQL">${t('Quantity')}</span><span class="pk-qty" role="group" aria-labelledby="kitQL"><button type="button" data-kq="-1" aria-label="${t('Fewer')}"${n <= 0 ? ' disabled' : ''}>−</button><output aria-live="polite">${n}</output><button type="button" data-kq="1" aria-label="${t('More')}"${n >= 10 ? ' disabled' : ''}>+</button></span></div>
 </div>`;
@@ -1014,7 +1048,7 @@ button.who-opt:disabled small{color:var(--danger)}
       const closeUrl = `program.html?p=${encodeURIComponent(order.program)}`;
       const hd = document.createElement('div'); hd.className = 'cf-root'; document.body.prepend(hd);
       const h = document.querySelector('.ck-h');
-      const draw = () => { hd.innerHTML = window.SFA_CF.header(1, closeUrl, window.SFA_CF.PROGRAM_STEPS); h.innerHTML = window.SFA_CF.back(bookUrl); };
+      const draw = () => { hd.innerHTML = window.SFA_CF.header(1, closeUrl, window.SFA_CF.PROGRAM_STEPS, bookUrl); h.innerHTML = ''; h.hidden = true; };
       draw(); addEventListener('sfa:prefs', draw);
     }
     const gate = () => window.SFA_AUTH.require(t('Sign in to book this program.')).then(u => { if (!u) location.href = bookUrl; });
@@ -1083,7 +1117,8 @@ button.who-opt:disabled small{color:var(--danger)}
         + (order.kit ? `<li><b>${t('Add-ons')}</b><ul><li><span>× ${order.kit} ${esc(KIT.name[P.lang] || KIT.name.en)}</span><span class="slot-p">${money(order.kit * KIT.price)}</span><button class="rm-slot" type="button" data-lkrm="1" aria-label="${t('Remove {slot}', { slot: KIT.name[P.lang] || KIT.name.en })}" title="${t('Remove')}">${x}</button></li></ul></li>` : '');
     } else
     $('days').innerHTML = order.days.map(d => `<li><b>${fmtDay(d.date)}</b><ul>${d.starts.map(s => `<li><span>${fmtSlot(s)}</span><span class="slot-p">${money(slotPrice)}</span>${count > 1 ? `<button class="rm-slot" type="button" data-date="${d.date}" data-s="${s}" aria-label="${t('Remove {slot}', { slot: `${fmtDay(d.date)} ${fmtSlot(s)}` })}" title="${t('Remove')}">${x}</button>` : ''}</li>`).join('')}</ul></li>`).join('');
-    $('ckOffers').innerHTML = LT ? '' : window.SFA_OFFER_UI ? window.SFA_OFFER_UI.applied('court', { sport: order.sport, court: order.court }, count, slotPrice) : '';
+    $('ckOffers').innerHTML = '';
+    $('ckBreak').innerHTML = window.SFA_OFFER_UI ? window.SFA_OFFER_UI.breakdown({ subtotal: full, discounts: [!LT && offer ? window.SFA_OFFER_UI.offerRow({ id: offer.o.id, save: offer.save }) : null], total }) : '';   // price breakdown (Ahmed, 2026-12-02)
     $('total').innerHTML = (offer ? `<s class="of-was">${money(full)}</s> ` : '') + money(total);
     // prices may show in USD or AED; PayTabs always charges SAR, so say what will actually be charged
     const sar = P.currency === 'SAR';
@@ -1267,9 +1302,9 @@ button.who-opt:disabled small{color:var(--danger)}
     document.documentElement.classList.add('cf', 'cf-ck');
     const closeUrl = LADIES ? 'ladies-hours.html' : `court-details.html?sport=${encodeURIComponent(order.sport)}&court=${order.court}`;
     const steps = LADIES ? window.SFA_CF.LADIES_STEPS : window.SFA_CF.STEPS;
-    const hd = document.createElement('div'); hd.className = 'cf-root'; hd.innerHTML = window.SFA_CF.header(1, closeUrl, steps); document.body.prepend(hd);
-    const h = document.querySelector('.ck-h'); h.innerHTML = window.SFA_CF.back(bookUrl);
-    addEventListener('sfa:prefs', () => { hd.innerHTML = window.SFA_CF.header(1, closeUrl, steps); h.innerHTML = window.SFA_CF.back(bookUrl); });
+    const hd = document.createElement('div'); hd.className = 'cf-root'; hd.innerHTML = window.SFA_CF.header(1, closeUrl, steps, bookUrl); document.body.prepend(hd);
+    const h = document.querySelector('.ck-h'); h.innerHTML = ''; h.hidden = true;   // back lives in the header now (Webook-style)
+    addEventListener('sfa:prefs', () => { hd.innerHTML = window.SFA_CF.header(1, closeUrl, steps, bookUrl); });
   }
 
   // ---- pay: the server creates the PayTabs payment page and we go there
@@ -1291,6 +1326,7 @@ button.who-opt:disabled small{color:var(--danger)}
       const data = await r.json().catch(() => ({}));
       if (r.status === 401){ btn.disabled = false; btn.innerHTML = payLabel; return gate(); }
       if (r.status === 409){ showAlert(`${esc(t(data.error))}<button type="button" class="doc-link" data-reload>${t('Refresh')}</button>`); btn.disabled = false; btn.innerHTML = payLabel; loadKids(); return; }
+      if (!r.ok && slotPop(data.error, bookUrl)){ btn.disabled = false; btn.innerHTML = payLabel; return; }
       if (!r.ok || !data.redirect_url) throw new Error(t(data.error || 'Could not start the payment. Try again.'));
       try { sessionStorage.setItem('sfaCart', data.cartId); } catch (e) {}
       location.href = data.redirect_url;
@@ -1343,6 +1379,15 @@ button.who-opt:disabled small{color:var(--danger)}
   if (!location.hash) history.replaceState(null, '', '#' + cur);
   paint();
 })();
+</script>
+<script>
+/* one look for every booking step (Ahmed, 2026-12-02): on desktop the terms and Pay sit under the summary card, like
+   Continue in step 1; on tablets and phones they go back under the form (the summary comes first there) */
+(() => { const c = document.querySelector('.confirm'), main = document.querySelector('.ck-main'), pay = document.querySelector('.pay');
+  if (!c || !main || !pay) return;
+  const place = () => { const d = innerWidth >= 1024 && document.documentElement.classList.contains('cf-ck');
+    if (d && c.parentElement !== pay) pay.appendChild(c); else if (!d && c.parentElement !== main) main.appendChild(c); };
+  place(); addEventListener('resize', place); new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); })();
 </script>
 </body>
 </html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offers · options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<style>
+/* Review page (Ahmed, 2026-12-02: "i need to see other options for the offers"): other ways to show the court offers
+   in booking step 1, where "Available offers" sits today (f/offers-data.js block(), under the summary on desktop, in the
+   booking section on phones). Every option reads the real offers for Court 5 · Football (20% off 3+ times, 30% off 6+,
+   SAR 230 a time) with SFA_OFFER_BEST / SFA_OFFER_NEXT, so the numbers match what checkout charges.
+   Pick how many times are chosen and the width (desktop side column 360 px, phone 358 px). DS tokens, square corners, RTL. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg-secondary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
+svg{flex:none}
+main{max-width:1180px;margin:0 auto;padding:var(--space-56) var(--space-16) var(--space-96)}
+h1{margin:0 0 var(--space-8);font:var(--ts-display-m);text-transform:var(--type-case-display)}
+.lead{max-width:760px;margin:0 0 var(--space-24);color:var(--color-content-secondary)}
+.ctl{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-16) var(--space-32);margin:0 calc(var(--space-16) * -1) var(--space-40);padding:var(--space-12) var(--space-16);background:var(--color-bg-secondary);border-bottom:1px solid var(--color-border-primary)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4)}
+.grp > span{margin-inline-end:var(--space-8);font:var(--ts-body-s-bold);color:var(--color-content-secondary)}
+.grp button{min-width:40px;height:40px;padding:0 var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.grp button[aria-pressed=true]{border-color:var(--color-content-primary);background:var(--color-content-primary);color:var(--neutral-0)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:var(--space-40) var(--space-32)}
+.opt{display:grid;align-content:start;gap:var(--space-12)}
+.opt-h{display:flex;align-items:center;gap:var(--space-12);margin:0}
+.opt-h b{display:grid;place-items:center;flex:none;min-width:32px;height:32px;padding:0 var(--space-8);background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-default-bold)}
+.opt-h.cur b{background:var(--color-content-primary)}
+.opt-h h2{margin:0;font:var(--ts-title-body)}
+.opt > p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.stage{width:var(--w,360px);max-width:100%;padding:var(--space-16);background:var(--color-bg-primary);border:1px solid var(--color-border-primary)}
+.stage .ctx{margin:0 0 var(--space-12);font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.tag{display:inline-flex;align-items:center;gap:var(--space-4);height:24px;padding:0 var(--space-8);background:var(--color-bg-accent-tag,var(--color-bg-accent-subtle));color:var(--orange-800);font:var(--ts-caption-1-bold);white-space:nowrap}
+.ok{display:inline-flex;align-items:center;gap:var(--space-4);height:24px;padding:0 var(--space-8);background:var(--orange-700,var(--color-brand));color:var(--neutral-0);font:var(--ts-caption-1-bold);white-space:nowrap}
+.ok .ico{width:12px;height:12px;stroke-width:3}
+.muted{color:var(--color-content-secondary)}
+.small{font:var(--ts-caption-1)}
+
+/* Now: the live block (f/offers.css), reproduced so it can sit next to the others */
+.now{display:grid;gap:var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-bg-accent-subtle);border:1px solid color-mix(in srgb,var(--color-brand) 30%,transparent)}
+.now-h{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-s-bold)}
+.now ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8)}
+.now li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:var(--space-8);align-items:start}
+.now li > span:first-child{display:grid;place-items:center;width:18px;height:18px;color:var(--color-content-accent)}
+.now li.on > span:first-child{background:var(--color-brand);color:var(--neutral-0)}
+.now li.on > span:first-child .ico{width:12px;height:12px;stroke-width:3}
+.now b{display:block;font:var(--ts-body-s-bold)}
+.now small{display:block;font:var(--ts-caption-1);color:var(--color-content-secondary)}
+.now em{padding:var(--space-2) var(--space-8);background:var(--color-bg-primary);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal;white-space:nowrap}
+.now .nx{margin:0;padding-top:var(--space-8);border-top:1px solid color-mix(in srgb,var(--color-brand) 25%,transparent);font:var(--ts-body-s-bold)}
+
+/* A · Progress track */
+.pt{display:grid;gap:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-primary)}
+.pt-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8)}
+.pt-h b{font:var(--ts-body-default-bold)}
+.track{position:relative;height:8px;margin:var(--space-24) var(--space-24) var(--space-32);background:var(--color-bg-tertiary)}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--color-brand);transition:width .3s}
+.ms{position:absolute;top:50%;translate:-50% -50%;display:grid;justify-items:center}
+[dir=rtl] .ms{translate:50% -50%}
+.ms span{width:16px;height:16px;background:var(--color-bg-primary);border:2px solid var(--color-border-secondary)}
+.ms.on span{background:var(--color-brand);border-color:var(--color-brand)}
+.ms small{position:absolute;top:22px;font:var(--ts-caption-1-bold);white-space:nowrap}
+.ms em{position:absolute;bottom:22px;font:var(--ts-caption-1);font-style:normal;color:var(--color-content-tertiary);white-space:nowrap}
+.pt-msg{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);margin:0;font:var(--ts-body-s-bold)}
+
+/* B · Tier cards */
+.tc{display:grid;gap:var(--space-8)}
+.tc-h{margin:0;font:var(--ts-body-s-bold)}
+.tc-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
+.tier{display:grid;gap:var(--space-4);align-content:start;padding:var(--space-12);border:1px solid var(--color-border-primary);background:var(--color-bg-primary)}
+.tier.on{border:2px solid var(--color-brand);padding:calc(var(--space-12) - 1px);background:var(--color-bg-accent-subtle)}
+.tier .k{font:var(--ts-caption-1-bold);color:var(--color-content-secondary)}
+.tier .v{font:var(--ts-title-section);color:var(--color-content-primary)}
+.tier .p{font:var(--ts-body-s)}
+.tier .s{margin-top:var(--space-4)}
+
+/* C · Price ladder */
+.pl{border:1px solid var(--color-border-primary)}
+.pl-h{display:flex;align-items:center;gap:var(--space-8);margin:0;padding:var(--space-12) var(--space-16);font:var(--ts-body-s-bold);border-bottom:1px solid var(--color-border-primary)}
+.pl table{width:100%;border-collapse:collapse}
+.pl td{padding:var(--space-12) var(--space-16);font:var(--ts-body-s);border-top:1px solid var(--color-border-primary)}
+.pl tr:first-child td{border-top:0}
+.pl td:last-child{text-align:end;white-space:nowrap}
+.pl tr.on td{background:var(--color-bg-accent-subtle);font-weight:600}
+.pl tr.on td:first-child{box-shadow:inset 3px 0 0 var(--color-brand)}
+[dir=rtl] .pl tr.on td:first-child{box-shadow:inset -3px 0 0 var(--color-brand)}
+.pl .here{display:block;font:var(--ts-caption-1-bold);color:var(--orange-800)}
+.pl-f{margin:0;padding:var(--space-12) var(--space-16);font:var(--ts-body-s-bold);border-top:1px solid var(--color-border-primary)}
+
+/* D · Inside the summary */
+.sum{border:1px solid var(--color-border-primary)}
+.sum-ln{display:flex;justify-content:space-between;gap:var(--space-8);padding:var(--space-8) var(--space-16);font:var(--ts-body-s)}
+.sum-ln:first-child{padding-top:var(--space-16)}
+.nudge{display:grid;gap:var(--space-8);margin:var(--space-8) var(--space-16);padding:var(--space-12);background:var(--color-bg-accent-subtle)}
+.nudge p{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-s-bold)}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-2)}
+.seg i{height:4px;background:var(--color-border-secondary)}
+.seg i.f{background:var(--color-brand)}
+.seg-l{display:flex;justify-content:space-between;font:var(--ts-caption-1);color:var(--color-content-secondary)}
+.sum-of{color:var(--orange-800);font-weight:600}
+.sum-t{display:flex;justify-content:space-between;align-items:baseline;padding:var(--space-12) var(--space-16);border-top:1px solid var(--color-border-primary);font:var(--ts-body-default-bold)}
+.sum-t s{margin-inline-end:var(--space-4);font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.sum-go{padding:0 var(--space-16) var(--space-16)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:48px;border:0;background:var(--color-bg-action,var(--color-brand));color:var(--neutral-0);font:var(--ts-body-default-bold)}
+
+/* E · Coupons */
+.cp{display:grid;gap:var(--space-8)}
+.cp-h{margin:0;font:var(--ts-body-s-bold)}
+.coupon{display:grid;grid-template-columns:88px minmax(0,1fr);border:1px solid var(--color-border-primary);background:var(--color-bg-primary)}
+.coupon .l{display:grid;place-items:center;align-content:center;padding:var(--space-12) var(--space-8);background:var(--color-bg-accent-subtle);border-inline-end:2px dashed color-mix(in srgb,var(--color-brand) 40%,transparent);text-align:center}
+.coupon .l b{font:var(--ts-title-section);color:var(--orange-800)}
+.coupon .l small{font:var(--ts-caption-1-bold);color:var(--orange-800)}
+.coupon .r{display:grid;gap:var(--space-4);align-content:center;padding:var(--space-12)}
+.coupon .r b{font:var(--ts-body-s-bold)}
+.coupon.on{border-color:var(--color-brand)}
+.coupon.on .l{background:var(--color-brand);border-inline-end-color:var(--color-bg-primary)}
+.coupon.on .l b,.coupon.on .l small{color:var(--neutral-0)}
+
+/* F · Banner + toast */
+.bn{display:flex;align-items:center;gap:var(--space-12);padding:var(--space-12) var(--space-16);background:var(--color-content-primary);color:var(--neutral-0)}
+.bn .ico{width:20px;height:20px;color:var(--color-brand)}
+.bn p{margin:0;font:var(--ts-body-s)}
+.bn b{font:var(--ts-body-s-bold)}
+.mock-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--space-4);margin:var(--space-12) 0}
+.mock-cal span{height:28px;background:var(--color-bg-secondary)}
+.mock-cal span.p{background:var(--color-bg-accent-subtle);outline:2px solid var(--color-brand);outline-offset:-2px}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);padding:var(--space-12) var(--space-16);background:var(--color-bg-primary);border:1px solid var(--color-border-primary);box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.toast p{margin:0;font:var(--ts-body-s-bold)}
+.toast.on{border-color:var(--color-brand)}
+</style>
+</head>
+<body>
+<main>
+  <h1 data-t>Offers · options</h1>
+  <p class="lead" data-t>Other ways to show the court offers in booking step 1, where “Available offers” sits today. Every option uses the real offers for Court 5 · Football: 20% off 3 or more times, 30% off 6 or more, SAR 230 a time.</p>
+  <div class="ctl" id="ctl"></div>
+  <div class="opts" id="opts"></div>
+</main>
+<script src="f/courts-data.js"></script>
+<script src="f/offers-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-offers.js"></script>
+<script src="f/prefs.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = (s, v) => P.t(s, v), M = x => P.money(x);
+  const KIND = 'court', ITEM = { sport: 'football', court: 0 }, UNIT = 230;
+  const LIST = window.SFA_OFFER_ACTIVE(KIND, ITEM);              // [{min:3,pct:20},{min:6,pct:30}]
+  const TOP = LIST.reduce((a, o) => Math.max(a, o.min), 0);
+  const svg = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const TAG = svg('<path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/>'), OK = svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'), LOCK = svg('<path d="M6 11h12v10H6zM9 11V7a3 3 0 0 1 6 0v4"/>');
+  let n = 2, w = 360;
+  const st = () => { const B = n ? window.SFA_OFFER_BEST(KIND, ITEM, n, UNIT * n) : null, X = window.SFA_OFFER_NEXT(KIND, ITEM, n, UNIT); return { B, X, full: UNIT * n, total: UNIT * n - (B ? B.save : 0) }; };
+  const timesTxt = k => t(k === 1 ? '1 time' : '{n} times', { n: k });
+  const nudge = X => X ? t(X.need === 1 ? 'Add 1 more time for {p}% off' : 'Add {n} more times for {p}% off', { n: X.need, p: X.o.pct }) : '';
+  const until = o => { const [y, m, d] = o.to.split('-').map(Number); return t('Until {date}', { date: P.date(new Date(y, m - 1, d), { day: 'numeric', month: 'short' }) }); };
+
+  const OPTS = [
+    { id: 'now', cur: 1, name: 'Available offers (live)', why: 'Today’s box: every offer as a line, the one that applies marked, and one line on how many more you need.',
+      html: ({ B, X }) => `<div class="now"><p class="now-h">${TAG}<span>${t('Available offers')}</span></p><ul>${LIST.map(o => { const on = B && B.o.id === o.id; return `<li class="${on ? 'on' : ''}"><span>${on ? OK : TAG}</span><span><b>${t('{p}% off when you book {n} or more times', { p: o.pct, n: o.min })}</b><small>${until(o)}</small></span>${on ? `<em>${t('Applied')} · −${M(B.save)}</em>` : ''}</li>`; }).join('')}</ul>${X ? `<p class="nx">${nudge(X)}</p>` : ''}</div>` },
+    { id: 'a', name: 'Progress track', why: 'One bar from 0 to 6 times with the two offers as milestones. You see how close you are without reading a list.',
+      html: ({ B, X }) => { const pc = x => Math.min(100, x / TOP * 100);
+        return `<div class="pt"><div class="pt-h"><b>${t('Book more, pay less')}</b>${B ? `<span class="ok">${OK}${t('{p}% off', { p: B.o.pct })}</span>` : `<span class="tag">${TAG}${t('Up to {p}% off', { p: Math.max(...LIST.map(o => o.pct)) })}</span>`}</div>
+          <div class="track" role="img" aria-label="${t('{n} of {m} times picked', { n, m: TOP })}"><i style="width:${pc(n)}%"></i>${LIST.map(o => `<div class="ms${n >= o.min ? ' on' : ''}" style="inset-inline-start:${pc(o.min)}%"><em>${timesTxt(o.min)}</em><span></span><small>${t('{p}% off', { p: o.pct })}</small></div>`).join('')}</div>
+          <p class="pt-msg"><span>${B && !X ? t('Best offer applied') : X ? nudge(X) : ''}</span>${B ? `<span class="muted">−${M(B.save)}</span>` : X ? `<span class="muted">${t('Save {amount}', { amount: M(X.save) })}</span>` : ''}</p></div>`; } },
+    { id: 'b', name: 'Tier cards', why: 'Each offer is a card with its price per time. The one you reach turns orange; the next shows how many more.',
+      html: ({ B }) => `<div class="tc"><p class="tc-h">${t('Book more, pay less')}</p><div class="tc-g">${LIST.map(o => { const on = B && B.o.id === o.id, need = o.min - n, per = UNIT * (1 - o.pct / 100);
+        return `<div class="tier${on ? ' on' : ''}"><span class="k">${t('{n}+ times', { n: o.min })}</span><span class="v">${t('{p}% off', { p: o.pct })}</span><span class="p">${t('{amount} a time', { amount: M(per) })}</span><span class="s">${on ? `<span class="ok">${OK}${t('Applied')}</span>` : need > 0 ? `<span class="small muted">${LOCK.replace('class="ico"', 'class="ico" style="width:12px;height:12px;vertical-align:-1px"')} ${t(need === 1 ? '1 more time' : '{n} more times', { n: need })}</span>` : `<span class="small muted">${t('Reached')}</span>`}</span></div>`; }).join('')}</div><p class="small muted" style="margin:0">${until(LIST[0])}</p></div>` },
+    { id: 'c', name: 'Price ladder', why: 'What one time costs at each step, like a price list. Your row is marked “You’re here”.',
+      html: ({ B, X }) => { const rows = [[1, LIST[0].min - 1, 0], ...LIST.map((o, i) => [o.min, LIST[i + 1] ? LIST[i + 1].min - 1 : null, o.pct])];
+        return `<div class="pl"><p class="pl-h">${TAG}<span>${t('The more you book, the less each time costs')}</span></p><table><tbody>${rows.map(([a, b, p]) => { const on = n >= a && (b == null || n <= b) && n > 0;
+          return `<tr class="${on ? 'on' : ''}"><td>${b == null ? t('{n}+ times', { n: a }) : a === b ? timesTxt(a) : t('{a}–{b} times', { a, b })}${on ? `<span class="here">${t('You’re here')}</span>` : ''}</td><td>${M(UNIT * (1 - p / 100))} ${p ? `<span class="muted small"><bdi>(−${p}%)</bdi></span>` : ''}</td></tr>`; }).join('')}</tbody></table>${X ? `<p class="pl-f">${nudge(X)}</p>` : ''}</div>`; } },
+    { id: 'd', name: 'Inside the summary', why: 'No extra box: the nudge and the saving live in the booking summary, right above the total and Continue.',
+      html: ({ B, X, full, total }) => `<div class="sum"><div class="sum-ln"><span>${t('{n} × {amount}', { n, amount: M(UNIT) })}</span><span>${M(full)}</span></div>
+        ${B ? `<div class="sum-ln sum-of"><span>${t('Offer · {p}% off {n}+', { p: B.o.pct, n: B.o.min })}</span><span>−${M(B.save)}</span></div>` : ''}
+        ${X ? `<div class="nudge"><p>${TAG}<span>${nudge(X)}</span></p><div class="seg">${Array.from({ length: TOP }, (_, i) => `<i class="${i < n ? 'f' : ''}"></i>`).join('')}</div><div class="seg-l"><span>${timesTxt(n)}</span><span>${t(B ? 'Save {amount} in total' : 'Save {amount}', { amount: M(X.save) })}</span></div></div>` : ''}
+        <div class="sum-t"><span>${t('Total')}</span><span>${B ? `<s>${M(full)}</s>` : ''}${M(total)}</span></div><div class="sum-go"><button class="btn" type="button" tabindex="-1">${t('Continue')}</button></div></div>` },
+    { id: 'e', name: 'Coupons', why: 'Offers as coupons you collect. The one you earn is filled in orange, the rest say what it takes.',
+      html: ({ B }) => `<div class="cp"><p class="cp-h">${t('Your offers')}</p>${LIST.map(o => { const on = B && B.o.id === o.id, need = o.min - n;
+        return `<div class="coupon${on ? ' on' : ''}"><div class="l"><b>${o.pct}%</b><small>${t('OFF')}</small></div><div class="r"><b>${t('Book {n} or more times', { n: o.min })}</b><span class="small muted">${until(o)}</span><span>${on ? `<span class="ok">${OK}${t('Applied')} · −${M(B.save)}</span>` : need > 0 ? `<span class="tag">${t(need === 1 ? '1 more time' : '{n} more times', { n: need })}</span>` : `<span class="small muted">${t('A bigger offer applies')}</span>`}</span></div></div>`; }).join('')}</div>` },
+    { id: 'f', name: 'Banner + toast', why: 'A slim banner above the calendar says the deal before you pick; a small toast follows each pick with the next step.',
+      html: ({ B, X }) => `<div class="bn">${TAG}<p><b>${t('Up to {p}% off', { p: Math.max(...LIST.map(o => o.pct)) })}</b> · ${t('{a}% off 3+ times, {b}% off 6+', { a: LIST[0].pct, b: LIST[1].pct })}</p></div>
+        <div class="mock-cal" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<span class="${i < n ? 'p' : ''}"></span>`).join('')}</div>
+        ${n ? `<div class="toast${B ? ' on' : ''}" role="status"><p>${B ? t('{p}% off applied', { p: B.o.pct }) : nudge(X)}</p>${B ? `<span class="ok">−${M(B.save)}</span>` : X ? `<span class="small muted">${t('Save {amount}', { amount: M(X.save) })}</span>` : ''}</div>` : `<p class="small muted" style="margin:0">${t('The toast appears after the first pick.')}</p>`}` }
+  ];
+
+  function controls(){
+    $('ctl').innerHTML = `<div class="grp" role="group" aria-label="${t('Times picked')}"><span>${t('Times picked')}</span>${[0,1,2,3,4,5,6,7].map(k => `<button type="button" data-n="${k}" aria-pressed="${k === n}">${k}</button>`).join('')}</div>
+      <div class="grp" role="group" aria-label="${t('Width')}"><span>${t('Width')}</span><button type="button" data-w="360" aria-pressed="${w === 360}">${t('Desktop side column')}</button><button type="button" data-w="358" aria-pressed="${w === 358}">${t('Phone')}</button></div>
+      <div class="grp"><button type="button" data-lang>${P.lang === 'ar' ? 'English' : 'عربي'}</button></div>`;
+  }
+  const $ = id => document.getElementById(id);
+  function paint(){
+    controls(); const s = st();
+    $('opts').innerHTML = OPTS.map(o => `<section class="opt" aria-labelledby="h-${o.id}"><div class="opt-h${o.cur ? ' cur' : ''}"><b>${o.cur ? t('Now') : o.id.toUpperCase()}</b><h2 id="h-${o.id}">${t(o.name)}</h2></div><p>${t(o.why)}</p>
+      <div class="stage" style="--w:${w}px"><p class="ctx">${t('Court 5 · Football · {n} picked', { n: timesTxt(n) })}</p>${o.html(s)}</div></section>`).join('');
+    document.querySelectorAll('[data-t]').forEach(el => { el.dataset.en = el.dataset.en || el.textContent; el.textContent = t(el.dataset.en); });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.n) { n = +b.dataset.n; paint(); } else if (b.dataset.w) { w = +b.dataset.w; paint(); } else if ('lang' in b.dataset) P.setLang(P.lang === 'ar' ? 'en' : 'ar'); });
+  addEventListener('sfa:prefs', paint); paint();
+})();
+</script>
+</body>
+</html>

@@ -3,11 +3,11 @@
    3.1:1), and orange is never used for small text on white or the pale tint (2.9–3.1:1). */
 /* Offers (f/offers-data.js): the "Available offers" block on court, game and program pages and checkout, the card tag,
    the summary line. DS tokens, square corners. */
-.of{display:grid;gap:10px;margin:24px 0;padding:14px 16px;background:var(--color-bg-accent-subtle);border:1px solid color-mix(in srgb,var(--color-brand) 30%,transparent);text-align:start}
-.of-h{display:flex;align-items:center;gap:8px;margin:0;font:var(--ts-body-s-bold);color:var(--color-content-primary)}
+.of{display:grid;gap:var(--space-8);margin:var(--space-24) 0;padding:var(--space-12) var(--space-16);background:var(--color-bg-accent-subtle);border:1px solid color-mix(in srgb,var(--color-brand) 30%,transparent);text-align:start}
+.of-h{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-s-bold);color:var(--color-content-primary)}
 .of-h svg,.of-tag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
-.of-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.of-l li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:start}
+.of-l{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-8)}
+.of-l li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:var(--space-8);align-items:start}
 .of-ic{display:grid;place-items:center;width:18px;height:18px;margin-top:1px;color:var(--color-content-accent)}
 .of-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .of-l li.is-on .of-ic{color:var(--color-content-on-accent)}
@@ -15,23 +15,93 @@
 .of-l li.is-on .of-ic{background:var(--color-brand);border-color:var(--color-brand)}
 .of-t b{display:block;font:var(--ts-body-s-bold);color:var(--color-content-primary)}
 .of-t small{display:block;font:var(--ts-caption-1);color:var(--color-content-secondary)}
-.of-l em{padding:2px 8px;background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal;white-space:nowrap}
-.of-next{margin:0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--color-brand) 25%,transparent);font:var(--ts-body-s-bold);color:var(--color-content-primary)}
+.of-l em{padding:var(--space-2) var(--space-8);background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal;white-space:nowrap}
+.of-next{margin:0;padding-top:var(--space-8);border-top:1px solid color-mix(in srgb,var(--color-brand) 25%,transparent);font:var(--ts-body-s-bold);color:var(--color-content-primary)}
 .of-note{margin:0;font:var(--ts-caption-1);color:var(--color-content-secondary)}
-.of-tag{display:inline-flex;align-self:flex-start;justify-self:start;width:max-content;align-items:center;gap:6px;padding:4px 8px;background:var(--color-bg-accent-tag);color:var(--orange-800);font:var(--ts-caption-1-bold);white-space:nowrap}
+.of-tag{display:inline-flex;align-self:flex-start;justify-self:start;width:max-content;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-8);background:var(--color-bg-accent-tag);color:var(--orange-800);font:var(--ts-caption-1-bold);white-space:nowrap}
 .of-tag svg{width:14px;height:14px}
 .of-line{color:var(--color-content-primary) !important;font-weight:600}
-.of-was{margin-inline-end:4px;font-size:.7em;font-weight:500;color:var(--color-content-tertiary)}
+.of-was{margin-inline-end:var(--space-4);font-size:.7em;font-weight:500;color:var(--color-content-tertiary)}
 /* list pages style every span in a card's tags / title column; the offer tag keeps its own colours there */
 .of-tag,.tags .of-tag,.wh .of-tag{background:var(--color-bg-accent-tag) !important;color:var(--orange-800) !important}
 .of-tag span,.of-tag svg{color:inherit !important;background:none !important}
 /* 24px clear of what's above and below on every page (Ahmed, 2026-11-17: "need space before the container"); in the game
    panel the grid gap (20px) already gives most of it, and in checkout the box opens the summary card's padded area */
-.jn > .of{margin:4px 0}
-#ckOffers .of{margin:0 0 24px}
+.jn > .of{margin:var(--space-4) 0}
+#ckOffers .of{margin:0 0 var(--space-24)}
 
 /* desktop (Ahmed, 2026-11-18: "move the Available offers in web below the check availability container"): the block sits
    under the price card in the side column; phones and tablets keep it in the booking section (the side column is hidden) */
 .kl-offers:empty{display:none}
 .kl-side .kl-offers .of{margin:0}
 @media (min-width:1024px){#offers,.jn > .of{display:none}}
+
+/* ---- E · coupons (Ahmed, 2026-12-02: picked D + E on offers-options.html) ---- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.of--cp{padding:0;background:none;border:0;gap:var(--space-8)}
+.of--cp .of-l{gap:var(--space-8)}
+.of--cp .of-l li.cp{display:grid;grid-template-columns:80px minmax(0,1fr);gap:0;align-items:stretch;background:var(--color-bg-primary);border:1px solid var(--color-border-primary)}
+.cp-v{display:grid;place-items:center;align-content:center;gap:var(--space-2);padding:var(--space-12) var(--space-8);background:var(--color-bg-accent-subtle);border-inline-end:2px dashed color-mix(in srgb,var(--color-brand) 40%,transparent);text-align:center}
+.cp-v b{font:var(--ts-title-section);color:var(--orange-800);white-space:nowrap}
+.cp-v small{font:var(--ts-caption-1-bold);color:var(--orange-800)}
+.cp-t{display:grid;gap:var(--space-2);align-content:center;padding:var(--space-12)}
+.cp-t > b{font:var(--ts-body-s-bold);color:var(--color-content-primary)}
+.cp-t > small{font:var(--ts-caption-1);color:var(--color-content-secondary)}
+.cp-s{margin-top:var(--space-4)}
+.cp-need{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-bg-accent-tag,var(--color-bg-accent-subtle));color:var(--orange-800);font:var(--ts-caption-1-bold)}
+.cp-mut{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.of--cp .cp-ok{display:inline-flex;align-items:center;gap:var(--space-4);height:24px;padding:0 var(--space-8);background:var(--orange-700,var(--color-brand));color:var(--neutral-0);font:var(--ts-caption-1-bold);font-style:normal;white-space:nowrap}
+.cp-ok svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3}
+.of--cp .of-l li.cp.is-on{border-color:var(--orange-700)}
+.of--cp .of-l li.cp.is-on .cp-v{background:var(--orange-700);border-inline-end-color:var(--color-bg-primary)}
+.of--cp .of-l li.cp.is-on .cp-v b,.of--cp .of-l li.cp.is-on .cp-v small{color:var(--neutral-0)}
+
+/* ---- D · the saving line and the nudge, inside the summary ---- */
+.of-sumline{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);font:var(--ts-body-s-bold);color:var(--orange-800)}
+.of-sumline > span:first-child{display:flex;align-items:center;gap:var(--space-8)}
+.of-sumline svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.of-nudge{display:grid;gap:var(--space-8);padding:var(--space-12);background:var(--color-bg-accent-subtle)}
+.of-nudge p{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-8);margin:0}
+.of-nt{display:flex;align-items:flex-start;gap:var(--space-8);font:var(--ts-body-s-bold);color:var(--color-content-primary)}
+.of-nt svg{width:16px;height:16px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+.of-sv{font:var(--ts-caption-1);color:var(--color-content-secondary);white-space:nowrap;padding-top:2px}
+.of-seg{display:grid;grid-template-columns:repeat(var(--m),1fr);gap:var(--space-2)}
+.of-seg i{height:4px;background:var(--color-border-secondary)}
+.of-seg i.f{background:var(--color-brand)}
+/* where it sits */
+.cf-of-nudge{margin:0 var(--space-16) var(--space-16)}
+.cf-of-nudge:empty,.go-of:empty{display:none}
+#ckOffers .of-sumline{margin:0 0 var(--space-12)}
+#ckOffers .of-nudge{margin:0 0 var(--space-16)}
+/* phones: a strip along the top of the bottom bar */
+.go-of{border-bottom:1px solid var(--color-border-primary)}
+.of-nudge--strip{padding:var(--space-8) var(--space-16) var(--space-8);background:var(--color-bg-accent-subtle)}
+.of-nudge--strip .of-nt{font:var(--ts-caption-1-bold)}
+@media (min-width:1024px){.go-of{display:none}}
+
+/* ---- price breakdown (Ahmed, 2026-12-02): subtotal, discounts, VAT included; the page's Total row follows ---- */
+.pb{display:grid;gap:var(--space-8);margin:0}
+.pb-r{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-12)}
+.pb-r dt,.pb-r dd{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.pb-r dd{white-space:nowrap;color:var(--color-content-primary)}
+.pb-off dt,.pb-off dd{font:var(--ts-body-s-bold);color:var(--orange-800)}
+.pb-vat dt,.pb-vat dd{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+#ckOffers .pb{margin:0 0 var(--space-12)}
+
+/* ---- the offers box: contained, opens and closes (Ahmed, 2026-12-02) ---- */
+.of--box{display:block;padding:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);border-radius:var(--radius-8)}
+.of--box > .of-sum{display:flex;align-items:center;gap:var(--space-8);min-height:52px;padding:var(--space-12) var(--space-16);list-style:none;cursor:pointer}
+.of--box > .of-sum::-webkit-details-marker{display:none}
+.of--box > .of-sum .of-h{flex:1;min-width:0}
+.of-hint{font:var(--ts-caption-1-bold);color:var(--orange-800);white-space:nowrap}
+.of-hint.is-on{display:inline-flex;align-items:center;gap:var(--space-4);height:24px;padding:0 var(--space-8);background:var(--orange-700);color:var(--neutral-0);font-style:normal;border-radius:var(--radius-8)}
+.of-hint.is-on svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3}
+.of-chev{flex:none;width:8px;height:8px;margin-inline:var(--space-4);border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px;transition:rotate .2s}
+.of--box[open] > .of-sum .of-chev{rotate:-135deg;translate:0 2px}
+.of--box > .of-l{padding:0 var(--space-16) var(--space-16)}
+.of--box > .of-note{padding:0 var(--space-16) var(--space-16)}
+.of--box .of-l li.cp{background:var(--color-bg-primary)}
+.of--box > .of-sum:focus-visible{outline:2px solid var(--color-brand);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.of-chev{transition:none}}
+/* the VAT line on the confirmation (.rows) and the My bookings receipt */
+dl .vat,dl dt.vat,dl dd.vat,.bv-rc-t .vat dt,.bv-rc-t .vat dd{font:var(--ts-caption-1)!important;color:var(--color-content-tertiary)!important}

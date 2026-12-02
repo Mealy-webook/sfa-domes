@@ -17,52 +17,52 @@
 .c3d.is-tilting .c3d-shine{opacity:1}
 .c3d.is-tilting .c3d-back .c3d-shine{opacity:.5}
 
-.c3d-h{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px 0}
+.c3d-h{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-12);padding:var(--space-16) var(--space-20) 0}
 .c3d-h small{display:block;font:var(--ts-caption-1-bold);color:var(--orange-400, var(--color-brand))}
 .c3d-back .c3d-h small{color:var(--color-content-secondary)}
-.c3d-h b{display:block;margin-top:2px;font:var(--ts-title-body);overflow-wrap:anywhere}
+.c3d-h b{display:block;margin-top:var(--space-2);font:var(--ts-title-body);overflow-wrap:anywhere}
 .c3d-no{flex:none;font:var(--ts-caption-1);opacity:.7;white-space:nowrap}
-.c3d-m{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px}
+.c3d-m{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-20);align-items:center;padding:var(--space-16) var(--space-20)}
 /* the QR panel and the big number float a little above the card (a small parallax as it tilts) */
-.c3d-q{display:grid;justify-items:center;gap:6px;width:132px;transform:translate3d(calc(var(--px) * 5px),calc(var(--py) * 5px),0);transition:transform .1s linear}
-.c3d-q .tk-qr{width:132px;height:132px;padding:6px;background:#fff}
+.c3d-q{display:grid;justify-items:center;gap:var(--space-4);width:132px;transform:translate3d(calc(var(--px) * 5px),calc(var(--py) * 5px),0);transition:transform .1s linear}
+.c3d-q .tk-qr{width:132px;height:132px;padding:var(--space-4);background:#fff}
 .c3d-q .tk-qr svg{display:block;width:100%;height:100%}
-.c3d-lock{display:grid;place-items:center;align-content:center;gap:8px;width:132px;height:132px;padding:12px;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);color:rgba(255,255,255,.85);text-align:center}
+.c3d-lock{display:grid;place-items:center;align-content:center;gap:var(--space-8);width:132px;height:132px;padding:var(--space-12);background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.28);color:rgba(255,255,255,.85);text-align:center}
 .c3d-lock svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
 .c3d-lock small{font:var(--ts-caption-1-bold)}
 .c3d-k{min-width:0;transform:translate3d(calc(var(--px) * 3px),calc(var(--py) * 3px),0);transition:transform .1s linear}
 .c3d-k > small{display:block;font:var(--ts-caption-1-bold);color:rgba(255,255,255,.7)}
-.c3d-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.c3d-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-4);margin:var(--space-2) 0 var(--space-8)}
 .c3d-big b{font:var(--ts-display-m)}
 .c3d-big span{font:var(--ts-body-s);color:rgba(255,255,255,.75)}
 .c3d-sub{margin:0;font:var(--ts-body-s);color:rgba(255,255,255,.8);overflow-wrap:anywhere}
-.c3d-dots{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+.c3d-dots{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-bottom:var(--space-8)}
 .c3d-dots i{width:12px;height:12px;background:var(--color-brand)}
 .c3d-dots i.used{background:rgba(255,255,255,.18)}
 .c3d .mt-st{color:inherit}
 .c3d-front .mt-st{color:var(--neutral-0)}
-.c3d-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.c3d-f{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:12px 20px 16px;border-top:1px solid rgba(255,255,255,.12)}
+.c3d-tags{display:flex;flex-wrap:wrap;gap:var(--space-4);margin-top:var(--space-8)}
+.c3d-f{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-8);padding:var(--space-12) var(--space-20) var(--space-16);border-top:1px solid rgba(255,255,255,.12)}
 .c3d-back .c3d-f{border-top-color:var(--color-border-primary)}
 .c3d-f > small{font:var(--ts-caption-1);color:rgba(255,255,255,.7)}
-.c3d-acts{display:flex;flex-wrap:wrap;gap:8px}
+.c3d-acts{display:flex;flex-wrap:wrap;gap:var(--space-8)}
 /* the flip button, on both faces */
-.c3d-flip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;font:var(--ts-body-s-bold);cursor:pointer}
+.c3d-flip{display:inline-flex;align-items:center;gap:var(--space-4);height:32px;padding:0 var(--space-8);margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;font:var(--ts-body-s-bold);cursor:pointer}
 .c3d-flip:hover{background:rgba(255,255,255,.1)}
 .c3d-back .c3d-flip{border-color:var(--color-border-strong)}
 .c3d-back .c3d-flip:hover{background:var(--color-bg-secondary)}
 .c3d-flip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
 .c3d-flip:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 /* back: details as a list, check-ins, renewal */
-.c3d-bk{display:grid;align-content:start;gap:12px;padding:12px 20px 16px}
-.c3d-bk dl{display:grid;gap:6px;margin:0}
-.c3d-bk dl div{display:flex;justify-content:space-between;gap:12px;font:var(--ts-body-s)}
+.c3d-bk{display:grid;align-content:start;gap:var(--space-12);padding:var(--space-12) var(--space-20) var(--space-16)}
+.c3d-bk dl{display:grid;gap:var(--space-4);margin:0}
+.c3d-bk dl div{display:flex;justify-content:space-between;gap:var(--space-12);font:var(--ts-body-s)}
 .c3d-bk dt{color:var(--color-content-secondary)}
 .c3d-bk dd{margin:0;font:var(--ts-body-s-bold);text-align:end;overflow-wrap:anywhere}
 .c3d-bk .mt-pc-ck summary{font:var(--ts-body-s-bold)}
-.c3d-renew{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px;background:var(--color-bg-accent-subtle);border:1px solid color-mix(in srgb,var(--color-brand) 35%,transparent)}
-.c3d-renew b{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font:var(--ts-body-s-bold)}
-.c3d-renew b em{display:inline-flex;align-items:center;height:24px;padding:0 8px;background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal}
+.c3d-renew{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--space-8) var(--space-12);padding:var(--space-12);background:var(--color-bg-accent-subtle);border:1px solid color-mix(in srgb,var(--color-brand) 35%,transparent)}
+.c3d-renew b{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-8);font:var(--ts-body-s-bold)}
+.c3d-renew b em{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal}
 .c3d-renew small{grid-column:1;font:var(--ts-caption-1);color:var(--color-content-secondary)}
 .c3d-renew s{color:var(--color-content-tertiary)}
 .c3d-renew .btn{grid-column:2;grid-row:1/3}
@@ -70,11 +70,11 @@
 .c3d.is-off .c3d-face{filter:grayscale(.75)}   /* played or removed: greyed, not see-through (cards overlap in the carousel) */
 
 /* the deck: cards side by side, one column on phones */
-.c3d-deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.c3d-deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:var(--space-20)}
 
 /* a small preview on the My bookings list: the card (a stack when there are several) with the count */
 .c3d-mini{--rx:0deg;--ry:0deg;--px:0;--py:0;--mx:50%;--my:50%;position:relative;display:inline-grid;perspective:600px;flex:none}
-.c3d-mini-c{position:relative;display:grid;align-content:space-between;width:92px;height:60px;padding:8px 10px;background:var(--neutral-950);color:var(--neutral-0);border-top:3px solid var(--color-brand);
+.c3d-mini-c{position:relative;display:grid;align-content:space-between;width:92px;height:60px;padding:var(--space-8) var(--space-8);background:var(--neutral-950);color:var(--neutral-0);border-top:3px solid var(--color-brand);
   transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.75,.2,1);box-shadow:0 10px 18px -10px rgba(9,9,11,.6);overflow:hidden}
 .c3d-mini.is-tilting .c3d-mini-c{transition:transform .1s linear}
 .c3d-mini-c small{font:var(--ts-caption-2-bold, var(--ts-caption-1-bold));color:rgba(255,255,255,.7);white-space:nowrap}
@@ -87,13 +87,13 @@
 .c3d-mini{isolation:isolate}
 .mt-tix .c3d-mini-c b,.c3d-mini-c b{color:var(--neutral-0);font:var(--ts-title-body)}
 .mt-tix .c3d-mini-c svg{align-self:auto}
-.mt-tix:has(.c3d-mini){align-items:center;gap:10px}
+.mt-tix:has(.c3d-mini){align-items:center;gap:var(--space-8)}
 .c3d-mini.is-locked .c3d-mini-c{border-top-color:var(--neutral-600)}
 html[dir=rtl] .c3d-mini.is-stack::before{transform:translate(6px,-5px)}
 html[dir=rtl] .c3d-mini.is-stack::after{transform:translate(12px,-10px)}
 
 @media (max-width:639px){
-  .c3d-m{gap:14px;padding:14px 16px}.c3d-h{padding:14px 16px 0}.c3d-f{padding:10px 16px 14px}.c3d-bk{padding:12px 16px 14px}
+  .c3d-m{gap:var(--space-12);padding:var(--space-12) var(--space-16)}.c3d-h{padding:var(--space-12) var(--space-16) 0}.c3d-f{padding:var(--space-8) var(--space-16) var(--space-12)}.c3d-bk{padding:var(--space-12) var(--space-16) var(--space-12)}
   .c3d-q,.c3d-q .tk-qr,.c3d-lock{width:112px}.c3d-q .tk-qr,.c3d-lock{height:112px}
   .c3d-big b{font:var(--ts-title-screen)}
 }
@@ -106,14 +106,14 @@ html[dir=rtl] .c3d-mini.is-stack::after{transform:translate(12px,-10px)}
   .c3d-shine{display:none}
 }
 
-.c3d-deck + .c3d-renew,.c3d-deck + .mt-removed{margin-top:16px}
+.c3d-deck + .c3d-renew,.c3d-deck + .mt-removed{margin-top:var(--space-16)}
 
 /* the program card stands up (Ahmed, 2026-11-18: "make the program card vertical"): a portrait card, QR on top, the balance
    under it; cards sit side by side, about 320px wide */
 .c3d-deck--v{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),320px))}
-.c3d--v .c3d-h{flex-direction:column;align-items:flex-start;gap:2px}
-.c3d--v .c3d-front .c3d-h{padding-top:18px}
-.c3d--v .c3d-m{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;padding:20px 20px 16px;text-align:center}
+.c3d--v .c3d-h{flex-direction:column;align-items:flex-start;gap:var(--space-2)}
+.c3d--v .c3d-front .c3d-h{padding-top:var(--space-16)}
+.c3d--v .c3d-m{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--space-16);padding:var(--space-20) var(--space-20) var(--space-16);text-align:center}
 .c3d--v .c3d-q,.c3d--v .c3d-q .tk-qr,.c3d--v .c3d-lock{width:176px}
 .c3d--v .c3d-q .tk-qr,.c3d--v .c3d-lock{height:176px}
 .c3d--v .c3d-k{display:grid;justify-items:center}
@@ -132,8 +132,8 @@ html[dir=rtl] .c3d-mini.is-stack::after{transform:translate(12px,-10px)}
 /* the cards as a carousel (Ahmed, 2026-11-18: "use carousel effect for the cards"; it was a stack before): the front
    card in the middle, its neighbours either side, smaller and turned away; arrows, ← →, a swipe or a click on a side card
    brings one to the front. f/card3d.js sets --pos (signed), --apos and data-pos on each card. */
-.c3d-stack{display:grid;gap:12px;min-width:0}
-.c3d-stack-c{--dir:1;display:grid;padding:12px 0 28px;perspective:1600px;overflow:hidden}
+.c3d-stack{display:grid;gap:var(--space-12);min-width:0}
+.c3d-stack-c{--dir:1;display:grid;padding:var(--space-12) 0 var(--space-24);perspective:1600px;overflow:hidden}
 html[dir=rtl] .c3d-stack-c{--dir:-1}
 .c3d-stack-c > .c3d{grid-area:1/1;justify-self:center;width:min(300px,76%);transform-origin:50% 50%;
   transform:translateX(calc(var(--pos, 0) * 74% * var(--dir))) rotateY(calc(var(--pos, 0) * -32deg * var(--dir))) scale(calc(1 - var(--apos, 0) * .14));
@@ -143,7 +143,7 @@ html[dir=rtl] .c3d-stack-c{--dir:-1}
 .c3d-stack-c > .c3d:not([data-pos="0"]):hover{filter:brightness(.85)}
 .c3d-stack-c > .c3d:not([data-pos="0"]) .c3d-face{box-shadow:0 1px 2px rgba(9,9,11,.12)}
 .c3d-stack-c > .c3d[data-pos="far"]{opacity:0;pointer-events:none}
-.c3d-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px}
+.c3d-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:var(--space-12)}
 .c3d-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--color-border-strong);background:var(--color-bg-primary);color:var(--color-content-primary);cursor:pointer}
 .c3d-arrow:hover:not(:disabled){border-color:var(--color-content-primary);background:var(--color-bg-secondary)}
 .c3d-arrow:disabled{color:var(--color-content-disabled);border-color:var(--color-border-primary);cursor:not-allowed}
@@ -158,7 +158,7 @@ html[dir=rtl] .c3d-arrow.is-next svg{transform:none}
 @media (max-width:639px){.c3d-stack-c > .c3d{width:min(280px,72%)}}
 
 /* every card stands up (Ahmed, 2026-11-18: "all the cards should be vertical"): the list previews too */
-.c3d-mini-c{width:60px;height:84px;padding:8px 7px;align-content:space-between;justify-items:center;text-align:center}
+.c3d-mini-c{width:60px;height:84px;padding:var(--space-8) var(--space-8);align-content:space-between;justify-items:center;text-align:center}
 .c3d-mini-c small{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:9px;line-height:11px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .c3d-mini-c b{justify-content:center}
 .c3d-mini-c svg{width:22px;height:22px}
@@ -170,22 +170,22 @@ html[data-cs=peek] .c3d-stack-c > .c3d{transform:translateX(calc(var(--pos, 0) *
 html[data-cs=peek] .c3d-stack-c > .c3d:not([data-pos="0"]){filter:none;opacity:.55}
 html[data-cs=peek] .c3d-stack-c > .c3d:not([data-pos="0"]):hover{opacity:.8}
 
-html[data-cs=fan] .c3d-stack-c{padding:40px 0 36px}
+html[data-cs=fan] .c3d-stack-c{padding:var(--space-40) 0 var(--space-32)}
 html[data-cs=fan] .c3d-stack-c > .c3d{transform-origin:50% 130%;transform:rotate(calc(var(--pos, 0) * 11deg * var(--dir))) translateY(calc(var(--apos, 0) * 12px)) scale(calc(1 - var(--apos, 0) * .04))}
 html[data-cs=fan] .c3d-stack-c > .c3d:not([data-pos="0"]){filter:brightness(.8)}
 
-html[data-cs=ring] .c3d-stack-c{perspective:1100px;padding:24px 0 36px}
+html[data-cs=ring] .c3d-stack-c{perspective:1100px;padding:var(--space-24) 0 var(--space-32)}
 html[data-cs=ring] .c3d-stack-c > .c3d{transform:translateZ(-380px) rotateY(calc(var(--pos, 0) * -40deg * var(--dir))) translateZ(380px)}
 html[data-cs=ring] .c3d-stack-c > .c3d:not([data-pos="0"]){filter:brightness(.7)}
 
-html[data-cs=stack] .c3d-stack-c{padding-top:30px}
+html[data-cs=stack] .c3d-stack-c{padding-top:var(--space-32)}
 html[data-cs=stack] .c3d-stack-c > .c3d{transform-origin:50% 0;transform:translateY(calc(var(--apos, 0) * -14px)) scale(calc(1 - var(--apos, 0) * .06))}
 html[data-cs=stack] .c3d-stack-c > .c3d[data-pos^="-"]{opacity:0;transform:translateX(calc(-40% * var(--dir))) rotate(calc(-6deg * var(--dir)));pointer-events:none;z-index:11}
 html[data-cs=stack] .c3d-stack-c > .c3d:not([data-pos="0"]){filter:brightness(.82)}
 
-.c3d-csbar{position:fixed;inset-inline:0;bottom:16px;z-index:61;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:6px;background:var(--neutral-950);color:var(--neutral-0);box-shadow:0 12px 30px -12px rgba(9,9,11,.6)}
-.c3d-csbar span{padding:0 10px;font:var(--ts-caption-1-bold);color:rgba(255,255,255,.6)}
-.c3d-csbar a{display:inline-flex;align-items:center;height:36px;padding:0 12px;color:var(--neutral-0);font:var(--ts-body-s-bold);text-decoration:none;white-space:nowrap}
+.c3d-csbar{position:fixed;inset-inline:0;bottom:16px;z-index:61;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-4);width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:var(--space-4);background:var(--neutral-950);color:var(--neutral-0);box-shadow:0 12px 30px -12px rgba(9,9,11,.6)}
+.c3d-csbar span{padding:0 var(--space-8);font:var(--ts-caption-1-bold);color:rgba(255,255,255,.6)}
+.c3d-csbar a{display:inline-flex;align-items:center;height:36px;padding:0 var(--space-12);color:var(--neutral-0);font:var(--ts-body-s-bold);text-decoration:none;white-space:nowrap}
 .c3d-csbar a:hover{background:rgba(255,255,255,.1)}
 .c3d-csbar a[aria-current]{background:var(--neutral-0);color:var(--neutral-950)}
-@media (max-width:639px){.c3d-csbar{bottom:8px;gap:2px}.c3d-csbar span{display:none}.c3d-csbar a{height:32px;padding:0 8px;font:var(--ts-caption-1-bold)}}
+@media (max-width:639px){.c3d-csbar{bottom:8px;gap:var(--space-2)}.c3d-csbar span{display:none}.c3d-csbar a{height:32px;padding:0 var(--space-8);font:var(--ts-caption-1-bold)}}

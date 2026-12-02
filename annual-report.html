@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annual report · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=business_center,celebration,download,event_available,exercise,family_restroom,format_quote,groups,location_city,open_in_new,school,sports,stadium,summarize,woman&display=block">
+<style>
+/* Annual report (2026-12-01). Built on about.html's template.
+   Sections: hero with a year switcher (tabs 2025–2022, default latest, ?year= in the URL) · key figures as counters
+   (prefers-reduced-motion shows the final numbers) · highlights timeline · participation by sport (an HTML/CSS bar chart,
+   values labelled on the bars, brand colours only) · community impact · a message from leadership · download (links to
+   the SFA Domes company profile PDF in a new tab until the full report exists).
+   Shared facts: opened September 2022 in Dammam, 28 courts, Riyadh and Jeddah coming soon, and the published figures
+   120K+ sports activities, 38% more female participation, 10+ corporate activities (shown for the latest year).
+   Everything else (other years, visitors, bookings, sport split, impact numbers, the message) is SAMPLE content.
+   DS tokens only, square corners, mirrored in Arabic (f/i18n-ar-federation.js). */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+img{display:block;max-width:100%}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero: title, lead and the year tabs on the left, the dome on the right */
+.hero{padding-top:var(--nav)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-32) clamp(var(--space-32),5vw,var(--space-80));align-items:center;padding-block:clamp(var(--space-32),6vh,var(--space-64)) clamp(var(--space-40),8vh,var(--space-64));animation:up 1s var(--ease) .1s both}
+.hero .txt{display:grid;gap:var(--space-20);justify-items:start}
+.hero .kl-crumbs{margin:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-12);margin:0;font:var(--ts-body-l-bold)}
+.eyebrow > span:first-child{display:inline-flex;align-items:center;gap:var(--space-8)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+.sample{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+h1 em{font-style:normal;color:var(--color-content-accent)}
+.lead{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.years{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.years button{display:inline-flex;align-items:center;height:44px;padding:0 var(--space-20);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);cursor:pointer;font:var(--ts-body-default-bold);transition:border-color .2s,background-color .2s}
+.years button:hover{border-color:var(--color-brand)}
+.years button[aria-selected=true]{border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle)}
+.ylabel{margin:0 0 calc(var(--space-12) * -1);font:var(--ts-body-s-bold);color:var(--color-content-secondary)}
+.hero .pic{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--color-bg-secondary)}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.hero .pic figcaption{position:absolute;inset-inline-start:var(--space-16);bottom:var(--space-16);padding:var(--space-8) var(--space-12);background:var(--neutral-950);color:var(--neutral-0);font:var(--ts-body-s-bold)}
+
+/* sections */
+.sec{padding-block:clamp(var(--space-56),10vh,var(--space-96));scroll-margin-top:var(--nav)}
+.sec + .sec{padding-top:0}
+.sec .head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-32)}
+.sec .head h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.sec .head p{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+
+/* key figures: a ruled grid, 4 + 3 with a note cell */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-strong);border-inline-start:1px solid var(--color-border-primary)}
+.figs li{display:grid;grid-template-rows:auto auto 1fr;gap:var(--space-8);min-height:200px;padding:var(--space-24);border-bottom:1px solid var(--color-border-primary);border-inline-end:1px solid var(--color-border-primary)}
+.figs .msi{font-size:var(--fs-24);color:var(--color-content-accent);margin-bottom:var(--space-16)}
+.figs .n{font:var(--ts-display-l);color:var(--color-content-primary);font-variant-numeric:tabular-nums}
+.figs .n.na{color:var(--color-content-tertiary)}
+[dir=rtl] .figs .n{direction:ltr;text-align:right}   /* keeps "120K+" and "10+" in reading order */
+.figs b{font:var(--ts-body-default-bold)}
+.figs small{align-self:end;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.figs li.pub .n{color:var(--color-content-accent)}
+.figs li.key{background:var(--color-bg-secondary)}
+.figs li.key p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.figs li.key p b{font:var(--ts-body-s-bold);color:var(--color-content-accent)}
+
+/* highlights timeline */
+.tl{margin:0;padding:0;list-style:none;border-inline-start:2px solid var(--color-border-primary)}
+.tl li{position:relative;display:grid;grid-template-columns:160px minmax(0,1fr);gap:var(--space-24);padding:0 0 var(--space-32) var(--space-32);padding-inline:var(--space-32) 0}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;top:var(--space-4);inset-inline-start:-9px;width:16px;height:16px;border-radius:50%;background:var(--color-bg-primary);border:2px solid var(--color-border-secondary)}
+.tl li.on::before{background:var(--color-brand);border-color:var(--color-brand)}
+.tl li.soon::before{border-style:dashed;border-color:var(--color-brand)}
+.tl time,.tl .d{font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
+.tl li.on time{color:var(--color-content-accent)}
+.tl h3{margin:0;font:var(--ts-title-body)}
+.tl li:not(.on):not(.soon) h3{color:var(--color-content-secondary)}
+.tl p{margin:var(--space-4) 0 0;font:var(--ts-body-default);color:var(--color-content-secondary)}
+.tl .tg{display:inline-flex;align-items:center;height:24px;margin-top:var(--space-8);padding:0 var(--space-8);background:var(--color-bg-accent-tag);color:var(--orange-800);font:var(--ts-caption-1-bold)}
+
+/* participation by sport: bars labelled directly */
+.chart{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(var(--space-32),5vw,var(--space-80));align-items:start}
+.bars{margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:var(--space-16);align-items:center;padding:var(--space-8) 0}
+.bars .nm{font:var(--ts-body-default-bold)}
+.bars .tr{position:relative;display:flex;align-items:center;gap:var(--space-12);height:32px}
+.bars i{display:block;height:100%;min-width:2px;background:var(--color-brand);transform-origin:left center;transition:width .8s var(--ease)}
+[dir=rtl] .bars i{transform-origin:right center}
+.bars li:not(:first-child) i{background:var(--orange-300)}
+.bars b{flex:none;font:var(--ts-body-default-bold);font-variant-numeric:tabular-nums}
+.chart-note{display:grid;gap:var(--space-16);padding:var(--space-24);background:var(--color-bg-secondary)}
+.chart-note h3{margin:0;font:var(--ts-title-body)}
+.chart-note p{margin:0;font:var(--ts-body-default);color:var(--color-content-secondary)}
+.chart-note .big{font:var(--ts-display-l);color:var(--color-content-accent)}
+.legend{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-16);margin:var(--space-16) 0 0;padding:0;list-style:none;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.legend li{display:inline-flex;align-items:center;gap:var(--space-8)}
+.legend i{width:12px;height:12px;background:var(--color-brand)}
+.legend li + li i{background:var(--orange-300)}
+
+/* community impact */
+.imp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.imp li{display:grid;grid-template-rows:auto auto auto 1fr;gap:var(--space-8);padding:var(--space-24);background:var(--color-bg-secondary)}
+.imp .msi{font-size:var(--fs-32);color:var(--color-content-accent);margin-bottom:var(--space-8)}
+.imp .n{font:var(--ts-display-s);font-variant-numeric:tabular-nums}
+.imp b{font:var(--ts-title-body)}
+.imp p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+
+/* leadership message */
+.msg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);border:1px solid var(--color-border-primary)}
+.msg .ph{position:relative;min-height:100%;background:var(--color-bg-secondary)}
+.msg .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.msg blockquote{display:grid;gap:var(--space-20);margin:0;padding:clamp(var(--space-24),4vw,var(--space-56))}
+.msg blockquote > .msi{font-size:var(--fs-44);color:var(--color-content-accent)}
+.msg blockquote p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.msg blockquote p.first{font:var(--ts-title-section);color:var(--color-content-primary)}
+.msg footer{display:grid;gap:var(--space-2);padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
+.msg footer b{font:var(--ts-body-default-bold)}
+.msg footer span{font:var(--ts-body-s);color:var(--color-content-secondary)}
+
+/* download band */
+.dlb{background:var(--neutral-950);color:var(--neutral-0)}
+.dlb .in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-24);padding-block:clamp(var(--space-40),7vh,var(--space-64))}
+.dlb small{display:block;margin-bottom:var(--space-8);font:var(--ts-caption-1-bold);color:var(--neutral-400)}
+.dlb h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.dlb p{margin:var(--space-8) 0 0;max-width:56ch;font:var(--ts-body-default);color:var(--neutral-400)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);padding:0 var(--space-24);border:1px solid transparent;text-decoration:none;flex:none}
+.btn .msi{font-size:var(--fs-20)}
+
+@media (max-width:1100px){
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .imp{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1023px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .chart{grid-template-columns:minmax(0,1fr)}
+  .msg{grid-template-columns:minmax(0,1fr)}
+  .msg .ph{min-height:0;aspect-ratio:16/9}
+}
+@media (max-width:820px){
+  .sec .head{flex-direction:column;align-items:flex-start;gap:var(--space-12)}
+  .hero .pic{margin-inline:calc(var(--g) * -1)}
+  .hero .in{padding-bottom:0}
+  .dlb .in{flex-direction:column;align-items:flex-start}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s);text-transform:var(--type-case-display)}
+  .figs li{min-height:0;padding:var(--space-20) var(--space-16)}
+  .figs .msi{margin-bottom:var(--space-8)}
+  .years{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .years button{justify-content:center;padding:0}
+  .figs .n{font:var(--ts-display-s)}
+  .imp{grid-template-columns:minmax(0,1fr)}
+  .bars li{grid-template-columns:96px minmax(0,1fr);gap:var(--space-12)}
+  .tl li{padding-inline:var(--space-24) 0}
+  .dlb .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/courts-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-federation.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, S = window.SFA_SPORTS || {}, root = document.getElementById('page');
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const PDF = 'https://sportsforall.com.sa/wp-content/uploads/2023/08/SFA-Domes-Company-Profile-Eng-2.pdf';
+  const YEARS = [2025, 2024, 2023, 2022];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const num = n => n.toLocaleString(P.lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US', { maximumFractionDigits: 1 });
+
+  // Key figures. pub = a figure SFA Domes publishes (homepage stats / venue facts); everything else is SAMPLE.
+  // [value, suffix] · null value = no figure that year
+  const FIG = {
+    2025: { visitors: [410, 'K'], bookings: [52, 'K'], activities: [120, 'K+', 1], female: [38, '%', 1], corporate: [10, '+', 1] },
+    2024: { visitors: [335, 'K'], bookings: [41, 'K'], activities: [96, 'K'], female: [29, '%'], corporate: [8, ''] },
+    2023: { visitors: [240, 'K'], bookings: [29, 'K'], activities: [64, 'K'], female: [17, '%'], corporate: [5, ''] },
+    2022: { visitors: [62, 'K'], bookings: [7.4, 'K'], activities: [15, 'K'], female: [null, ''], corporate: [2, ''] },
+  };
+  // SAMPLE: share of bookings per sport, %
+  const SPLIT = {
+    2025: { football: 31, padel: 16, basketball: 13, volleyball: 10, futsal: 9, tennis: 8, handball: 5, other: 5, rugby: 3 },
+    2024: { football: 34, padel: 12, basketball: 14, volleyball: 10, futsal: 10, tennis: 8, handball: 5, other: 4, rugby: 3 },
+    2023: { football: 37, padel: 8, basketball: 15, volleyball: 11, futsal: 10, tennis: 8, handball: 5, other: 4, rugby: 2 },
+    2022: { football: 42, padel: 4, basketball: 16, volleyball: 11, futsal: 9, tennis: 8, handball: 5, other: 3, rugby: 2 },
+  };
+  // SAMPLE: community impact
+  const IMPACT = {
+    2025: { schools: 140, ladies: 1900, kids: 2600, events: 46 },
+    2024: { schools: 110, ladies: 1450, kids: 2100, events: 38 },
+    2023: { schools: 72, ladies: 820, kids: 1300, events: 24 },
+    2022: { schools: 18, ladies: 0, kids: 240, events: 6 },
+  };
+  // highlights: the opening and the new cities are facts; the rest are SAMPLE
+  const TL = [
+    { y: 2022, m: 8, title: 'SFA Domes Dammam opens', text: 'A year-round, indoor home for sport opens its doors in the Eastern Province.', fact: 1 },
+    { y: 2022, m: 11, title: 'First community tournament', text: 'Football teams from across Dammam play the first weekend tournament in the domes.' },
+    { y: 2023, m: 2, title: 'Ladies hours begin', text: 'Women-only sessions on the courts, at set times every week.' },
+    { y: 2023, m: 8, title: 'Training programs for kids', text: 'Coached programs for ages 6 to 17 start across five sports.' },
+    { y: 2024, m: 1, title: '100 school visits', text: 'Schools from across the region bring students to play and learn.' },
+    { y: 2024, m: 9, title: 'Open games', text: 'Venue-run games where anyone can book a single spot and play.' },
+    { y: 2025, m: 3, title: 'Book online', text: 'Courts, programs, ladies hours and open games can all be booked on the website.' },
+    { y: 2025, m: 10, title: '120K sports activities', text: 'The domes pass 120,000 sports activities since opening.' },
+    { y: null, title: 'Riyadh and Jeddah', text: 'New SFA Domes are coming to Riyadh and Jeddah.', fact: 1 },
+  ];
+
+  const qYear = +new URLSearchParams(location.search).get('year');
+  let year = YEARS.includes(qYear) ? qYear : YEARS[0];
+  let seen = false, io = null;
+
+  const figure = (k, icon, label, note, extra = '') => {
+    const [v, suf, pub] = FIG[year][k] || [];
+    const shown = v === null || v === undefined ? '—' : `${num(v)}${suf}`;
+    return `<li class="${pub ? 'pub' : ''}${extra}"><span class="msi" aria-hidden="true">${icon}</span>
+      <span class="n${v === null ? ' na' : ''}" ${v === null ? '' : `data-to="${v}" data-suf="${suf}"`} aria-hidden="true">${shown}</span><span class="sr">${shown}</span>
+      <b>${t(label)}</b><small>${t(v === null ? 'First season: this is the baseline' : note)}</small></li>`;
+  };
+  const fixed = (icon, value, label, note, pub) => `<li class="${pub ? 'pub' : ''}"><span class="msi" aria-hidden="true">${icon}</span>
+      <span class="n" data-to="${value}" data-suf="" aria-hidden="true">${num(value)}</span><span class="sr">${num(value)}</span><b>${t(label)}</b><small>${t(note)}</small></li>`;
+
+  function body(){
+    const split = Object.entries(SPLIT[year]).sort((a, b) => b[1] - a[1]), max = split[0][1], im = IMPACT[year];
+    const sportName = k => t((S[k] && S[k].name) || (k === 'other' ? 'Other sports' : k));
+    const fem = FIG[year].female[0];
+    return `
+    <section class="sec" aria-labelledby="fgH"><div class="in">
+      <div class="head"><h2 id="fgH">${t('Key figures')}</h2><p>${t('{y} at SFA Domes, in numbers.', { y: year === 2022 ? t('September to December 2022') : year })}</p></div>
+      <ul class="figs" id="figs">
+        ${figure('visitors', 'groups', 'Visitors', 'People through the doors')}
+        ${figure('bookings', 'event_available', 'Bookings', 'Courts, programs and games')}
+        ${figure('activities', 'sports', 'Sports activities', 'Sessions played in the domes')}
+        ${figure('female', 'woman', 'More female participation', 'Compared with the year before')}
+        ${figure('corporate', 'business_center', 'Corporate activities', 'Team days and company events')}
+        ${fixed('stadium', 28, 'Courts', 'Indoor, air-conditioned, all year', 1)}
+        ${fixed('location_city', 1, 'Cities', 'Dammam today, Riyadh and Jeddah coming', 1)}
+        <li class="key"><p>${t('<b>Orange figures</b> are the ones SFA Domes publishes. The other numbers on this page are samples until the report is final.')}</p></li>
+      </ul>
+    </div></section>
+
+    <section class="sec" aria-labelledby="tlH"><div class="in">
+      <div class="head"><h2 id="tlH">${t('Milestones')}</h2><p>${t('From the opening in Dammam to the next domes. {y} is highlighted.', { y: year })}</p></div>
+      <ol class="tl">${TL.map(x => {
+        const when = x.y ? new Date(x.y, x.m, 1).toLocaleDateString(P.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { month: 'long', year: 'numeric' }) : t('Coming soon');
+        return `<li class="${x.y === year ? 'on' : ''}${x.y ? '' : ' soon'}">${x.y ? `<time datetime="${x.y}-${String(x.m + 1).padStart(2, '0')}">${when}</time>` : `<span class="d">${when}</span>`}
+          <div><h3>${t(x.title)}</h3><p>${t(x.text)}</p>${x.y ? '' : `<span class="tg">${t('Coming soon')}</span>`}</div></li>`; }).join('')}</ol>
+    </div></section>
+
+    <section class="sec" aria-labelledby="chH"><div class="in">
+      <div class="head"><h2 id="chH">${t('Participation by sport')}</h2><p>${t('Share of all court bookings in {y}, by sport.', { y: year })}</p></div>
+      <div class="chart">
+        <figure style="margin:0" aria-labelledby="chH chCap">
+          <ul class="bars">${split.map(([k, v]) => `<li><span class="nm">${sportName(k)}</span><span class="tr"><i style="width:${(v / max * 85).toFixed(1)}%" aria-hidden="true"></i><b>${num(v)}%</b></span></li>`).join('')}</ul>
+          <figcaption id="chCap" class="sr">${t('Share of court bookings by sport, {y}', { y: year })}</figcaption>
+          <ul class="legend" aria-hidden="true"><li><i></i>${t('Most booked')}</li><li><i></i>${t('The rest')}</li></ul>
+        </figure>
+        <aside class="chart-note"><h3>${t('Women on court')}</h3>
+          <span class="big">${fem === null ? '—' : `${num(fem)}%`}</span>
+          <p>${fem === null ? t('2022 was our first season, so it is the baseline we measure growth against.') : t('More female participation than the year before, helped by ladies hours and programs for girls.')}</p></aside>
+      </div>
+    </div></section>
+
+    <section class="sec" aria-labelledby="imH"><div class="in">
+      <div class="head"><h2 id="imH">${t('Community impact')}</h2><p>${t('Sport for everyone in the Eastern Province: schools, women, kids and families.')}</p></div>
+      <ul class="imp">
+        <li><span class="msi" aria-hidden="true">school</span><span class="n">${num(im.schools)}</span><b>${t('School visits')}</b><p>${t('Students came to play, often for the first time on a real court.')}</p></li>
+        <li><span class="msi" aria-hidden="true">woman</span><span class="n">${im.ladies ? num(im.ladies) : '—'}</span><b>${t('Ladies hours sessions')}</b><p>${im.ladies ? t('Women-only time on the courts, every week of the year.') : t('Ladies hours started in 2023.')}</p></li>
+        <li><span class="msi" aria-hidden="true">family_restroom</span><span class="n">${num(im.kids)}</span><b>${t('Kids in training programs')}</b><p>${t('Coached sessions for ages 6 to 17.')}</p></li>
+        <li><span class="msi" aria-hidden="true">celebration</span><span class="n">${num(im.events)}</span><b>${t('Community events')}</b><p>${t('Tournaments, national days and family days in the domes and clubhouse.')}</p></li>
+      </ul>
+    </div></section>
+
+    <section class="sec" aria-labelledby="msH"><div class="in">
+      <div class="head"><h2 id="msH">${t('A message from leadership')}</h2></div>
+      <figure class="msg" style="margin:0"><div class="ph"><img src="f/courts/football.jpg" alt="${t('A football game inside the dome')}" loading="lazy"></div>
+        <blockquote><span class="msi" aria-hidden="true">format_quote</span>
+          <p class="first">${t('We opened the domes with one idea: a court for everyone, in every season.')}</p>
+          <p>${t('Every booking, school visit and ladies hours session this year brought that idea closer. More women and girls play with us than ever, and families now make the domes part of their week.')}</p>
+          <p>${t('Next, we take what we learned in Dammam to Riyadh and Jeddah. Thank you to everyone who played, coached and worked with us.')}</p>
+          <footer><b>${t('General Manager')}</b><span>${t('SFA Domes, Saudi Sports for All Federation')}</span></footer></blockquote></figure>
+    </div></section>`;
+  }
+
+  function paint(){
+    document.title = `${t('Annual report')} ${year} · SFA Domes`;
+    root.innerHTML = `
+    <section class="hero" aria-labelledby="h1"><div class="in">
+      <div class="txt">
+        <nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<a href="about.html">${t('About us')}</a>${CHEV}<span>${t('Annual report')}</span></nav>
+        <p class="eyebrow"><span><span class="ico" aria-hidden="true"><span class="msi">summarize</span></span>${t('Annual report')}</span><span class="sample">${t('Sample content')}</span></p>
+        <h1 id="h1">${t('Annual report')} <em>${year}</em></h1>
+        <p class="lead">${t('How SFA Domes Dammam grew sport in the Eastern Province: who played, what they played and what is next.')}</p>
+        <p class="ylabel" id="yl">${t('Choose a year')}</p>
+        <div class="years" role="tablist" aria-labelledby="yl">${YEARS.map(y => `<button type="button" role="tab" id="tab-${y}" aria-controls="report" aria-selected="${y === year}" tabindex="${y === year ? 0 : -1}">${y}</button>`).join('')}</div>
+      </div>
+      <figure class="pic"><img src="f/a_020.webp" alt="${t('SFA Domes Dammam at dusk')}"><figcaption>${t('SFA Domes Dammam · since 2022')}</figcaption></figure>
+    </div></section>
+    <div id="report" role="tabpanel" aria-labelledby="tab-${year}" tabindex="-1">${body()}</div>
+    <section class="dlb" aria-labelledby="dlH"><div class="in">
+      <div><small>${t('Full report')}</small><h2 id="dlH">${t('Download the full report')}</h2><p>${t('For now this opens the SFA Domes company profile (PDF), until the {y} report is published.', { y: year })}</p></div>
+      <a class="btn" href="${PDF}" target="_blank" rel="noopener noreferrer"><span class="msi" aria-hidden="true">download</span>${t('Download full report')}<span class="msi" aria-hidden="true">open_in_new</span><span class="sr">${t('(PDF, opens in a new tab)')}</span></a>
+    </div></section>`;
+    bind();
+  }
+
+  // ---- counters: count up when the figures come into view (and on every year change); reduced motion = final numbers
+  function count(){
+    const els = root.querySelectorAll('#figs .n[data-to]');
+    if (reduce.matches) return;
+    els.forEach(el => {
+      const to = +el.dataset.to, suf = el.dataset.suf, dec = to % 1 ? 1 : 0, t0 = performance.now(), dur = 1400;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = to * e;
+        el.textContent = (dec ? num(+v.toFixed(1)) : num(Math.round(v))) + suf;
+        if (p < 1 && el.isConnected) requestAnimationFrame(step);
+      };
+      el.textContent = num(0) + suf; requestAnimationFrame(step);
+    });
+  }
+  function watch(){
+    if (io) io.disconnect();
+    const figs = root.querySelector('#figs'); if (!figs) return;
+    if (seen){ count(); return; }
+    io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ seen = true; io.disconnect(); count(); } }, { threshold: .25 });
+    io.observe(figs);
+  }
+  function setYear(y, focus){
+    if (y === year) return;
+    year = y;
+    const u = new URL(location.href); u.searchParams.set('year', y); history.replaceState(null, '', u);
+    document.title = `${t('Annual report')} ${year} · SFA Domes`;
+    root.querySelector('h1 em').textContent = y;
+    root.querySelectorAll('[role=tab]').forEach(b => { const on = +b.textContent === y; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    const panel = root.querySelector('#report'); panel.setAttribute('aria-labelledby', 'tab-' + y); panel.innerHTML = body();
+    const dl = root.querySelector('.dlb p'); if (dl) dl.textContent = t('For now this opens the SFA Domes company profile (PDF), until the {y} report is published.', { y });
+    watch();
+  }
+  function bind(){
+    const list = root.querySelector('[role=tablist]');
+    list.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) setYear(+b.textContent); });
+    list.addEventListener('keydown', e => {
+      const i = YEARS.indexOf(year), rtl = document.documentElement.dir === 'rtl';
+      let n = null;
+      if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) n = YEARS[(i + 1) % YEARS.length];
+      if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) n = YEARS[(i - 1 + YEARS.length) % YEARS.length];
+      if (e.key === 'Home') n = YEARS[0];
+      if (e.key === 'End') n = YEARS[YEARS.length - 1];
+      if (n !== null){ e.preventDefault(); setYear(n, true); }
+    });
+    watch();
+  }
+
+  paint();
+  addEventListener('sfa:prefs', paint);
+})();
+</script>
+</body>
+</html>

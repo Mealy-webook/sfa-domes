@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Community sports groups · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,directions_run,group,groups,schedule,signal_cellular_alt,sports_basketball,sports_soccer,sports_tennis,sports_volleyball&display=block">
+<style>
+/* Community sports groups (2026-12-01): a directory of SAMPLE groups that play at the dome every week
+   (f/community-data.js SFA_GROUPS). Filter by sport and by who it's for; each card has the weekly schedule, level and
+   members, and "Join group" opens a small dialog (the .doc dialog from checkout.html: name, mobile, then a success state).
+   A "Start a group" band with a short form closes the page. Front end only: nothing is sent. DS tokens; square corners. */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+.mi{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.hero{padding-top:var(--nav)}
+.cap .kl-crumbs{margin:0}
+.cap{display:grid;gap:var(--space-16);padding-top:clamp(var(--space-32),7vh,72px);animation:up 1s var(--ease) .1s both}
+.eyebrow{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.sub{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.smp{justify-self:start;display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+.sec{padding-block:clamp(var(--space-40),7vh,72px) clamp(var(--space-56),9vh,var(--space-96))}
+
+/* filters: sport chips, then who it's for; count and clear on the right */
+.flt{display:grid;gap:var(--space-16);padding-bottom:var(--space-24);margin-bottom:var(--space-32);border-bottom:1px solid var(--color-border-secondary)}
+.chips{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none;margin:-4px;padding:var(--space-4)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.chip:hover{border-color:var(--color-content-primary)}
+.chip .msi{font-size:var(--fs-20)}
+.chip small{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.chip[aria-pressed=true]{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.7}
+.row2{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-16)}
+.row2 > b{font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
+.row2 .chips{flex-wrap:wrap;overflow:visible}
+.count{margin-inline-start:auto;display:flex;align-items:center;gap:var(--space-16);font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
+.clear{padding:0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* group cards: equal height, the facts and Join group on the bottom lines */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16);margin:0;padding:0;list-style:none}
+.grid > li{min-width:0;animation:up .7s var(--ease) both;animation-delay:calc(.04s * var(--i,0))}
+.gc{display:flex;flex-direction:column;gap:var(--space-12);height:100%;padding:var(--space-20);border:1px solid var(--color-border-primary);background:var(--color-bg-primary);transition:border-color .25s}
+.gc:hover{border-color:var(--color-border-secondary)}
+.gc-sp{display:flex;align-items:center;gap:var(--space-12);font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--color-content-tertiary)}
+.gc-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--color-bg-accent-subtle);color:var(--color-content-accent)}
+.gc-ic .msi{font-size:var(--fs-24)}
+.gc h3{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.gc > p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.whos{display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.whos .tag{background:var(--color-bg-secondary);color:var(--color-content-primary)}
+.whos .tag.w{background:var(--color-programme-women);color:var(--neutral-0)}
+.whos .tag.k{background:var(--color-programme-youth);color:var(--neutral-0)}
+.gc dl{display:grid;gap:var(--space-8);margin:auto 0 0;padding-top:var(--space-12);border-top:1px solid var(--color-border-primary)}
+.gc dl div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-8);align-items:start}
+.gc dt .msi{font-size:var(--fs-20);color:var(--color-content-tertiary)}
+.gc dd{margin:0;font:var(--ts-body-s);color:var(--color-content-primary)}
+.gc dd b{font:var(--ts-body-s-bold)}
+.gc dd.wk{display:grid;gap:var(--space-2)}
+.gc dd.wk span{white-space:nowrap}
+.join{display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:44px;padding:0 var(--space-16);border:0;background:var(--orange-700);color:var(--neutral-0);font:var(--ts-body-default-bold);cursor:pointer}
+.join:hover{background:var(--orange-800)}
+.empty{display:grid;justify-items:start;gap:var(--space-16);padding:var(--space-40);border:1px dashed var(--color-border-secondary)}
+.empty p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.empty button{height:44px;padding:0 var(--space-20);border:0;background:var(--color-content-primary);color:var(--neutral-0);font:var(--ts-body-default-bold);cursor:pointer}
+
+/* form fields (checkout.html's payer form) */
+.field label{display:block;margin-bottom:var(--space-8);font:var(--ts-body-default-bold);text-transform:var(--type-case-label);color:var(--color-content-secondary)}
+.input{display:flex;align-items:center;height:48px;background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);transition:border-color .2s,box-shadow .2s}
+.input:focus-within{border-color:var(--color-content-primary);box-shadow:inset 0 0 0 1px var(--color-content-primary)}
+.input input,.input select{flex:1;min-width:0;height:100%;padding:0 var(--space-16);border:0;background:transparent;outline:0;font:var(--ts-body-default);color:var(--color-content-primary)}
+.input select{appearance:none;-webkit-appearance:none;cursor:pointer}
+.input.sel{position:relative}
+.input.sel svg{position:absolute;inset-inline-end:12px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;pointer-events:none}
+.input.tel{direction:ltr}
+.input .pre{display:grid;place-items:center;height:100%;padding:0 var(--space-12);border-inline-end:1px solid var(--color-border-primary);background:var(--color-bg-secondary);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.field.bad .input{border-color:var(--color-danger);box-shadow:inset 0 0 0 1px var(--color-danger)}
+.err{display:none;margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-danger)}
+.field.bad .err{display:block}
+.hint{margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-content-tertiary)}
+
+/* the join dialog: checkout.html's .doc dialog */
+.doc{width:min(520px,calc(100vw - 32px));max-height:min(85vh,720px);padding:0;border:1px solid var(--color-border-primary);background:var(--color-bg-primary);color:var(--color-content-primary)}
+.doc::backdrop{background:var(--color-overlay)}
+.doc-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-20);background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-primary)}
+.doc-head h2{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.doc-x{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer}
+.doc-x svg{width:18px;height:18px}
+.doc-body{display:grid;gap:var(--space-16);padding:var(--space-20);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.doc-body p{margin:0}
+.doc-sum{display:grid;gap:var(--space-4);padding:var(--space-12) var(--space-16);background:var(--color-bg-secondary)}
+.doc-sum b{font:var(--ts-body-default-bold);color:var(--color-content-primary)}
+.doc-sum span{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.doc-foot{position:sticky;bottom:0;padding:var(--space-16) var(--space-20);background:var(--color-bg-primary);border-top:1px solid var(--color-border-primary)}
+.go{display:flex;align-items:center;justify-content:center;gap:var(--space-8);width:100%;height:56px;padding:0 var(--space-24);border:0;background:var(--orange-700);color:var(--neutral-0);font:var(--ts-body-l-bold);text-transform:var(--type-case-label);cursor:pointer}
+.go:hover{background:var(--orange-800)}
+.go.alt{background:var(--color-content-primary)}
+.go.alt:hover{background:var(--color-content-secondary)}
+.small{margin:0;font:var(--ts-body-s);color:var(--color-content-tertiary)}
+
+/* start a group band */
+.start{background:var(--neutral-950);color:var(--neutral-0)}
+.start .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(var(--space-32),5vw,var(--space-80));align-items:start;padding-block:clamp(var(--space-48),9vh,var(--space-96))}
+.start small{display:block;margin-bottom:var(--space-8);font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--neutral-400)}
+.start h2{margin:0 0 var(--space-16);font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.start .in > div > p{margin:0;max-width:48ch;font:var(--ts-body-l);color:var(--neutral-300)}
+.start ul{display:grid;gap:var(--space-12);margin:var(--space-24) 0 0;padding:0;list-style:none}
+.start li{display:flex;align-items:center;gap:var(--space-12);padding-top:var(--space-12);border-top:1px solid rgba(255,255,255,.16);font:var(--ts-body-default-bold)}
+.start li .msi{font-size:var(--fs-24);color:var(--color-brand)}
+.sf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-16);padding:clamp(var(--space-20),2.5vw,var(--space-32));background:var(--color-bg-primary);color:var(--color-content-primary)}
+.sf .full{grid-column:1/-1}
+.sf h3{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.sf .st-box{grid-column:1/-1}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.start .in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .count{margin-inline-start:0;width:100%;justify-content:space-between}
+  .sf{grid-template-columns:minmax(0,1fr)}
+  .empty{padding:var(--space-24)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<dialog class="doc" id="joinDlg" aria-labelledby="joinT"></dialog>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/courts-data.js"></script>
+<script src="f/community-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-community.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script src="f/hscroll.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, G = window.SFA_GROUPS, WHO = window.SFA_GROUP_WHO, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  if (window.SFA_CITY && !window.SFA_CITY.open()){ const soon = () => { root.innerHTML = window.SFA_CITY.soonPage(t('Community sports groups')); document.title = `${t('Community sports groups')} · SFA Domes`; }; soon(); addEventListener('sfa:prefs', soon); return; }
+  const q = new URLSearchParams(location.search);
+  const info = k => window.SFA_GROUP_SPORTS[k] || window.SFA_SPORTS[k];
+  const SPORTS = [...new Set(G.map(g => g.sport))];
+  const f = { sport: SPORTS.includes(q.get('sport')) ? q.get('sport') : '', who: WHO.some(w => w.key === q.get('who')) ? q.get('who') : '' };
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
+  const fits = g => (!f.sport || g.sport === f.sport) && (!f.who || g.who.includes(f.who));
+  const whoName = k => t((WHO.find(w => w.key === k) || {}).label || '');
+  const days = g => g.days.map(d => P.date(new Date(2024, 0, 7 + d), { weekday: 'short' })).join(P.lang === 'ar' ? '، ' : ', ');
+  const hrs = g => `<bdi>${P.time(g.start)} – ${P.time(g.end)}</bdi>`;
+  const sched = g => `${days(g)} · ${hrs(g)}`;
+  const num = n => n.toLocaleString(P.lang === 'ar' ? 'ar-SA-u-nu-latn' : 'en-US');
+  const sync = () => { const u = new URLSearchParams(); if (f.sport) u.set('sport', f.sport); if (f.who) u.set('who', f.who); history.replaceState(null, '', u.toString() ? '?' + u : location.pathname); };
+  // the start-a-group form keeps what was typed across re-renders (a language switch)
+  const sf = { name: '', phone: '', sport: '', bad: {}, done: false };
+
+  function card(g, i){
+    const sp = info(g.sport);
+    return `<li style="--i:${i}"><article class="gc" aria-labelledby="g-${g.id}">
+      <div class="gc-sp"><span class="gc-ic" aria-hidden="true">${icon(sp)}</span>${esc(t(sp.name))}</div>
+      <h3 id="g-${g.id}">${esc(t(g.name))}</h3><p>${esc(t(g.about))}</p>
+      <div class="whos">${g.who.map(w => `<span class="tag${w === 'women' ? ' w' : w === 'kids' ? ' k' : ''}">${whoName(w)}</span>`).join('')}</div>
+      <dl><div><dt><span class="msi" aria-hidden="true">schedule</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('When')}</span></dt><dd class="wk"><b>${t('Every {days}', { days: days(g) })}</b><span>${hrs(g)}</span></dd></div>
+        <div><dt><span class="msi" aria-hidden="true">signal_cellular_alt</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('Level')}</span></dt><dd>${t(g.level)}</dd></div>
+        <div><dt><span class="msi" aria-hidden="true">group</span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('Members')}</span></dt><dd>${t('{n} members', { n: num(g.members) })}</dd></div></dl>
+      <button type="button" class="join" data-join="${g.id}">${t('Join group')}</button></article></li>`;
+  }
+
+  function startForm(){
+    if (sf.done) return `<div class="sf" id="sf"><h3 class="full">${t('Start a group')}</h3><div class="st-box" role="status" tabindex="-1"><span class="st-box-ic" aria-hidden="true">${OK}</span><div><b>${t('Thanks, we have your details')}</b><p>${t("We'll call you within 1 working day to find your group a weekly court.")}</p></div></div></div>`;
+    const B = sf.bad, opts = [...Object.keys(window.SFA_SPORTS).filter(k => k !== 'other'), 'running', 'other'];
+    return `<form class="sf" id="sf" novalidate><h3 class="full">${t('Tell us about your group')}</h3>
+      <div class="field${B.name ? ' bad' : ''}"><label for="sfN">${t('Your name')}</label><div class="input"><input id="sfN" autocomplete="name" value="${esc(sf.name)}"${B.name ? ' aria-invalid="true" aria-describedby="sfNe"' : ''}></div><p class="err" id="sfNe">${t('Enter your full name.')}</p></div>
+      <div class="field${B.phone ? ' bad' : ''}"><label for="sfP">${t('Mobile')}</label><div class="input tel"><span class="pre">+966</span><input id="sfP" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="5X XXX XXXX" value="${esc(sf.phone)}"${B.phone ? ' aria-invalid="true" aria-describedby="sfPe"' : ''}></div><p class="err" id="sfPe">${t('Enter a Saudi mobile number starting with 5.')}</p></div>
+      <div class="field full${B.sport ? ' bad' : ''}"><label for="sfS">${t('Sport')}</label><div class="input sel"><select id="sfS"${B.sport ? ' aria-invalid="true" aria-describedby="sfSe"' : ''}><option value="">${t('Choose a sport')}</option>${opts.map(k => `<option value="${k}"${sf.sport === k ? ' selected' : ''}>${esc(t(info(k).name))}</option>`).join('')}</select>${CHEV}</div><p class="err" id="sfSe">${t('Choose a sport.')}</p></div>
+      <div class="full"><button type="submit" class="go">${t('Send')}${ARROW}</button></div></form>`;
+  }
+
+  function paint(focus){
+    const keep = root.querySelector('.chips')?.scrollLeft || 0;
+    document.title = `${t('Community sports groups')} · SFA Domes`;
+    const list = G.filter(fits);
+    root.innerHTML = `<section class="hero" aria-labelledby="h1"><div class="in cap"><nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">${t('Community sports groups')}</span></nav><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">groups</span></span>${t('SFA Domes Dammam')}</p>
+        <h1 id="h1">${t('Community sports groups')}</h1><p class="sub">${t('Groups that play at the dome every week. Find one for your sport and level, and ask to join.')}</p><span class="smp">${t('Sample content')}</span></div></section>
+      <section class="sec" aria-labelledby="lsH"><div class="in"><h2 id="lsH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('Groups')}</h2>
+        <div class="flt">
+          <div class="chips" role="group" aria-label="${t('Sport')}"><button type="button" class="chip" data-sport="" aria-pressed="${!f.sport}">${t('All sports')}<small>${G.length}</small></button>${SPORTS.map(k => `<button type="button" class="chip" data-sport="${k}" aria-pressed="${f.sport === k}"><span aria-hidden="true">${icon(info(k))}</span>${esc(t(info(k).name))}<small>${G.filter(g => g.sport === k).length}</small></button>`).join('')}</div>
+          <div class="row2"><b id="whoL">${t('Who')}</b><div class="chips" role="group" aria-labelledby="whoL"><button type="button" class="chip" data-who="" aria-pressed="${!f.who}">${t('Everyone')}</button>${WHO.map(w => `<button type="button" class="chip" data-who="${w.key}" aria-pressed="${f.who === w.key}">${t(w.label)}</button>`).join('')}</div>
+            <div class="count" aria-live="polite"><span>${list.length === 1 ? t('1 group') : t('{n} groups', { n: list.length })}</span>${f.sport || f.who ? `<button type="button" class="clear" data-clear>${t('Clear filters')}</button>` : ''}</div></div>
+        </div>
+        ${list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : `<div class="empty"><p>${t('No groups match these filters yet. Why not start one?')}</p><button type="button" data-clear>${t('Clear filters')}</button></div>`}
+      </div></section>
+      <section class="start" aria-labelledby="stH"><div class="in"><div><small>${t('Play every week with the same people?')}</small><h2 id="stH">${t('Start a group')}</h2>
+          <p>${t('Register your group and we will help you find a fixed weekly court, list you on this page and bring you new members.')}</p>
+          <ul><li><span class="msi" aria-hidden="true">schedule</span>${t('A fixed weekly court time')}</li><li><span class="msi" aria-hidden="true">groups</span>${t('A listing in this directory')}</li><li><span class="msi" aria-hidden="true">group</span>${t('New members from the community')}</li></ul></div>
+        ${startForm()}</div></section>`;
+    const row = root.querySelector('.chips'); window.SFA_HSCROLL(row, { prev: t('Previous'), next: t('Next') }); row.scrollLeft = keep;
+    if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  // ---- join dialog: name and mobile, then a success state in place
+  const dlg = document.getElementById('joinDlg');
+  const jf = { id: null, name: '', phone: '', bad: {}, done: false };
+  function paintJoin(focus){
+    const g = G.find(x => x.id === jf.id); if (!g) return;
+    const B = jf.bad, sp = info(g.sport);
+    dlg.innerHTML = `<div class="doc-head"><h2 id="joinT">${jf.done ? t('Request sent') : t('Join {name}', { name: esc(t(g.name)) })}</h2><button class="doc-x" type="button" data-close aria-label="${t('Close')}">${X}</button></div>
+      ${jf.done ? `<div class="doc-body"><div class="st-box" role="status"><span class="st-box-ic" aria-hidden="true">${OK}</span><div><b>${t("You've asked to join {name}", { name: esc(t(g.name)) })}</b><p>${t('The group organiser will call you within 2 working days to welcome you and confirm your first session.')}</p></div></div>
+          <div class="doc-sum"><b>${esc(t(sp.name))} · ${t(g.level)}</b><span>${t('Every week')} · ${sched(g)}</span></div></div>
+        <div class="doc-foot"><button type="button" class="go alt" data-close>${t('Done')}</button></div>`
+      : `<form id="joinF" novalidate><div class="doc-body"><div class="doc-sum"><b>${esc(t(sp.name))} · ${t(g.level)}</b><span>${t('Every week')} · ${sched(g)}</span></div>
+          <div class="field${B.name ? ' bad' : ''}"><label for="jN">${t('Full name')}</label><div class="input"><input id="jN" autocomplete="name" value="${esc(jf.name)}"${B.name ? ' aria-invalid="true" aria-describedby="jNe"' : ''}></div><p class="err" id="jNe">${t('Enter your full name.')}</p></div>
+          <div class="field${B.phone ? ' bad' : ''}"><label for="jP">${t('Mobile')}</label><div class="input tel"><span class="pre">+966</span><input id="jP" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="5X XXX XXXX" value="${esc(jf.phone)}"${B.phone ? ' aria-invalid="true" aria-describedby="jPe"' : ' aria-describedby="jPh"'}></div><p class="err" id="jPe">${t('Enter a Saudi mobile number starting with 5.')}</p>${B.phone ? '' : `<p class="hint" id="jPh">${t('The organiser uses this to add you to the group chat.')}</p>`}</div></div>
+        <div class="doc-foot"><button type="submit" class="go">${t('Send request')}</button></div></form>`}`;
+    (focus ? dlg.querySelector(focus) : null)?.focus();
+  }
+  const validName = s => s.trim().replace(/\s+/g, ' ').length >= 2;
+  const digits = s => s.replace(/\D/g, '').replace(/^0/, '');
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  dlg.addEventListener('input', e => { e.target.closest('.field')?.classList.remove('bad'); });
+  dlg.addEventListener('submit', e => {
+    e.preventDefault();
+    jf.name = dlg.querySelector('#jN').value; jf.phone = dlg.querySelector('#jP').value;
+    jf.bad = {}; if (!validName(jf.name)) jf.bad.name = 1; if (!/^5\d{8}$/.test(digits(jf.phone))) jf.bad.phone = 1;
+    if (jf.bad.name || jf.bad.phone){ paintJoin(jf.bad.name ? '#jN' : '#jP'); return; }
+    jf.done = true; paintJoin('[data-close].go');
+  });
+  dlg.addEventListener('close', () => { const b = root.querySelector(`[data-join="${jf.id}"]`); b?.focus(); });
+
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.sport !== undefined){ f.sport = b.dataset.sport; sync(); paint(`.chip[data-sport="${f.sport}"]`); }
+    else if (b.dataset.who !== undefined){ f.who = b.dataset.who; sync(); paint(`.chip[data-who="${f.who}"]`); }
+    else if (b.dataset.clear !== undefined){ f.sport = ''; f.who = ''; sync(); paint('.chip[data-sport=""]'); }
+    else if (b.dataset.join){ Object.assign(jf, { id: b.dataset.join, name: '', phone: '', bad: {}, done: false }); paintJoin(); dlg.showModal(); dlg.querySelector('#jN')?.focus(); }
+  });
+  root.addEventListener('input', e => { e.target.closest('.field')?.classList.remove('bad'); });
+  root.addEventListener('submit', e => {
+    if (e.target.id !== 'sf') return; e.preventDefault();
+    sf.name = root.querySelector('#sfN').value; sf.phone = root.querySelector('#sfP').value; sf.sport = root.querySelector('#sfS').value;
+    sf.bad = {}; if (!validName(sf.name)) sf.bad.name = 1; if (!/^5\d{8}$/.test(digits(sf.phone))) sf.bad.phone = 1; if (!sf.sport) sf.bad.sport = 1;
+    if (Object.keys(sf.bad).length){ paint(sf.bad.name ? '#sfN' : sf.bad.phone ? '#sfP' : '#sfS'); return; }
+    sf.done = true; paint('#sf .st-box');
+  });
+  // keep typed values when the page re-renders
+  root.addEventListener('change', e => { if (e.target.id === 'sfS') sf.sport = e.target.value; });
+  root.addEventListener('input', e => { if (e.target.id === 'sfN') sf.name = e.target.value; if (e.target.id === 'sfP') sf.phone = e.target.value; });
+  paint();
+  addEventListener('sfa:prefs', () => { paint(); if (dlg.open){ const n = dlg.querySelector('#jN'), p = dlg.querySelector('#jP'); if (n) jf.name = n.value; if (p) jf.phone = p.value; paintJoin(); } });
+})();
+</script>
+</body>
+</html>

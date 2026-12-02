@@ -28,7 +28,7 @@
   let tries = 0;
   function show(state, title, sub, body = ''){
     $('cf').className = 'cf ' + state + (state === 'paid' ? '' : ' solo'); $('markIcon').innerHTML = MARK[state];
-    document.body.dataset.state = state;
+    document.body.dataset.state = state; delete document.body.dataset.view;
     $('title').textContent = t(title); $('sub').innerHTML = sub; $('body').innerHTML = body;
   }
   const home = `<div class="acts"><a class="btn" href="index.html">${t('Back to home')}</a></div>`;
@@ -54,13 +54,13 @@
       : `<dt>${t('Court')}</dt><dd>${esc(t(sport?.name || ''))} · ${esc(t(court?.[0] || ''))}</dd>
       <dt>${t(players ? (players.length > 1 ? 'Players' : 'Player') : 'Booked for')}</dt><dd>${players ? players.map(x => esc(x.name)).join('<br>') : bf.type === 'other' ? esc(bf.name) + ' · ' + esc(bf.phone) : who}</dd>${by ? `<dt>${t('Booked by')}</dt><dd>${by}</dd>` : ''}
       <dt>${t('Sessions')}</dt><dd>${sessionsTxt}</dd>`) + `
-      ${(() => { const L = window.SFA_OFFER_UI && window.SFA_OFFER_UI.line(b.order.offer); return L ? `<dt class="of-line">${L[0]}</dt><dd class="of-line">${L[1]}</dd>` : ''; })()}
+      ${(() => { const f = b.order.offer, L = window.SFA_OFFER_UI && window.SFA_OFFER_UI.line(f); return L ? `<dt>${t('Subtotal')}</dt><dd>${money(Math.round(((b.amount || 0) + f.save) * 100) / 100)}</dd><dt class="of-line">${L[0]}</dt><dd class="of-line">${L[1]}</dd>` : ''; })()}
+      ${b.amount && !b.free && window.SFA_VAT ? `<dt class="vat">${t('VAT (15%) included')}</dt><dd class="vat">${money(window.SFA_VAT(b.amount))}</dd>` : ''}
       ${b.paidAt && !b.free ? `<dt>${t('Paid on')}</dt><dd>${P.date(new Date(b.paidAt), 'full')}</dd>` : ''}
       ${b.tranRef ? `<dt>${t(b.test ? 'Test ref' : 'PayTabs ref')}</dt><dd>${esc(b.tranRef)}</dd>` : ''}
       <dt class="total">${t(b.status === 'paid' ? 'Paid' : b.status === 'cancelled' ? 'Refunded' : 'Total')}</dt><dd class="total">${b.free ? t('Free of charge') : money(b.amount)}</dd></dl>`;
 
-    if (b.status === 'paid'){
-      try { sessionStorage.removeItem('sfaOrder'); } catch (e) {}
+    const build = () => {   // everything a layout needs about the booking (used for paid, and for failed when the page has its own failed layout)
       const first = list[0], last = list[list.length - 1];
       const days = list.filter((s, i, all) => all.findIndex(x => x.n === s.n) === i);
       const wk = [...new Set(days.map(s => T.toDate(s.date).getDay()))].sort((x, y) => x - y);
@@ -81,8 +81,16 @@
             : { href: `courts.html?sport=${encodeURIComponent(b.order.sport)}`, label: t('Book another court') } },
         tips: [t('Your tickets are saved in your profile, under My tickets.'), t('Show the QR code at reception when you arrive.'),
           t(prog ? 'Arrive at least 15 minutes before the session, in the training kit and sports shoes.' : 'Come 10 minutes early to change and warm up.')],
-        ticket: s => T.ticket(s, b), date, time, money, esc, t, ICON
+        ticket: s => T.ticket(s, b), date, time, money, esc, t, ICON,
+        // step 1 of this booking, to pick another time
+        back: prog ? `program.html?p=${encodeURIComponent(b.order.program)}&book=1` : game ? `game.html?id=${encodeURIComponent(b.order.game)}`
+          : b.order.ladies ? `ladies-hours.html?sport=${encodeURIComponent(b.order.sport)}#book` : `court-details.html?sport=${encodeURIComponent(b.order.sport)}&court=${b.order.court}#book`
       };
+      return m;
+    };
+    if (b.status === 'paid'){
+      try { sessionStorage.removeItem('sfaOrder'); } catch (e) {}
+      const m = build();
       show('paid', m.title, ref, V.paid ? V.paid(m) : '');
       V.after && V.after(m);
       return T.paintQR($('body'));
@@ -93,6 +101,7 @@
         `<div class="box">${rows}</div><div class="acts"><a class="btn" href="profile.html#tickets">${t('View my tickets')}</a><a class="ghost" href="index.html">${t('Back to home')}</a></div>`);
     }
     if (b.status === 'failed'){
+      if (V.failed){ const m = build(); show('failed', "Payment didn't go through", '', V.failed(m)); document.body.dataset.view = 'own'; return V.afterFailed && V.afterFailed(m); }
       return show('failed', "Payment didn't go through", `${esc(t(b.message || 'The payment was declined or cancelled.'))}. ${t('Nothing was charged.')}<br>${ref}`,
         `<div class="box">${rows}</div><div class="acts"><a class="btn" href="checkout.html">${t('Try again')}</a><a class="ghost" href="index.html">${t('Back to home')}</a></div>`);
     }

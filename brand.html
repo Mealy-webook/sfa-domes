@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brand guidelines · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=apartment,arrow_forward,calendar_month,call,cancel,check,check_circle,content_copy,directions,download,exercise,fitness_center,groups,local_parking,location_on,open_in_new,palette,pickleball,schedule,sports,sports_basketball,sports_handball,sports_rugby,sports_soccer,sports_tennis,sports_volleyball,stadium,woman&display=block">
+<style>
+/* Brand guidelines (2026-12-01): the public face of the SFA Domes brand. Built on about.html's template; it reuses the
+   internal DS pages (colors.html, typography.html) but reads every value live from f/colors.css and f/fonts.css.
+   Sections: hero + section links · logo (on light / dark / orange, clear space, minimum size, other files,
+   federation lockup) · colour (swatches with token, hex, contrast, click to copy) · typography (Loew Next, Tajawal,
+   the --ts-* scale rendered live) · iconography (Material Symbols the site uses) · photography · do and don't ·
+   downloads. Usage rules, clear space, print size and the downloads list are SAMPLE content (tagged at the top).
+   DS tokens only, square corners, mirrored in Arabic (f/i18n-ar-federation.js). */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+img{display:block;max-width:100%}
+code{font:var(--ts-caption-1);font-family:ui-monospace,Menlo,monospace;color:var(--color-content-secondary)}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+
+/* hero: title beside the white logo on brand orange, then the section links */
+.hero{padding-top:var(--nav)}
+.hero > .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-32) clamp(var(--space-32),5vw,var(--space-80));align-items:center;padding-block:clamp(var(--space-32),6vh,var(--space-64)) var(--space-40);animation:up 1s var(--ease) .1s both}
+.hero .txt{display:grid;gap:var(--space-20);justify-items:start}
+.hero .kl-crumbs{margin:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-12);margin:0;font:var(--ts-body-l-bold)}
+.eyebrow > span:first-child{display:inline-flex;align-items:center;gap:var(--space-8)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+.sample{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.lead{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.hero-logo{display:grid;place-items:center;aspect-ratio:4/3;background:var(--color-brand)}
+.hero-logo img{width:42%;height:auto}
+.toc{border-block:1px solid var(--color-border-primary)}
+.toc ul{display:flex;gap:var(--space-8);margin:0 auto;padding-block:var(--space-12);list-style:none;overflow-x:auto;scrollbar-width:none}
+.toc ul::-webkit-scrollbar{display:none}
+.toc a{display:inline-flex;align-items:center;height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);font:var(--ts-body-default-bold);text-decoration:none;white-space:nowrap;transition:border-color .2s}
+.toc a:hover{border-color:var(--color-content-primary)}
+
+/* sections */
+.sec{padding-block:clamp(var(--space-56),10vh,var(--space-96));scroll-margin-top:var(--nav)}
+.sec + .sec{padding-top:0}
+.sec .head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-32)}
+.sec .head h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.sec .head p{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.sub{margin:var(--space-48) 0 var(--space-16);font:var(--ts-title-section);text-transform:var(--type-case-title)}
+
+/* logo */
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.lv li{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--color-border-primary)}
+.lv .stage{display:grid;place-items:center;aspect-ratio:4/3}
+.lv .stage img{width:38%;height:auto}
+.lv .on-light{background:var(--color-bg-primary)}
+.lv .on-grey{background:var(--color-bg-secondary)}
+.lv .on-dark{background:var(--neutral-950)}
+.lv .on-brand{background:var(--color-brand)}
+.lv .cap{display:grid;gap:var(--space-4);align-content:start;padding:var(--space-16) var(--space-20);border-top:1px solid var(--color-border-primary)}
+.lv .cap b{font:var(--ts-body-default-bold)}
+.lv .cap span{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
+.rule{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--color-border-primary)}
+.rule .stage{display:grid;place-items:center;min-height:320px;padding:var(--space-32);background:var(--color-bg-secondary)}
+.rule .cap{display:grid;gap:var(--space-8);align-content:start;padding:var(--space-20)}
+.rule .cap h3{margin:0;font:var(--ts-title-body)}
+.rule .cap p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+/* clear space: dashed outer edge = the logo plus X on every side (X = a quarter of the logo's height) */
+.clr{position:relative;padding:var(--space-40);outline:1px dashed var(--color-brand);background:repeating-linear-gradient(45deg,var(--orange-a10) 0 6px,transparent 6px 12px)}
+.clr img{width:auto;height:160px;background:var(--color-bg-primary);outline:1px solid var(--orange-300)}
+.clr i{position:absolute;display:grid;place-items:center;font:var(--ts-caption-1-bold);font-style:normal;color:var(--color-content-accent)}
+.clr .t{top:0;inset-inline:0;height:40px}
+.clr .s{top:0;bottom:0;inset-inline-start:0;width:40px}
+.mins{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;gap:var(--space-32)}
+.mins figure{display:grid;justify-items:center;gap:var(--space-12);margin:0}
+.mins figcaption{font:var(--ts-caption-1-bold);color:var(--color-content-secondary)}
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.files li{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--color-border-primary)}
+.files .stage{display:grid;place-items:center;height:140px;padding:var(--space-24)}
+.files .stage img{max-width:100%;max-height:88px;width:auto;height:auto}
+.files .cap{display:grid;gap:var(--space-4);align-content:start;padding:var(--space-12) var(--space-16);border-top:1px solid var(--color-border-primary)}
+.files .cap b{font:var(--ts-body-s-bold)}
+.files .cap code{overflow-wrap:anywhere}
+.lockup{display:flex;align-items:center;justify-content:center;gap:var(--space-32);padding:var(--space-48) var(--space-32);background:var(--neutral-950)}
+.lockup img{height:88px;width:auto}
+.lockup hr{width:1px;height:88px;margin:0;border:0;background:var(--white-a16)}
+.lock-cap{margin:var(--space-12) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+
+/* colour */
+.grp{margin:var(--space-32) 0 var(--space-12);font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
+.grp:first-of-type{margin-top:0}
+.sws{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.sws.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sw{display:grid;grid-template-rows:auto 1fr;width:100%;height:100%;padding:0;border:1px solid var(--color-border-primary);background:var(--color-bg-primary);color:var(--color-content-primary);text-align:start;cursor:pointer;transition:border-color .2s}
+.sw:hover{border-color:var(--color-content-primary)}
+.sw i{position:relative;display:block;height:96px;border-bottom:1px solid var(--color-border-primary)}
+.sw i em{position:absolute;inset-inline-start:var(--space-12);bottom:var(--space-8);font:var(--ts-caption-1-bold);font-style:normal}
+.sw .tx{display:grid;gap:var(--space-2);align-content:start;padding:var(--space-12)}
+.sw b{font:var(--ts-body-s-bold)}
+.sw .role{font:var(--ts-caption-1);color:var(--color-content-secondary)}
+.sw .hex{display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);margin-top:var(--space-8);font:var(--ts-body-s-bold)}
+.sw .hex .msi{font-size:var(--fs-18);color:var(--color-content-tertiary)}
+.sw.ok .hex .msi{color:var(--color-content-accent)}
+.copied{position:fixed;inset-inline-start:50%;bottom:var(--space-24);z-index:50;translate:-50% 16px;padding:var(--space-12) var(--space-16);background:var(--neutral-950);color:var(--neutral-0);font:var(--ts-body-default-bold);opacity:0;pointer-events:none;transition:opacity .2s,translate .3s var(--ease)}
+[dir=rtl] .copied{translate:50% 16px}
+.copied.on{opacity:1;translate:-50% 0}
+[dir=rtl] .copied.on{translate:50% 0}
+
+/* typography */
+.faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
+.face{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--space-24);padding:var(--space-32);border:1px solid var(--color-border-primary)}
+.face .aa{font:var(--ts-display-l);font-size:var(--fs-52);line-height:1;color:var(--color-content-accent)}
+.face h3{margin:0;font:var(--ts-title-section)}
+.face p{margin:var(--space-4) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.face ul{display:grid;gap:var(--space-8);margin:var(--space-16) 0 0;padding:0;list-style:none}
+.face li{display:flex;justify-content:space-between;gap:var(--space-16);padding-top:var(--space-8);border-top:1px solid var(--color-border-primary);font:var(--ts-body-l)}
+.face li small{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.face .chars{margin-top:var(--space-16);font:var(--ts-body-default);color:var(--color-content-secondary);overflow-wrap:anywhere}
+.face.ar,.face.ar *:not(small):not(h3){font-family:"Tajawal",sans-serif}
+.scale{margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-strong)}
+.scale li{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--space-24);align-items:center;padding:var(--space-20) 0;border-bottom:1px solid var(--color-border-primary)}
+.scale .meta b{display:block;font:var(--ts-body-default-bold)}
+.scale .meta code{display:block;margin-top:var(--space-4)}
+.scale .meta span{display:block;margin-top:var(--space-2);font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.scale .smp{margin:0;min-width:0;overflow-wrap:anywhere}
+/* ltr tokens inside rtl cards line up with their labels */
+[dir=rtl] .tx code,[dir=rtl] .cap code,[dir=rtl] .scale .meta [dir=ltr]{text-align:right}
+
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-primary);border-inline-start:1px solid var(--color-border-primary)}
+.icons li{display:grid;justify-items:center;align-content:center;gap:var(--space-8);min-height:128px;padding:var(--space-16) var(--space-8);border-bottom:1px solid var(--color-border-primary);border-inline-end:1px solid var(--color-border-primary);text-align:center}
+.icons .msi{font-size:var(--fs-32)}
+.icons span:not(.msi){font:var(--ts-caption-1-bold)}
+.icons code{font-size:var(--fs-10);overflow-wrap:anywhere}
+.ispec{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0 0 var(--space-16);padding:0;list-style:none}
+.ispec li{display:inline-flex;align-items:center;height:32px;padding:0 var(--space-12);background:var(--color-bg-secondary);font:var(--ts-body-s-bold)}
+
+/* photography */
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;gap:var(--space-8);margin:0;padding:0;list-style:none}
+.ph li{position:relative;overflow:hidden;background:var(--color-bg-secondary)}
+.ph li.w{grid-column:span 2}
+.ph li.t{grid-row:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.ph li:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;inset-inline-start:var(--space-12);bottom:var(--space-12);padding:var(--space-4) var(--space-8);background:var(--neutral-950);color:var(--neutral-0);font:var(--ts-caption-1-bold)}
+.ph figure{margin:0;height:100%}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-24);margin:var(--space-32) 0 0;padding:0;list-style:none}
+.pr li{padding-top:var(--space-16);border-top:2px solid var(--color-border-strong)}
+.pr b{display:block;font:var(--ts-title-body)}
+.pr p{margin:var(--space-8) 0 0;font:var(--ts-body-default);color:var(--color-content-secondary)}
+
+/* do / don't */
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
+.ex{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--color-border-primary)}
+.ex .stage{position:relative;display:grid;place-items:center;height:240px;overflow:hidden;background:var(--color-bg-secondary)}
+.ex .cap{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-12);align-content:start;padding:var(--space-16) var(--space-20);border-top:4px solid var(--green-400)}
+.ex.no .cap{border-top-color:var(--color-danger)}
+.ex .cap .msi{font-size:var(--fs-24);color:var(--neutral-950)}
+.ex.no .cap .msi{color:var(--color-danger)}
+.ex .cap b{display:block;font:var(--ts-body-default-bold)}
+.ex .cap p{margin:var(--space-4) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ex .lg{width:120px;height:auto}
+.ex .stretch{transform:scaleX(1.6) scaleY(.8)}
+.ex .recolour{filter:hue-rotate(190deg) saturate(1.4)}
+.ex .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex .shade{position:absolute;inset:0;background:linear-gradient(0deg,var(--black-a50),transparent 70%)}
+.ex .on-photo{position:absolute;inset-inline-start:var(--space-24);bottom:var(--space-24);width:96px}
+.ex .busy{position:absolute;top:30%;inset-inline-start:46%;width:96px}
+.demo-btn{display:inline-flex;align-items:center;gap:var(--space-8);height:56px;padding:0 var(--space-24);background:var(--orange-700);color:var(--neutral-0);font:var(--ts-body-l-bold)}
+.demo-btn.round{border-radius:999px}
+.demo-btn.weak{background:var(--orange-500)}
+.demo-btn .msi{font-size:var(--fs-20)}
+.ratio{position:absolute;top:var(--space-12);inset-inline-end:var(--space-12);display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-bg-primary);font:var(--ts-caption-1-bold)}
+
+/* downloads */
+.dl{margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-strong)}
+.dl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-16);align-items:center;padding:var(--space-16) 0;border-bottom:1px solid var(--color-border-primary)}
+.dl .ic{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-secondary)}
+.dl .ic .msi{font-size:var(--fs-24)}
+.dl b{display:block;font:var(--ts-body-default-bold)}
+.dl small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.dl a,.dl .soon{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);font:var(--ts-body-default-bold);text-decoration:none;white-space:nowrap}
+.dl a:hover{border-color:var(--color-content-primary)}
+.dl a .msi{font-size:var(--fs-20)}
+.dl .soon{border-style:dashed;color:var(--color-content-tertiary)}
+
+@media (max-width:1100px){
+  .sws{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .files{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .faces{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1023px){
+  .hero > .in{grid-template-columns:minmax(0,1fr)}
+  .hero-logo{aspect-ratio:16/9}
+  .hero-logo img{width:24%}
+  .lv{grid-template-columns:minmax(0,1fr)}
+  .lv .stage{aspect-ratio:16/7}
+  .lv .stage img{width:22%}
+  .rules,.dd{grid-template-columns:minmax(0,1fr)}
+  .ph{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}
+  .pr{grid-template-columns:minmax(0,1fr)}
+  .scale li{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+}
+@media (max-width:820px){
+  .sec .head{flex-direction:column;align-items:flex-start;gap:var(--space-12)}
+}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s);text-transform:var(--type-case-display)}
+  .hero-logo{margin-inline:calc(var(--g) * -1)}
+  .hero-logo img{width:36%}
+  .lv .stage{aspect-ratio:4/3}
+  .lv .stage img{width:36%}
+  .sws,.sws.n5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .icons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .files{grid-template-columns:minmax(0,1fr)}
+  .rule .stage{min-height:0;padding:var(--space-24) var(--space-16)}
+  .clr img{height:112px}
+  .lockup{flex-direction:column;gap:var(--space-20);padding:var(--space-32) var(--space-16)}
+  .lockup img{height:64px}
+  .lockup hr{width:64px;height:1px}
+  .face{grid-template-columns:minmax(0,1fr);padding:var(--space-20)}
+  .ph{grid-auto-rows:160px}
+  .ph li.w{grid-column:span 2}
+  .dl li{grid-template-columns:48px minmax(0,1fr)}
+  .dl li > :last-child{grid-column:2;justify-self:start}
+  .ex .stage{height:200px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div class="copied" id="copied" role="status" aria-live="polite"></div>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-federation.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // ---- colour maths: hex of a token (computed), contrast against white / near-black
+  function hexOf(token){
+    const probe = document.createElement('i'); probe.style.color = `var(${token})`; document.body.appendChild(probe);
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number); probe.remove();
+    return '#' + m.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+  const lum = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+  // the palette, from f/colors.css; roles are the site's own rules
+  const PAL = [
+    ['Brand orange', [
+      ['Orange 500', '--orange-500', 'Brand: the logo, big display type, picks and icons', true],
+      ['Orange 700', '--orange-700', 'Main buttons and offer tags with white text'],
+      ['Orange 800', '--orange-800', 'Hover on main buttons, text on tags'],
+      ['Orange 600', '--orange-600', 'Accent hover'],
+      ['Orange 300', '--orange-300', 'Highlights on dark'],
+      ['Orange 100', '--orange-100', 'Tag background'],
+    ]],
+    ['Neutrals', [
+      ['Neutral 0', '--neutral-0', 'Page background'], ['Neutral 100', '--neutral-100', 'Soft panels'], ['Neutral 200', '--neutral-200', 'Light borders'],
+      ['Neutral 300', '--neutral-300', 'Input borders'], ['Neutral 400', '--neutral-400', 'Disabled text'], ['Neutral 500', '--neutral-500', 'Tertiary text'],
+      ['Neutral 600', '--neutral-600', 'Secondary text'], ['Neutral 800', '--neutral-800', 'Dark panels'], ['Neutral 900', '--neutral-900', 'Dark surfaces'],
+      ['Neutral 950', '--neutral-950', 'Text and dark sections'],
+    ]],
+    ['Programme colours', [
+      ['Cyan 500', '--cyan-500', 'Programme'], ['Purple 500', '--purple-500', 'Youth'], ['Yellow 300', '--yellow-300', 'Families'],
+      ['Pink 600', '--pink-600', 'Women'], ['Blue 700', '--blue-700', 'Elders'], ['Green 400', '--green-400', 'Pros, and confirmed states'],
+    ]],
+    ['Feedback', [
+      ['Red 600', '--red-600', 'Errors'], ['Amber 100', '--amber-100', 'Warning background'], ['Amber 800', '--amber-800', 'Warning text'],
+    ]],
+  ];
+  // DS3 text styles from f/fonts.css, shown live
+  const SCALE = [
+    ['Display L', 'display-l', 'Every game, one dome', 1], ['Display M', 'display-m', 'Every game, one dome', 1], ['Display S', 'display-s', 'Section titles', 1], ['Display XS', 'display-xs', 'Big numbers and short titles', 1],
+    ['Title screen', 'title-screen', 'Court 5 · Football 5-a-side'], ['Title section', 'title-section', 'About the court'], ['Title body', 'title-body', 'Card titles and list headings'],
+    ['Body L', 'body-l', 'Lead paragraphs: a year-round, indoor home for sport.'], ['Body L bold', 'body-l-bold', 'Main buttons: Book a court'],
+    ['Body default', 'body-default', 'Body copy for most of the site, at a comfortable reading size.'], ['Body default bold', 'body-default-bold', 'Labels, chips and secondary buttons'],
+    ['Body S', 'body-s', 'Supporting text, notes and descriptions.'], ['Body S bold', 'body-s-bold', 'Small buttons and captions on photos'],
+    ['Caption 1', 'caption-1', 'Fine print and helper text'], ['Caption 1 bold', 'caption-1-bold', 'Tags and small labels'],
+  ];
+  const ICONS = [
+    ['Sports', [['sports_soccer', 'Football'], ['sports_basketball', 'Basketball'], ['sports_volleyball', 'Volleyball'], ['sports_handball', 'Handball'], ['sports_tennis', 'Tennis and padel'], ['sports_rugby', 'Rugby'], ['pickleball', 'Pickleball'], ['exercise', 'Other sports']]],
+    ['Venue and services', [['stadium', 'Courts'], ['fitness_center', 'Training'], ['woman', 'Ladies hours'], ['groups', 'Open games'], ['sports', 'Multipurpose'], ['apartment', 'Clubhouse'], ['local_parking', 'Parking'], ['location_on', 'Address']]],
+    ['Interface', [['schedule', 'Opening hours'], ['calendar_month', 'Dates'], ['call', 'Phone'], ['directions', 'Directions'], ['arrow_forward', 'Next'], ['open_in_new', 'Opens a new tab'], ['download', 'Download'], ['content_copy', 'Copy']]],
+  ];
+  const PHOTOS = [
+    ['f/a_036.webp', 'The dome at dusk', 'w t'], ['f/sports-photos/football.jpg', 'Kids, mid-move', 't'], ['f/sports-photos/volleyball.jpg', 'Women in sport', ''],
+    ['f/courts/basketball.jpg', 'The courts, in full light', ''], ['f/sports-photos/basketball.jpg', 'One colour behind the athlete', ''], ['f/courts/padel.jpg', 'Clean, wide venue shots', ''],
+    ['f/sports-photos/handball.jpg', 'Orange kit, brand colour', ''], ['f/a_072.webp', 'The entrance', ''],
+  ];
+  // downloads: real files from the site, plus two SAMPLE items that don't exist yet
+  const DL = [
+    ['f/domes-logo-orange.svg', 'SFA Domes logo, orange', 'SVG · 21 KB', 'stadium'],
+    ['f/domes-logo.svg', 'SFA Domes logo, white', 'SVG · 26 KB', 'stadium'],
+    ['f/hdr-logo.svg', 'Header logo', 'SVG · 27 KB', 'stadium'],
+    ['f/colors.css', 'Colour tokens', 'CSS · 5 KB', 'palette'],
+    ['f/fonts.css', 'Type tokens', 'CSS · 7 KB', 'palette'],
+    [null, 'Brand guidelines', 'PDF', 'download'],
+    [null, 'Photo library', 'ZIP', 'download'],
+  ];
+
+  function swatch([name, token, role, big]){
+    const hex = hexOf(token), w = ratio(hex, '#FFFFFF'), k = ratio(hex, '#09090B'), onWhite = w >= k;
+    const best = onWhite ? `${t('White text')} ${w.toFixed(1)}:1` : `${t('Dark text')} ${k.toFixed(1)}:1`;
+    return `<li><button type="button" class="sw${big ? ' big' : ''}" data-hex="${hex}" aria-label="${t('Copy {hex}, {name}', { hex, name: t(name) })}">
+      <i style="background:var(${token})"><em style="color:${onWhite ? 'var(--neutral-0)' : 'var(--neutral-950)'}">${best}</em></i>
+      <span class="tx"><b>${t(name)}</b><code dir="ltr">${token}</code><span class="role">${t(role)}</span><span class="hex"><span dir="ltr">${hex}</span><span class="msi" aria-hidden="true">content_copy</span></span></span></button></li>`;
+  }
+  function spec(cls){
+    const probe = document.createElement('span'); probe.style.font = `var(--ts-${cls})`; document.body.appendChild(probe);
+    const s = getComputedStyle(probe), out = `${parseFloat(s.fontSize)} / ${parseFloat(s.lineHeight)} · ${s.fontWeight}`; probe.remove(); return out;
+  }
+
+  function paint(){
+    document.title = `${t('Brand guidelines')} · SFA Domes`;
+    root.innerHTML = `
+    <section class="hero" aria-labelledby="h1"><div class="in">
+      <div class="txt">
+        <nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<a href="about.html">${t('About us')}</a>${CHEV}<span>${t('Brand guidelines')}</span></nav>
+        <p class="eyebrow"><span><span class="ico" aria-hidden="true"><span class="msi">palette</span></span>${t('SFA Domes brand')}</span><span class="sample">${t('Sample content')}</span></p>
+        <h1 id="h1">${t('Brand guidelines')}</h1>
+        <p class="lead">${t('How SFA Domes looks: the logo, colours, type, icons and photos we use, and how to use them well. For partners, sponsors, suppliers and the press.')}</p>
+      </div>
+      <div class="hero-logo"><img src="f/domes-logo.svg" alt="${t('SFA Domes logo')}" width="212" height="169"></div>
+    </div>
+    <nav class="toc" aria-label="${t('On this page')}"><ul class="in">
+      ${[['logo', 'Logo'], ['colour', 'Colour'], ['type', 'Typography'], ['icons', 'Iconography'], ['photos', 'Photography'], ['rules', "Do and don't"], ['downloads', 'Downloads']].map(([id, l]) => `<li><a href="#${id}">${t(l)}</a></li>`).join('')}
+    </ul></nav></section>
+
+    <section class="sec" id="logo" aria-labelledby="lgH"><div class="in">
+      <div class="head"><h2 id="lgH">${t('Logo')}</h2><p>${t('The SFA Domes logo joins the dome mark, the English name and the Arabic name. Always use it as one piece, from the original files.')}</p></div>
+      <ul class="lv">
+        <li><div class="stage on-light"><img src="f/hdr-logo.svg" alt="${t('Orange logo on white')}"></div><div class="cap"><b>${t('On light')}</b><span>${t('The orange logo on white or light grey. Our first choice.')}</span><code dir="ltr">f/hdr-logo.svg</code></div></li>
+        <li><div class="stage on-dark"><img src="f/domes-logo.svg" alt="${t('White logo on black')}"></div><div class="cap"><b>${t('On dark')}</b><span>${t('The white logo on black or dark photos, like the site footer.')}</span><code dir="ltr">f/domes-logo.svg</code></div></li>
+        <li><div class="stage on-brand"><img src="f/domes-logo.svg" alt="${t('White logo on orange')}"></div><div class="cap"><b>${t('On brand orange')}</b><span>${t('The white logo on Orange 500, for covers and big moments.')}</span><code dir="ltr">f/domes-logo.svg</code></div></li>
+      </ul>
+      <div class="rules" style="margin-top:var(--space-8)">
+        <div class="rule"><div class="stage"><div class="clr"><i class="t" aria-hidden="true">X</i><i class="s" aria-hidden="true">X</i><img src="f/domes-logo-orange.svg" alt="${t('Logo with its clear space marked')}"></div></div>
+          <div class="cap"><h3>${t('Clear space')}</h3><p>${t('Keep X clear on every side, where X is a quarter of the logo’s height. No text, edges or other logos inside it.')}</p></div></div>
+        <div class="rule"><div class="stage"><div class="mins">
+            <figure><img src="f/domes-logo-orange.svg" alt="" style="width:120px"><figcaption dir="ltr">120 px</figcaption></figure>
+            <figure><img src="f/domes-logo-orange.svg" alt="" style="width:80px"><figcaption dir="ltr">80 px</figcaption></figure>
+            <figure><img src="f/domes-logo-orange.svg" alt="" style="width:56px"><figcaption dir="ltr">56 px</figcaption></figure></div></div>
+          <div class="cap"><h3>${t('Minimum size')}</h3><p>${t('On screen, never smaller than 56 px wide: the size the site header uses on phones (70 px on desktop). In print, never smaller than 20 mm wide.')}</p></div></div>
+      </div>
+      <h3 class="sub">${t('Logo files')}</h3>
+      <ul class="files">
+        <li><div class="stage on-light" style="background:var(--color-bg-primary)"><img src="f/domes-logo-orange.svg" alt=""></div><div class="cap"><b>${t('Logo, orange')}</b><code dir="ltr">f/domes-logo-orange.svg</code></div></li>
+        <li><div class="stage" style="background:var(--color-bg-secondary)"><img src="f/hdr-logo.svg" alt=""></div><div class="cap"><b>${t('Header logo')}</b><code dir="ltr">f/hdr-logo.svg</code></div></li>
+        <li><div class="stage" style="background:var(--neutral-950)"><img src="f/footer/logo-sfa-domes.svg" alt=""></div><div class="cap"><b>${t('Footer logo, white')}</b><code dir="ltr">f/footer/logo-sfa-domes.svg</code></div></li>
+        <li><div class="stage" style="background:var(--neutral-950)"><img src="f/footer/logo-sfa.svg" alt=""></div><div class="cap"><b>${t('Saudi Sports for All Federation')}</b><code dir="ltr">f/footer/logo-sfa.svg</code></div></li>
+      </ul>
+      <h3 class="sub">${t('With the federation')}</h3>
+      <div class="lockup"><img src="f/domes-logo.svg" alt="SFA Domes"><hr><img src="f/footer/logo-sfa.svg" alt="${t('Saudi Sports for All Federation')}"></div>
+      <p class="lock-cap">${t('SFA Domes is part of the Saudi Sports for All Federation. When both appear, put them side by side at the same height, with a thin line between them.')}</p>
+    </div></section>
+
+    <section class="sec" id="colour" aria-labelledby="clH"><div class="in">
+      <div class="head"><h2 id="clH">${t('Colour')}</h2><p>${t('Orange leads, black and white do the rest. Tap a swatch to copy its hex. Each one shows the text colour that reads best on it.')}</p></div>
+      ${PAL.map(([g, list]) => `<h3 class="grp">${t(g)}</h3><ul class="sws${list.length === 10 ? ' n5' : ''}">${list.map(swatch).join('')}</ul>`).join('')}
+    </div></section>
+
+    <section class="sec" id="type" aria-labelledby="tyH"><div class="in">
+      <div class="head"><h2 id="tyH">${t('Typography')}</h2><p>${t('One family for English and one for Arabic, in the same type scale. Headlines are Black and in capitals in English; labels and body text are in sentence case.')}</p></div>
+      <div class="faces">
+        <div class="face"><span class="aa" aria-hidden="true">Aa</span><div><h3>Loew Next</h3><p>${t('English: headlines, labels and body text.')}</p>
+          <ul><li><span style="font-weight:400">${t('Regular')}</span><small>400</small></li><li><span style="font-weight:500">${t('Medium')}</span><small>500</small></li><li><span style="font-weight:900">${t('Black')}</span><small>900</small></li></ul>
+          <p class="chars" dir="ltr">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</p></div></div>
+        <div class="face ar"><span class="aa" aria-hidden="true">أب</span><div><h3>Tajawal</h3><p>${t('Arabic, until Loew Next Arabic is ready.')}</p>
+          <ul><li><span style="font-weight:400" lang="ar">ملعب لكل الرياضات</span><small>400</small></li><li><span style="font-weight:500" lang="ar">ملعب لكل الرياضات</span><small>500</small></li><li><span style="font-weight:700" lang="ar">ملعب لكل الرياضات</span><small>700</small></li></ul>
+          <p class="chars" dir="rtl" lang="ar">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي</p></div></div>
+      </div>
+      <h3 class="sub">${t('Type scale')}</h3>
+      <ul class="scale">${SCALE.map(([n, c, s, disp]) => `<li><div class="meta"><b>${t(n)}</b><code dir="ltr">--ts-${c}</code><span dir="ltr">${spec(c)}</span></div><p class="smp" style="font:var(--ts-${c})${disp ? ';text-transform:var(--type-case-display)' : ''}">${t(s)}</p></li>`).join('')}</ul>
+    </div></section>
+
+    <section class="sec" id="icons" aria-labelledby="icH"><div class="in">
+      <div class="head"><h2 id="icH">${t('Iconography')}</h2><p>${t('Google Material Symbols, Outlined. One style everywhere, always next to a label or with one for screen readers.')}</p></div>
+      <ul class="ispec"><li>Material Symbols Outlined</li><li>${t('Weight 400')}</li><li>${t('No fill')}</li><li dir="ltr">24 px</li></ul>
+      ${ICONS.map(([g, list]) => `<h3 class="grp">${t(g)}</h3><ul class="icons">${list.map(([ic, l]) => `<li><span class="msi" aria-hidden="true">${ic}</span><span>${t(l)}</span><code dir="ltr">${ic}</code></li>`).join('')}</ul>`).join('')}
+    </div></section>
+
+    <section class="sec" id="photos" aria-labelledby="phH"><div class="in">
+      <div class="head"><h2 id="phH">${t('Photography')}</h2><p>${t('Real sport, real people, the real venue. Bright, clean light and one strong colour behind the action.')}</p></div>
+      <ul class="ph">${PHOTOS.map(([src, cap, cls]) => `<li class="${cls}"><figure><img src="${src}" alt="${t(cap)}" loading="lazy"><figcaption>${t(cap)}</figcaption></figure></li>`).join('')}</ul>
+      <ul class="pr">
+        <li><b>${t('People in motion')}</b><p>${t('Catch the moment of play: a kick, a jump, a serve. Everyone is welcome in our photos: women, kids, families and pros.')}</p></li>
+        <li><b>${t('One colour, one subject')}</b><p>${t('Keep the background calm and in one colour, so the athlete and the orange stand out.')}</p></li>
+        <li><b>${t('The venue as it is')}</b><p>${t('Show the domes and courts in full, even light. No heavy filters, no stock photos of other venues.')}</p></li>
+      </ul>
+    </div></section>
+
+    <section class="sec" id="rules" aria-labelledby="ddH"><div class="in">
+      <div class="head"><h2 id="ddH">${t("Do and don't")}</h2><p>${t('A few rules that keep the brand looking like itself.')}</p></div>
+      <div class="dd">
+        ${ex(true, '<img class="lg" src="f/hdr-logo.svg" alt="">', 'Use the original logo', 'The orange logo on white, at its own proportions.', 'background:var(--color-bg-primary)')}
+        ${ex(false, '<img class="lg stretch" src="f/hdr-logo.svg" alt="">', 'Stretch or squash it', 'Never change the logo’s proportions.', 'background:var(--color-bg-primary)')}
+        ${ex(true, '<img class="lg" src="f/domes-logo.svg" alt="">', 'Use white on dark or orange', 'Only the orange and the white versions exist.', 'background:var(--neutral-950)')}
+        ${ex(false, '<img class="lg recolour" src="f/hdr-logo.svg" alt="">', 'Recolour it', 'No other colours, gradients or outlines.', 'background:var(--color-bg-primary)')}
+        ${ex(true, `<img class="photo" src="f/courts/football.jpg" alt=""><span class="shade"></span><img class="on-photo" src="f/domes-logo.svg" alt="">`, 'Place it on a calm area', 'On photos, use the white logo on a dark, quiet part, or add a shade.', '')}
+        ${ex(false, `<img class="photo" src="f/sports-photos/handball.jpg" alt=""><img class="busy" src="f/hdr-logo.svg" alt="">`, 'Put it on a busy photo', 'Never over faces, the action or a colour it clashes with.', '')}
+        ${ex(true, `<span class="demo-btn">${t('Book a court')}<span class="msi fl" aria-hidden="true">arrow_forward</span></span><span class="ratio" dir="ltr">5.2:1</span>`, 'Square corners, Orange 700 buttons', 'Buttons, cards and tags have square corners. White text sits on Orange 700.', 'background:var(--color-bg-primary)')}
+        ${ex(false, `<span class="demo-btn round weak">${t('Book a court')}<span class="msi fl" aria-hidden="true">arrow_forward</span></span><span class="ratio" dir="ltr">3.1:1</span>`, 'Round corners, or small white text on Orange 500', 'Orange 500 is for the logo, picks and big type: white text on it is too faint.', 'background:var(--color-bg-primary)')}
+      </div>
+    </div></section>
+
+    <section class="sec" id="downloads" aria-labelledby="dlH"><div class="in">
+      <div class="head"><h2 id="dlH">${t('Downloads')}</h2><p>${t('Files for partners and the press. For anything else, email Domes.info@sfa.sa.')}</p></div>
+      <ul class="dl">${DL.map(([href, n, f, ic]) => `<li><span class="ic" aria-hidden="true"><span class="msi">${ic}</span></span><span><b>${t(n)}</b><small dir="ltr">${f}</small></span>
+        ${href ? `<a href="${href}" download aria-label="${t('Download {name}', { name: t(n) })}"><span class="msi" aria-hidden="true">download</span>${t('Download')}</a>` : `<span class="soon">${t('Coming soon')}</span>`}</li>`).join('')}</ul>
+    </div></section>`;
+  }
+  function ex(ok, stage, title, text, bg){
+    return `<figure class="ex${ok ? '' : ' no'}" style="margin:0"><div class="stage" style="${bg}">${stage}</div>
+      <figcaption class="cap"><span class="msi" aria-hidden="true">${ok ? 'check_circle' : 'cancel'}</span><span><b><span class="sr-label">${ok ? t('Do') : t("Don't")}: </span>${t(title)}</b><p>${t(text)}</p></span></figcaption></figure>`;
+  }
+
+  // click to copy a swatch's hex
+  let tmr;
+  root.addEventListener('click', async e => {
+    const b = e.target.closest('.sw[data-hex]'); if (!b) return;
+    const hex = b.dataset.hex;
+    try { await navigator.clipboard.writeText(hex); } catch (er) {
+      const ta = document.createElement('textarea'); ta.value = hex; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove();
+    }
+    root.querySelectorAll('.sw.ok').forEach(x => { x.classList.remove('ok'); x.querySelector('.hex .msi').textContent = 'content_copy'; });
+    b.classList.add('ok'); b.querySelector('.hex .msi').textContent = 'check';
+    const c = document.getElementById('copied'); c.textContent = t('Copied {hex}', { hex }); c.classList.add('on');
+    clearTimeout(tmr); tmr = setTimeout(() => { c.classList.remove('on'); b.classList.remove('ok'); const m = b.querySelector('.hex .msi'); if (m) m.textContent = 'content_copy'; }, 1800);
+  });
+
+  paint();
+  addEventListener('sfa:prefs', paint);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact us · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,call,chat,directions,expand_more,location_city,location_on,mail,schedule,send,support_agent&display=block">
+<style>
+/* Contact us (2026-12-01, from the about.html template). Sections: hero · ways to reach us (call, email, WhatsApp, visit) ·
+   find us (a drawn map with the entrance photo, Directions, opening hours with today highlighted) · send us a message
+   (front-end only enquiry form, inline validation, success state in place) · common questions (accordion) · other cities.
+   Facts: +966 55 512 9139, Domes.info@sfa.sa, Dammam 32265, hours from SFA_SCHEDULE.HOURS, 48-hour free cancellation,
+   250 parking spots, Visa / Mastercard / mada by PayTabs, kids' programs 6 to 17. Design-system tokens, square corners, RTL. */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+img{display:block;max-width:100%}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero */
+.hero{padding-top:var(--nav)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-24) clamp(var(--space-32),5vw,var(--space-80));align-items:end;padding-block:clamp(var(--space-32),7vh,72px) clamp(var(--space-32),5vh,var(--space-56));animation:up 1s var(--ease) .1s both}
+.hero .kl-crumbs{grid-column:1/-1;margin:0}
+.eyebrow{grid-column:1/-1;display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.lead{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.lead b{color:var(--color-content-primary)}
+
+/* sections */
+.sec{padding-block:clamp(var(--space-56),10vh,112px)}
+.sec + .sec{padding-top:0}
+.sec.first{padding-top:0}
+.sec > .in > .head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-32)}
+.sec > .in > .head h2,.split h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.sec > .in > .head p,.split .intro p{margin:0;max-width:52ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+
+/* buttons (the shared sizes come from f/ui.css: large 56, .sm 44) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);height:52px;padding:0 var(--space-20);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);text-decoration:none;cursor:pointer;transition:border-color .2s,background-color .2s,filter .2s}
+.btn .msi{font-size:var(--fs-20)}
+.btn.btn-secondary:hover{border-color:var(--color-content-primary)}
+.btn:not(.btn-secondary){border-color:var(--orange-700)}
+
+/* ways to reach us: four equal cards, the action on the bottom line */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.way{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--space-16);height:100%;padding:var(--space-24);border:1px solid var(--color-border-primary);background:var(--color-bg-primary)}
+.way .wi{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-accent-tag);color:var(--color-content-accent)}
+.way .wi .msi{font-size:var(--fs-24)}
+.way h3{margin:0;font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--color-content-tertiary)}
+.way .val{display:grid;gap:var(--space-4);align-content:start}
+.way .val b{font:var(--ts-title-body);overflow-wrap:anywhere}
+.way .val span{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.way .btn{justify-self:start}
+
+/* find us: the drawn map and the opening hours */
+.find{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border:1px solid var(--color-border-primary)}
+.map{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0}
+.map-art{position:relative;min-height:360px;overflow:hidden;background:var(--color-bg-secondary)}
+.map-art svg.m{position:absolute;inset:0;width:100%;height:100%}
+.m .bg{fill:var(--color-bg-secondary)}
+.m .blk{fill:var(--neutral-200)}
+.m .park{fill:var(--neutral-300);opacity:.55}
+.m .rd-e{stroke:var(--neutral-300);fill:none}
+.m .rd{stroke:var(--neutral-0);fill:none}
+.m .lot{fill:var(--neutral-0);stroke:var(--neutral-300)}
+.m .lot-l{stroke:var(--neutral-300)}
+.m .dome{fill:var(--neutral-0);stroke:var(--neutral-500);stroke-width:2}
+.m .dome-r{fill:none;stroke:var(--neutral-300);stroke-width:1.5}
+/* the pin sits over the dome; the map isn't mirrored in Arabic, so the overlay uses physical left/top on purpose */
+.pin{position:absolute;left:50%;top:44%;display:grid;justify-items:center;gap:var(--space-4);translate:-50% -100%;pointer-events:none}
+.pin-lab{padding:var(--space-8) var(--space-12);background:var(--neutral-950);color:var(--neutral-0);font:var(--ts-body-s-bold);white-space:nowrap}
+.pin svg{width:32px;height:40px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.pin .pp{fill:var(--color-brand)}
+.pin .pc{fill:var(--neutral-0)}
+.ent{position:absolute;inset-inline-end:var(--space-16);bottom:var(--space-16);width:180px;margin:0;border:4px solid var(--neutral-0);background:var(--neutral-0);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.ent img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ent figcaption{padding:var(--space-4) var(--space-4) 0;font:var(--ts-caption-1-bold);color:var(--color-content-secondary)}
+.map-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-20) var(--space-24);border-top:1px solid var(--color-border-primary)}
+.map-bar .addr{display:flex;align-items:center;gap:var(--space-12);min-width:0}
+.map-bar .addr .msi{font-size:var(--fs-24);color:var(--color-content-accent)}
+.map-bar .addr small{display:block;font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--color-content-tertiary)}
+.map-bar .addr b{display:block;font:var(--ts-body-l-bold)}
+.hours{padding:clamp(var(--space-24),3vw,var(--space-40));border-inline-start:1px solid var(--color-border-primary)}
+.hours h3{display:flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-12);font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.hours h3 .msi{font-size:var(--fs-24);color:var(--color-content-accent)}
+.now{display:inline-flex;align-items:center;gap:var(--space-8);margin:0 0 var(--space-16);font:var(--ts-body-s-bold)}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--neutral-400)}
+.now.open i{background:var(--green-400)}
+.hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0}
+.hrs dt,.hrs dd{margin:0;padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary);font:var(--ts-body-default)}
+.hrs dd{text-align:end;font-weight:600}
+.hrs .today{color:var(--color-content-accent);font-weight:600}
+.hours .note{margin:var(--space-16) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+
+/* two-column sections: intro on one side, the form or the questions on the other */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(var(--space-32),5vw,var(--space-80));align-items:start}
+.split .intro{display:grid;gap:var(--space-16);align-content:start}
+.tips{display:grid;gap:var(--space-12);margin:var(--space-8) 0 0;padding:0;list-style:none}
+.tips li{display:flex;gap:var(--space-12);padding-top:var(--space-12);border-top:1px solid var(--color-border-primary);font:var(--ts-body-default)}
+.tips .msi{font-size:var(--fs-24);color:var(--color-content-accent)}
+.tips a{font-weight:600}
+
+/* the enquiry form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-20) var(--space-16);padding:clamp(var(--space-20),3vw,var(--space-32));border:1px solid var(--color-border-primary)}
+.form .full{grid-column:1/-1}
+.field label{display:block;margin-bottom:var(--space-8);font:var(--ts-body-default-bold);text-transform:var(--type-case-label);color:var(--color-content-secondary)}
+.field label span{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.input{position:relative;display:flex;align-items:center;min-height:48px;background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);transition:border-color .2s,box-shadow .2s}
+.input:focus-within{border-color:var(--color-content-primary);box-shadow:inset 0 0 0 1px var(--color-content-primary)}
+.input input,.input select,.input textarea{flex:1;min-width:0;height:46px;padding:0 var(--space-16);border:0;border-radius:0;background:transparent;outline:0;color:var(--color-content-primary);font:var(--ts-body-default)}
+.input textarea{height:auto;min-height:160px;padding-block:var(--space-12);resize:vertical}
+.input select{appearance:none;-webkit-appearance:none;padding-inline-end:var(--space-48);cursor:pointer}
+.input .chev{position:absolute;inset-inline-end:var(--space-12);font-size:var(--fs-24);color:var(--color-content-secondary);pointer-events:none}
+.input .pre{display:grid;place-items:center;align-self:stretch;padding:0 var(--space-12);border-inline-end:1px solid var(--color-border-primary);background:var(--color-bg-secondary);color:var(--color-content-secondary);font:var(--ts-body-default)}
+.field.bad .input{border-color:var(--color-danger);box-shadow:inset 0 0 0 1px var(--color-danger)}
+.err{display:none;margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-danger)}
+.field.bad .err{display:block}
+.count{margin:var(--space-8) 0 0;font:var(--ts-caption-1);color:var(--color-content-tertiary);text-align:end}
+.field.bad .count{display:none}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-16)}
+.form-foot p{margin:0;max-width:44ch;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.form-foot a{font-weight:600}
+.sent{display:grid;gap:var(--space-24);justify-items:start}
+.sent:focus{outline:none}
+.sent .st-box{width:100%}
+.sent .st-box-ic{color:var(--green-400)}
+.sent dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;width:100%;margin:0}
+.sent dt,.sent dd{margin:0;padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary);font:var(--ts-body-default)}
+.sent dt{padding-inline-end:var(--space-24);color:var(--color-content-secondary)}
+.sent dd{font-weight:600;overflow-wrap:anywhere}
+
+/* common questions */
+.faq{margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-primary)}
+.faq li{border-bottom:1px solid var(--color-border-primary)}
+.faq h3{margin:0;font:inherit}
+.faq button{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);width:100%;padding:var(--space-20) 0;border:0;background:none;color:var(--color-content-primary);font:var(--ts-title-body);text-align:start;cursor:pointer}
+.faq button:hover{color:var(--color-content-accent)}
+.faq button .msi{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--color-border-secondary);font-size:var(--fs-24);transition:rotate .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.faq button[aria-expanded=true] .msi{rotate:180deg;background:var(--neutral-950);border-color:var(--neutral-950);color:var(--neutral-0)}
+.faq .ans{padding:0 0 var(--space-24);padding-inline-end:var(--space-56)}
+.faq .ans p{margin:0;max-width:64ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.faq .ans a{color:var(--color-content-primary);font-weight:600}
+
+/* other cities */
+.cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none}
+.city{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-16);align-items:start;height:100%;padding:var(--space-24);background:var(--neutral-950);color:var(--neutral-0)}
+.city .wi{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.24)}
+.city .wi .msi{font-size:var(--fs-24)}
+.city h3{margin:0 0 var(--space-8);font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.city p{margin:var(--space-12) 0 0;font:var(--ts-body-default);color:var(--neutral-300)}
+.soon{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-bg-accent-tag);color:var(--orange-800);font:var(--ts-caption-1-bold)}
+
+@media (max-width:1100px){
+  .ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .find{grid-template-columns:minmax(0,1fr)}
+  .hours{border-inline-start:0;border-top:1px solid var(--color-border-primary)}
+}
+@media (max-width:820px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .sec > .in > .head{flex-direction:column;align-items:flex-start;gap:var(--space-12)}
+  .split{grid-template-columns:minmax(0,1fr);gap:var(--space-24)}
+  .cities{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s)}
+  .ways{grid-template-columns:minmax(0,1fr)}
+  .way{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;gap:var(--space-12) var(--space-16);padding:var(--space-20)}
+  .way .wi{grid-row:1/3}
+  .way .btn{grid-column:2}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .map-art{min-height:300px}
+  .ent{width:120px;inset-inline-end:var(--space-12);bottom:var(--space-12)}
+  .map-bar{padding:var(--space-16)}
+  .map-bar .btn{flex:1 1 auto}
+  .form-foot .btn{width:100%}
+  .faq .ans{padding-inline-end:0}
+  .city{padding:var(--space-20)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/courts-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-contact.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const PHONE = '+966 55 512 9139', TEL = 'tel:+966555129139', EMAIL = 'Domes.info@sfa.sa', WA = 'https://wa.me/966555129139';
+  const DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=26.4047835,50.0250094';
+  const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const EXT = 'target="_blank" rel="noopener noreferrer"';
+
+  // ---- opening hours (about.html's logic: f/courts-data.js SFA_SCHEDULE.HOURS; a close past midnight is the next morning)
+  const H = window.SFA_SCHEDULE.HOURS;
+  function hours(){
+    const today = new Date().getDay();
+    return [0, 1, 2, 3, 4, 5, 6].map(d => `<dt${d === today ? ' class="today"' : ''}>${new Date(2026, 0, 4 + d).toLocaleDateString(P.locale, { weekday: 'long' })}${d === today ? ` · ${t('Today')}` : ''}</dt>
+      <dd${d === today ? ' class="today"' : ''}><bdi>${P.time(H[d][0])} – ${P.time(H[d][1])}</bdi></dd>`).join('');
+  }
+  // open right now? (yesterday's late close counts after midnight)
+  function nowLine(){
+    const n = new Date(), d = n.getDay(), m = n.getHours() * 60 + n.getMinutes(), y = (d + 6) % 7;
+    if (H[y][1] > 1440 && m < H[y][1] - 1440) return { open: true, text: t('Open now · closes {time}', { time: P.time(H[y][1]) }) };
+    if (m >= H[d][0] && m < H[d][1]) return { open: true, text: t('Open now · closes {time}', { time: P.time(H[d][1]) }) };
+    if (m < H[d][0]) return { open: false, text: t('Closed now · opens {time}', { time: P.time(H[d][0]) }) };
+    return { open: false, text: t('Closed now · opens tomorrow at {time}', { time: P.time(H[(d + 1) % 7][0]) }) };
+  }
+
+  // ---- the enquiry form (front-end only: validate, then a success state in place; nothing is sent)
+  const TOPICS = [['bookings', 'Bookings'], ['programs', 'Training programs'], ['corporate', 'Corporate events'], ['ladies', 'Ladies hours'], ['feedback', 'Feedback'], ['other', 'Other']];
+  const MAX = 1000;
+  const F = { name: '', phone: '', email: '', topic: '', ref: '', msg: '', tried: false, sent: false };
+  const digits = v => v.replace(/\D/g, '').replace(/^0/, '').replace(/^966/, '');
+  const fmtPhone = v => { const d = digits(v).slice(0, 9); return [d.slice(0, 2), d.slice(2, 5), d.slice(5)].filter(Boolean).join(' '); };
+  function check(k){
+    const v = (F[k] || '').trim();
+    if (k === 'name') return v.length < 2 ? 'Enter your full name.' : '';
+    if (k === 'phone') return !/^5\d{8}$/.test(digits(F.phone)) ? 'Enter a Saudi mobile number starting with 5.' : '';
+    if (k === 'email') return !v ? 'Enter your email address.' : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? 'Enter a valid email address, like name@example.com.' : '';
+    if (k === 'topic') return !v ? 'Choose a topic.' : '';
+    if (k === 'ref') return F.topic === 'bookings' && v && !/^SFA-[A-Z0-9]+-[A-Z0-9]+$/i.test(v) ? 'Booking refs look like SFA-MIJ3K2-4F1A. Check your confirmation email.' : '';
+    if (k === 'msg') return v.length < 10 ? 'Tell us a little more: at least 10 characters.' : v.length > MAX ? `Keep it under ${MAX} characters.` : '';
+    return '';
+  }
+  const KEYS = ['name', 'phone', 'email', 'topic', 'ref', 'msg'];
+  const field = (k, label, control, cls = '', extra = '', hide = false) => { const e = F.tried ? check(k) : '';
+    return `<div class="field ${cls}${e ? ' bad' : ''}" id="f-${k}"${hide ? ' hidden' : ''}><label for="i-${k}">${label}</label>${control}<p class="err" id="e-${k}" aria-live="polite">${e ? esc(t(e)) : ''}</p>${extra}</div>`; };
+  const inv = k => F.tried && check(k) ? ' aria-invalid="true"' : '';
+  function formHTML(){
+    if (F.sent){
+      const topic = (TOPICS.find(x => x[0] === F.topic) || [, ''])[1];
+      return `<div class="sent" id="sentBox" tabindex="-1">
+        <div class="st-box" role="status"><span class="st-box-ic" aria-hidden="true">${TICK}</span><div><b>${t('Thanks, {name}. Your message is with us.', { name: esc(F.name.trim().split(/\s+/)[0]) })}</b>
+          <p>${t("We'll call you within 1 working day, or reply by email if that's easier.")}</p></div></div>
+        <dl><dt>${t('Topic')}</dt><dd>${esc(t(topic))}</dd>${F.topic === 'bookings' && F.ref.trim() ? `<dt>${t('Booking ref')}</dt><dd><bdi>${esc(F.ref.trim().toUpperCase())}</bdi></dd>` : ''}
+          <dt>${t('Mobile')}</dt><dd><bdi dir="ltr">+966 ${esc(fmtPhone(F.phone))}</bdi></dd><dt>${t('Email')}</dt><dd><bdi>${esc(F.email.trim())}</bdi></dd></dl>
+        <button type="button" class="btn sm btn-secondary" id="again">${t('Send another message')}</button></div>`;
+    }
+    return `<form class="form" id="enq" novalidate aria-labelledby="enH">
+      ${field('name', t('Full name'), `<div class="input"><input id="i-name" name="name" autocomplete="name" value="${esc(F.name)}" placeholder="${t('e.g. Sara Al-Otaibi')}" aria-describedby="e-name"${inv('name')}></div>`)}
+      ${field('phone', t('Mobile'), `<div class="input" dir="ltr"><span class="pre">+966</span><input id="i-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" value="${esc(F.phone)}" placeholder="5X XXX XXXX" aria-describedby="e-phone"${inv('phone')}></div>`)}
+      ${field('email', t('Email'), `<div class="input"><input id="i-email" name="email" type="email" autocomplete="email" dir="ltr" value="${esc(F.email)}" placeholder="name@example.com" aria-describedby="e-email"${inv('email')}></div>`)}
+      ${field('topic', t('Topic'), `<div class="input"><select id="i-topic" name="topic" aria-describedby="e-topic"${inv('topic')}><option value=""${F.topic ? '' : ' selected'}>${t('Choose a topic')}</option>${TOPICS.map(([v, l]) => `<option value="${v}"${F.topic === v ? ' selected' : ''}>${t(l)}</option>`).join('')}</select><span class="msi chev" aria-hidden="true">expand_more</span></div>`)}
+      ${field('ref', `${t('Booking ref')} <span>${t('(optional)')}</span>`, `<div class="input"><input id="i-ref" name="ref" autocomplete="off" dir="ltr" value="${esc(F.ref)}" placeholder="SFA-MIJ3K2-4F1A" aria-describedby="e-ref"${inv('ref')}></div>`, 'full', '', F.topic !== 'bookings')}
+      ${field('msg', t('Message'), `<div class="input"><textarea id="i-msg" name="msg" rows="6" maxlength="${MAX + 200}" placeholder="${t('How can we help?')}" aria-describedby="e-msg c-msg"${inv('msg')}>${esc(F.msg)}</textarea></div>`, 'full', `<p class="count" id="c-msg">${t('{n} / {max} characters', { n: F.msg.trim().length, max: MAX })}</p>`)}
+      <div class="full form-foot"><p>${t('We only use these details to answer you. See our <a href="legal.html#privacy">privacy policy</a>.')}</p>
+        <button class="btn" type="submit"><span class="msi" aria-hidden="true">send</span>${t('Send message')}</button></div>
+    </form>`;
+  }
+  // show or clear one field's message in place (keeps focus while typing)
+  function mark(k){
+    const box = document.getElementById('f-' + k); if (!box) return;
+    const e = check(k), input = document.getElementById('i-' + k);
+    box.classList.toggle('bad', !!e); document.getElementById('e-' + k).textContent = e ? t(e) : '';
+    if (e) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function paintForm(){ document.getElementById('enqBox').innerHTML = formHTML(); }
+
+  // ---- common questions
+  const FAQ = [
+    ['Can I cancel a booking and get a refund?', 'Yes. Cancel from My bookings up to 48 hours before your first session and you get a full refund to your card within 5 to 10 working days. Bookings can’t be cancelled in the 48 hours before the first session.'],
+    ['What should I bring?', 'Sports clothes and suitable sports shoes for the courts. Cleats aren’t allowed on the artificial grass fields. Balls and bibs are free with every booking. Arrive a few minutes early and check in at the front desk.'],
+    ['Is there parking?', 'Yes. There are 250 parking spots right at the dome, a short walk from the main entrance.'],
+    ['When are ladies hours?', 'Courts are kept for women and girls at set times every week, with women-only sessions you book as a ticket. See this week’s times on the <a href="ladies-hours.html">Ladies hours page</a>.'],
+    ['What ages are the kids’ training programs for?', 'Kids’ programs are for children aged 6 to 17, in age groups such as 6–8 and 9–12. Each program page shows its age range. See all <a href="programs.html">training programs</a>.'],
+    ['How can I pay?', 'Online by card when you book: Visa, Mastercard or mada, paid securely with PayTabs. Cash isn’t accepted.'],
+  ];
+  const open = new Set([0]);
+
+  function paint(){
+    document.title = `${t('Contact us')} · SFA Domes`;
+    const now = nowLine();
+    root.innerHTML = `
+    <section class="hero" aria-labelledby="h1"><div class="in">
+      <nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<span aria-current="page">${t('Contact us')}</span></nav>
+      <p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">support_agent</span></span>${t('SFA Domes Dammam')}</p>
+      <h1 id="h1">${t('Contact us')}</h1>
+      <p class="lead">${t('Questions about a booking, a program or an event? <b>Call, message or drop by</b>: the team at the dome is happy to help.')}</p>
+    </div></section>
+
+    <section class="sec first" aria-labelledby="wH"><div class="in">
+      <h2 id="wH" class="vh">${t('Ways to reach us')}</h2>
+      <ul class="ways">
+        <li class="way"><span class="wi" aria-hidden="true"><span class="msi">call</span></span><h3>${t('Call')}</h3>
+          <div class="val"><b><bdi dir="ltr">${PHONE}</bdi></b><span>${t('During opening hours, every day')}</span></div>
+          <a class="btn sm btn-secondary" href="${TEL}">${t('Call now')}${ARROW}</a></li>
+        <li class="way"><span class="wi" aria-hidden="true"><span class="msi">mail</span></span><h3>${t('Email')}</h3>
+          <div class="val"><b><bdi>${EMAIL}</bdi></b><span>${t('We reply within 1 working day')}</span></div>
+          <a class="btn sm btn-secondary" href="mailto:${EMAIL}">${t('Send an email')}${ARROW}</a></li>
+        <li class="way"><span class="wi" aria-hidden="true"><span class="msi">chat</span></span><h3>${t('WhatsApp')}</h3>
+          <div class="val"><b><bdi dir="ltr">${PHONE}</bdi></b><span>${t('Message us for quick questions')}</span></div>
+          <a class="btn sm btn-secondary" href="${WA}" ${EXT}>${t('Open WhatsApp')}${ARROW}</a></li>
+        <li class="way"><span class="wi" aria-hidden="true"><span class="msi">location_on</span></span><h3>${t('Visit')}</h3>
+          <div class="val"><b>${t('SFA Domes, Dammam 32265')}</b><span>${t('Saudi Arabia')}</span></div>
+          <a class="btn sm btn-secondary" href="${DIRECTIONS}" ${EXT}>${t('Directions')}${ARROW}</a></li>
+      </ul>
+    </div></section>
+
+    <section class="sec" aria-labelledby="fH"><div class="in">
+      <div class="head"><h2 id="fH">${t('Find us')}</h2><p>${t('The dome is easy to spot: look for the white roof and the SFA Domes sign over the main entrance.')}</p></div>
+      <div class="find">
+        <div class="map">
+          <div class="map-art" role="img" aria-label="${t('Map: SFA Domes Dammam, with parking beside the dome')}">
+            <svg class="m" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect class="bg" width="800" height="460"/>
+              <rect class="blk" x="20" y="20" width="150" height="110"/><rect class="blk" x="20" y="170" width="150" height="120"/><rect class="blk" x="20" y="330" width="150" height="110"/>
+              <rect class="blk" x="640" y="20" width="140" height="90"/><rect class="blk" x="640" y="150" width="140" height="140"/><rect class="blk" x="640" y="330" width="140" height="110"/>
+              <rect class="park" x="230" y="330" width="130" height="110"/><rect class="park" x="470" y="20" width="120" height="60"/>
+              <path class="rd-e" stroke-width="30" d="M200 -10V470M610 -10V470M-10 150H810M-10 310H200"/>
+              <path class="rd" stroke-width="26" d="M200 -10V470M610 -10V470M-10 150H810M-10 310H200"/>
+              <path class="rd-e" stroke-width="16" d="M200 400H610M400 150V100M610 230H810"/>
+              <path class="rd" stroke-width="12" d="M200 400H610M400 150V100M610 230H810"/>
+              <rect class="lot" x="250" y="300" width="300" height="70"/>
+              <path class="lot-l" stroke-width="1.5" d="M280 300v26M310 300v26M340 300v26M370 300v26M400 300v26M430 300v26M460 300v26M490 300v26M520 300v26M280 370v-26M310 370v-26M340 370v-26M370 370v-26M400 370v-26M430 370v-26M460 370v-26M490 370v-26M520 370v-26"/>
+              <ellipse class="dome" cx="400" cy="225" rx="150" ry="62"/>
+              <ellipse class="dome-r" cx="400" cy="225" rx="110" ry="44"/><ellipse class="dome-r" cx="400" cy="225" rx="66" ry="26"/>
+            </svg>
+            <div class="pin"><span class="pin-lab">${t('SFA Domes Dammam')}</span><svg viewBox="0 0 32 40" aria-hidden="true"><path class="pp" d="M16 0C7.2 0 0 7 0 15.7 0 27.4 16 40 16 40s16-12.6 16-24.3C32 7 24.8 0 16 0z"/><circle class="pc" cx="16" cy="15.5" r="6"/></svg></div>
+            <figure class="ent"><img src="f/a_050.webp" alt="${t('The main entrance of SFA Domes Dammam')}" loading="lazy"><figcaption>${t('The main entrance')}</figcaption></figure>
+          </div>
+          <div class="map-bar"><div class="addr"><span class="msi" aria-hidden="true">location_on</span><span><small>${t('Address')}</small><b>${t('SFA Domes, Dammam 32265')}</b></span></div>
+            <a class="btn sm" href="${DIRECTIONS}" ${EXT}><span class="msi" aria-hidden="true">directions</span>${t('Get directions')}</a></div>
+        </div>
+        <div class="hours"><h3><span class="msi" aria-hidden="true">schedule</span>${t('Opening hours')}</h3>
+          <p class="now${now.open ? ' open' : ''}"><i aria-hidden="true"></i>${now.text}</p>
+          <dl class="hrs">${hours()}</dl>
+          <p class="note">${t('Closing times after midnight are the next morning.')}</p></div>
+      </div>
+    </div></section>
+
+    <section class="sec" aria-labelledby="enH"><div class="in split">
+      <div class="intro"><h2 id="enH">${t('Send us a message')}</h2>
+        <p>${t('Tell us what you need and the right person will get back to you.')}</p>
+        <ul class="tips"><li><span class="msi" aria-hidden="true">schedule</span><span>${t('We reply within 1 working day.')}</span></li>
+          <li><span class="msi" aria-hidden="true">mail</span><span>${t('About a booking? Add your booking ref from the confirmation email so we can find it faster.')}</span></li>
+          <li><span class="msi" aria-hidden="true">call</span><span>${t('In a hurry? Call us on {tel}.', { tel: `<a href="${TEL}"><bdi dir="ltr">${PHONE}</bdi></a>` })}</span></li></ul></div>
+      <div id="enqBox">${formHTML()}</div>
+    </div></section>
+
+    <section class="sec" aria-labelledby="qH"><div class="in split">
+      <div class="intro"><h2 id="qH">${t('Common questions')}</h2><p>${t('Quick answers to what people ask us most.')}</p></div>
+      <ul class="faq">${FAQ.map(([q, a], i) => `<li><h3><button type="button" id="q${i}" aria-expanded="${open.has(i)}" aria-controls="a${i}"><span>${t(q)}</span><span class="msi" aria-hidden="true">expand_more</span></button></h3>
+        <div class="ans" id="a${i}" role="region" aria-labelledby="q${i}"${open.has(i) ? '' : ' hidden'}><p>${t(a)}</p></div></li>`).join('')}</ul>
+    </div></section>
+
+    <section class="sec" aria-labelledby="cH"><div class="in">
+      <div class="head"><h2 id="cH">${t('Other cities')}</h2><p>${t('More domes are on the way. Until they open, you can book everything in Dammam.')}</p></div>
+      <ul class="cities">${['Riyadh', 'Jeddah'].map(c => `<li class="city"><span class="wi" aria-hidden="true"><span class="msi">location_city</span></span><div><h3>${t('SFA Domes ' + c)}</h3><span class="soon">${t('Opening soon')}</span>
+        <p>${t('Courts, programs, games and ladies hours in {city} will open for booking here as soon as the dome opens.', { city: t(c) })}</p></div></li>`).join('')}</ul>
+    </div></section>`;
+  }
+  paint();
+  addEventListener('sfa:prefs', paint);
+
+  // ---- events (delegated, so they survive re-renders)
+  root.addEventListener('input', e => {
+    const k = (e.target.id || '').replace(/^i-/, ''); if (!KEYS.includes(k)) return;
+    if (k === 'phone'){ e.target.value = fmtPhone(e.target.value); }
+    F[k] = e.target.value;
+    if (k === 'topic'){ const r = document.getElementById('f-ref'); if (r) r.hidden = F.topic !== 'bookings'; }
+    if (k === 'msg') document.getElementById('c-msg').textContent = t('{n} / {max} characters', { n: F.msg.trim().length, max: MAX });
+    if (F.tried) mark(k);
+  });
+  root.addEventListener('change', e => { if (e.target.id === 'i-topic'){ F.topic = e.target.value; const r = document.getElementById('f-ref'); if (r) r.hidden = F.topic !== 'bookings'; if (F.tried) mark('topic'); } });
+  root.addEventListener('focusout', e => { const k = (e.target.id || '').replace(/^i-/, ''); if (KEYS.includes(k) && (F.tried || F[k])) mark(k); });
+  root.addEventListener('submit', e => {
+    if (e.target.id !== 'enq') return; e.preventDefault();
+    F.tried = true; KEYS.forEach(mark);
+    const bad = KEYS.find(k => check(k));
+    if (bad){ document.getElementById('i-' + bad).focus(); return; }
+    F.sent = true; paintForm(); document.getElementById('sentBox').focus({ preventScroll: true });
+    document.getElementById('enqBox').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  root.addEventListener('click', e => {
+    if (e.target.closest('#again')){ Object.assign(F, { topic: '', ref: '', msg: '', tried: false, sent: false }); paintForm(); document.getElementById('i-name').focus(); return; }
+    const q = e.target.closest('.faq button'); if (!q) return;
+    const i = +q.id.slice(1), on = q.getAttribute('aria-expanded') !== 'true';
+    q.setAttribute('aria-expanded', on); document.getElementById('a' + i).hidden = !on;
+    if (on) open.add(i); else open.delete(i);
+  });
+})();
+</script>
+</body>
+</html>

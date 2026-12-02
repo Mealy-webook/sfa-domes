@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vendor gate · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,build,calendar_month,call,check_circle,cleaning_services,close,computer,content_copy,description,fitness_center,handshake,mail,restaurant,security,speaker,upload_file&display=block">
+<style>
+/* Vendor gate (2026-12-01): suppliers register to work with SFA Domes. Built on about.html's template.
+   Sections: hero · what we buy (7 categories + "not listed") · how registration works (4 steps) · requirements ·
+   registration form (front-end only: inline validation, a visual file picker that uploads nothing, a success state with a
+   SAMPLE reference) · open tenders (SAMPLE, closing dates relative to today, status tags).
+   Categories, steps, requirements and tenders are SAMPLE content (tagged at the top). Contact details are the shared facts.
+   DS tokens only (f/fonts.css, f/colors.css), square corners, mirrored in Arabic (f/i18n-ar-federation.js). */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+img{display:block;max-width:100%}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* hero: text beside the dome entrance */
+.hero{padding-top:var(--nav)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-32) clamp(var(--space-32),5vw,var(--space-80));align-items:center;padding-block:clamp(var(--space-32),6vh,var(--space-64)) clamp(var(--space-40),8vh,var(--space-80));animation:up 1s var(--ease) .1s both}
+.hero .txt{display:grid;gap:var(--space-20);justify-items:start}
+.hero .kl-crumbs{margin:0}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-12);margin:0;font:var(--ts-body-l-bold)}
+.eyebrow > span:first-child{display:inline-flex;align-items:center;gap:var(--space-8)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+.sample{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.lead{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.hero .pic{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--color-bg-secondary)}
+.hero .pic img{width:100%;height:100%;object-fit:cover}
+.hero .pic figcaption{position:absolute;inset-inline-start:var(--space-16);bottom:var(--space-16);padding:var(--space-8) var(--space-12);background:var(--neutral-950);color:var(--neutral-0);font:var(--ts-body-s-bold)}
+
+/* buttons: primary is the shared orange .btn (f/ui.css); secondary is outlined */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);padding:0 var(--space-24);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color .2s,border-color .2s}
+.btn .msi{font-size:var(--fs-20)}
+.btn.btn-secondary{border-color:var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary)}
+.btn.btn-secondary:hover{border-color:var(--color-content-primary)}
+
+/* sections */
+.sec{padding-block:clamp(var(--space-56),10vh,var(--space-96));scroll-margin-top:var(--nav)}
+.sec + .sec{padding-top:0}
+.sec .head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-24);margin-bottom:var(--space-32)}
+.sec .head h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.sec .head p{margin:0;max-width:52ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+
+/* what we buy: a ruled grid like the about page's sports grid; the 8th cell sends you to the form */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-primary);border-inline-start:1px solid var(--color-border-primary)}
+.cats li{display:grid;grid-template-rows:auto auto 1fr auto;gap:var(--space-12);padding:var(--space-24);border-bottom:1px solid var(--color-border-primary);border-inline-end:1px solid var(--color-border-primary)}
+.cats .ic{display:grid;place-items:center;width:48px;height:48px;margin-bottom:var(--space-8);border:1px solid var(--color-border-secondary)}
+.cats .ic .msi{font-size:var(--fs-24)}
+.cats h3{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.cats p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.cats small{padding-top:var(--space-12);border-top:1px solid var(--color-border-primary);font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.cats li.more{background:var(--neutral-950);color:var(--neutral-0)}
+.cats li.more p{color:var(--neutral-400)}
+.cats li.more .ic{border-color:var(--white-a16)}
+.cats li.more a{display:inline-flex;align-items:center;gap:var(--space-8);align-self:end;font:var(--ts-body-default-bold);text-decoration:none}
+.cats li.more a .msi{font-size:var(--fs-20)}
+.cats li.more a:hover{color:var(--orange-300)}
+
+/* how registration works */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;display:grid;align-content:start;gap:var(--space-8);padding:var(--space-24);background:var(--color-bg-secondary);counter-increment:st}
+.steps li::before{content:counter(st,decimal-leading-zero);font:var(--ts-display-s);color:var(--color-content-accent);margin-bottom:var(--space-16)}
+.steps h3{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.steps p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.steps .when{display:inline-flex;align-items:center;justify-self:start;height:24px;margin-top:var(--space-8);padding:0 var(--space-8);background:var(--color-bg-primary);font:var(--ts-caption-1-bold)}
+
+/* requirements */
+.req{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--space-24)}
+.req ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--space-24);margin:0;padding:0;list-style:none}
+.req li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-12);padding:var(--space-16) 0;border-top:1px solid var(--color-border-primary)}
+.req li .msi{font-size:var(--fs-24);color:var(--color-content-accent)}
+.req li b{display:block;font:var(--ts-body-default-bold)}
+.req li > span:not(.msi) > span{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.note{display:grid;align-content:start;gap:var(--space-12);padding:var(--space-24);border:1px solid var(--color-border-primary);border-inline-start:4px solid var(--color-brand)}
+.note h3{margin:0;font:var(--ts-title-body)}
+.note p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.note a{font:var(--ts-body-default-bold);text-decoration:none}
+.note a:hover{color:var(--color-content-accent)}
+.note .ln{display:flex;align-items:center;gap:var(--space-8)}
+.note .ln .msi{font-size:var(--fs-20);color:var(--color-content-accent)}
+
+/* registration form */
+.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(var(--space-32),5vw,var(--space-80));align-items:start}
+.reg-side{display:grid;gap:var(--space-16);position:sticky;top:calc(var(--nav) + var(--space-24))}
+.reg-side h2{margin:0;font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.reg-side p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.reg-side ol{display:grid;gap:var(--space-8);margin:var(--space-8) 0 0;padding-inline-start:var(--space-20);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.card{padding:clamp(var(--space-20),3vw,var(--space-40));border:1px solid var(--color-border-primary)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-24) var(--space-20)}
+.form .full{grid-column:1/-1}
+.fs-h{grid-column:1/-1;margin:0;padding-bottom:var(--space-12);border-bottom:1px solid var(--color-border-primary);font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.fs-h:not(:first-child){margin-top:var(--space-16)}
+.field{min-width:0}
+.field > label:not(.agree),.field > .lbl{display:block;margin-bottom:var(--space-8);font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
+.hint{margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.input{display:flex;align-items:center;height:48px;background:var(--color-bg-primary);border:1px solid var(--color-border-secondary);transition:border-color .2s,box-shadow .2s}
+.input:focus-within{border-color:var(--color-content-primary);box-shadow:inset 0 0 0 1px var(--color-content-primary)}
+.input input{flex:1;min-width:0;height:100%;padding:0 var(--space-16);border:0;background:transparent;outline:0;font:var(--ts-body-default);color:inherit}
+.input .pre{display:grid;place-items:center;height:100%;padding:0 var(--space-12);border-inline-end:1px solid var(--color-border-primary);background:var(--color-bg-secondary);font:var(--ts-body-default);color:var(--color-content-secondary)}
+.err{display:none;margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-danger)}
+.bad .err{display:block}
+.bad .input{border-color:var(--color-danger);box-shadow:inset 0 0 0 1px var(--color-danger)}
+.bad .hint{display:none}
+/* category multi-pick: the site's selection style (2px brand border, accent tint, filled box) */
+.picks{margin:0;padding:0;border:0;min-width:0}
+.pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-8)}
+.picks legend{padding:0;margin-bottom:var(--space-8);font:var(--ts-body-default-bold);color:var(--color-content-secondary)}
+.picks legend .lg-n{font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.pick{position:relative;display:flex;align-items:center;gap:var(--space-12);min-height:48px;padding:var(--space-8) var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer;font:var(--ts-body-default);transition:border-color .2s,background-color .2s}
+.pick:hover{border-color:var(--color-brand)}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick .box{display:grid;place-items:center;width:20px;height:20px;flex:none;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary)}
+.pick .box svg{width:14px;height:14px;fill:none;stroke:var(--neutral-0);stroke-width:3;opacity:0}
+.pick .msi{font-size:var(--fs-20);color:var(--color-content-secondary)}
+.pick:has(input:checked){border-color:var(--color-brand);box-shadow:inset 0 0 0 1px var(--color-brand);background:var(--color-bg-accent-subtle)}
+.pick:has(input:checked) .box{border-color:var(--color-brand);background:var(--color-brand)}
+.pick:has(input:checked) .box svg{opacity:1}
+.pick:has(input:focus-visible){outline:2px solid var(--color-brand);outline-offset:2px}
+.bad .pick:not(:has(input:checked)){border-color:var(--color-danger)}
+/* file picker: visual only */
+.drop{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--space-16);align-items:center;padding:var(--space-20);border:1px dashed var(--color-border-secondary);background:var(--color-bg-secondary);cursor:pointer;transition:border-color .2s,background-color .2s}
+.drop:hover,.drop.over{border-color:var(--color-brand);background:var(--color-bg-accent-subtle)}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.drop:has(input:focus-visible){outline:2px solid var(--color-brand);outline-offset:2px}
+.drop .ic{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-primary);color:var(--color-content-accent)}
+.drop .ic .msi{font-size:var(--fs-24)}
+.drop b{display:block;font:var(--ts-body-default-bold)}
+.drop b u{color:var(--color-content-accent);text-underline-offset:3px}
+.drop small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.bad .drop{border-color:var(--color-danger);border-style:solid}
+.file{display:grid;grid-template-columns:48px minmax(0,1fr) 44px;gap:var(--space-16);align-items:center;padding:var(--space-12);border:1px solid var(--color-border-secondary)}
+.file .ic{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-accent-tag);color:var(--orange-800)}
+.file .ic .msi{font-size:var(--fs-24)}
+.file b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--ts-body-default-bold)}
+.file small{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.x{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);cursor:pointer}
+.x:hover{border-color:var(--color-content-primary)}
+.x .msi{font-size:var(--fs-20)}
+/* consent */
+.agree{display:grid;grid-template-columns:20px minmax(0,1fr);gap:var(--space-12);align-items:start;cursor:pointer;font:var(--ts-body-default)}
+.agree input{width:20px;height:20px;margin:var(--space-2) 0 0;accent-color:var(--color-brand)}
+.bad .agree input{outline:2px solid var(--color-danger);outline-offset:1px}
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-16)}
+.submit p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.submit p.sum{color:var(--color-danger);font:var(--ts-body-s-bold)}
+/* success */
+.done{display:grid;gap:var(--space-20);justify-items:start}
+.done .badge{display:grid;place-items:center;width:56px;height:56px;background:var(--green-400);color:var(--neutral-950)}
+.done .badge .msi{font-size:var(--fs-32)}
+.done h3{margin:0;font:var(--ts-title-screen);text-transform:var(--type-case-title)}
+.done h3:focus{outline:0}
+.done p{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.done p b{color:var(--color-content-primary)}
+.refbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-16);align-items:center;width:100%;padding:var(--space-16) var(--space-20);background:var(--color-bg-secondary)}
+.refbox small{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.refbox b{display:block;margin-top:var(--space-4);font:var(--ts-title-section);letter-spacing:.02em}
+.copy{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);cursor:pointer;font:var(--ts-body-default-bold)}
+.copy:hover{border-color:var(--color-content-primary)}
+.copy .msi{font-size:var(--fs-20)}
+
+/* open tenders */
+.tenders{margin:0;padding:0;list-style:none;border-top:1px solid var(--color-border-strong)}
+.tenders li{display:grid;grid-template-columns:minmax(0,1fr) 200px 150px 200px;gap:var(--space-24);align-items:center;padding:var(--space-20) 0;border-bottom:1px solid var(--color-border-primary)}
+.tenders .hd{padding:var(--space-12) 0;font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.tenders .what small{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-12);font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.tenders .what b{display:block;margin-top:var(--space-4);font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.tenders .when{display:flex;align-items:center;gap:var(--space-8);font:var(--ts-body-default)}
+.tenders .when .msi{font-size:var(--fs-20);color:var(--color-content-tertiary)}
+.tenders .when span:last-child small{display:block;font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.tag.open{background:var(--color-bg-accent-tag);color:var(--orange-800)}
+.tag.soon{background:var(--color-warning-bg);color:var(--color-warning-content)}
+.tag.closed{background:var(--color-bg-secondary);color:var(--color-content-secondary)}
+.tag.awarded{background:var(--neutral-950);color:var(--neutral-0)}
+.tenders .act{justify-self:end}
+.tenders .act a{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);font:var(--ts-body-default-bold);text-decoration:none;white-space:nowrap}
+.tenders .act a:hover{border-color:var(--color-content-primary)}
+.tenders .act a .msi{font-size:var(--fs-20)}
+.tenders .act > span{font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.lbl-m{display:none}
+
+@media (max-width:1100px){
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tenders li{grid-template-columns:minmax(0,1fr) 180px 140px 200px;gap:var(--space-16)}
+}
+@media (max-width:1023px){
+  .hero .in{grid-template-columns:minmax(0,1fr)}
+  .reg{grid-template-columns:minmax(0,1fr)}
+  .reg-side{position:static}
+  .req{grid-template-columns:minmax(0,1fr)}
+  .tenders .hd{display:none}
+  .tenders li{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-12) var(--space-16)}
+  .tenders .what{grid-column:1/-1}
+  .tenders .st{grid-column:2;grid-row:2;justify-self:end}
+  .tenders .when{grid-column:1;grid-row:2}
+  .tenders .act{grid-column:1/-1;justify-self:start}
+  .lbl-m{display:inline}
+}
+@media (max-width:820px){
+  .sec .head{flex-direction:column;align-items:flex-start;gap:var(--space-12)}
+  .hero .pic{margin-inline:calc(var(--g) * -1)}
+  .hero .in{padding-bottom:0}
+}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s);text-transform:var(--type-case-display)}
+  .cats,.steps,.req ul,.form,.pick-grid{grid-template-columns:minmax(0,1fr)}
+  .acts .btn{flex:1 1 100%}
+  .refbox{grid-template-columns:minmax(0,1fr)}
+  .refbox .copy{justify-self:start}
+  .submit .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-federation.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const PHONE = '+966 55 512 9139', TEL = 'tel:+966555129139', EMAIL = 'Domes.info@sfa.sa';
+  const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
+  const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+  // SAMPLE: what SFA Domes buys
+  const CATS = [
+    { id: 'equipment', icon: 'fitness_center', name: 'Sports equipment', text: 'Balls, nets, goals, bibs and training kit for every sport we run.', eg: 'Match balls · Padel rackets · Bibs' },
+    { id: 'maintenance', icon: 'build', name: 'Facility maintenance', text: 'Keeping the domes, courts, air conditioning and clubhouse in shape.', eg: 'HVAC · Court surfaces · Lighting' },
+    { id: 'catering', icon: 'restaurant', name: 'Catering', text: 'The clubhouse café and food for events of up to 1,000 people.', eg: 'Café · Event catering · Water' },
+    { id: 'events', icon: 'speaker', name: 'Events and AV', text: 'Sound, light, screens and staging for tournaments and community days.', eg: 'PA systems · LED screens · Staging' },
+    { id: 'cleaning', icon: 'cleaning_services', name: 'Cleaning', text: 'Daily cleaning of courts, washrooms, showers and public areas.', eg: 'Daily cleaning · Deep cleans · Supplies' },
+    { id: 'security', icon: 'security', name: 'Security', text: 'Guards, gate control and CCTV for the venue and its 250 parking spots.', eg: 'Guards · CCTV · Access control' },
+    { id: 'it', icon: 'computer', name: 'IT', text: 'Booking, check-in and network systems behind the venue.', eg: 'Wi-Fi · QR scanners · Kiosks' },
+  ];
+  // SAMPLE: open tenders; closing dates count from today so the list always reads live
+  const TENDERS = [
+    { ref: 'SFA-T-2026-041', cat: 'equipment', title: 'Match balls and training equipment for 10 sports', days: 14 },
+    { ref: 'SFA-T-2026-043', cat: 'cleaning', title: 'Daily cleaning of the domes and clubhouse, 2027 contract', days: 4 },
+    { ref: 'SFA-T-2026-044', cat: 'events', title: 'Sound, lighting and LED screens for community events', days: 21 },
+    { ref: 'SFA-T-2026-046', cat: 'security', title: 'Security guards and gate control, 2027', days: 9 },
+    { ref: 'SFA-T-2026-045', cat: 'it', title: 'Self check-in kiosks and QR scanners at reception', days: 30 },
+    { ref: 'SFA-T-2026-038', cat: 'maintenance', title: 'Air-conditioning maintenance for the domes', days: -10 },
+    { ref: 'SFA-T-2026-031', cat: 'catering', title: 'Clubhouse café and event catering', days: -40, awarded: true },
+  ];
+
+  // form state survives a language switch (paint() rebuilds the page)
+  const F = { company: '', cr: '', vat: '', cats: [], name: '', phone: '', email: '', file: null, agree: false };
+  const BAD = {};      // field → English error message
+  let done = null;     // { ref, company, email } after a valid submit
+  let tried = false;
+
+  const fmtPhone = d => [d.slice(0, 2), d.slice(2, 5), d.slice(5)].filter(Boolean).join(' ');
+  const digits = s => String(s).replace(/\D/g, '');
+  const size = b => b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`;
+  const RULES = {
+    company: v => v.trim().length >= 2 ? '' : 'Enter your company name.',
+    cr: v => /^\d{10}$/.test(v) ? '' : 'Enter the 10-digit CR number.',
+    vat: v => /^3\d{13}3$/.test(v) ? '' : 'Enter a 15-digit VAT number that starts and ends with 3.',
+    cats: v => v.length ? '' : 'Pick at least one category.',
+    name: v => /^[\p{L}][\p{L}' .-]*\s+[\p{L}][\p{L}' .-]*$/u.test(v.trim()) ? '' : "Enter the contact's full name.",
+    phone: v => /^5\d{8}$/.test(digits(v)) ? '' : 'Enter a Saudi mobile number starting with 5.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address.',
+    file: v => v ? (v.bad || '') : 'Add your company profile as a PDF, up to 10 MB.',
+    agree: v => v ? '' : 'Confirm the details are correct to continue.',
+  };
+  const ORDER = ['company', 'cr', 'vat', 'cats', 'name', 'phone', 'email', 'file', 'agree'];
+
+  function catName(id){ const c = CATS.find(x => x.id === id); return c ? t(c.name) : id; }
+  function closeDate(days){ const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days); return d; }
+  function status(x){
+    if (x.days < 0) return x.awarded ? ['awarded', t('Awarded')] : ['closed', t('Closed')];
+    return x.days <= 7 ? ['soon', t('Closing soon')] : ['open', t('Open')];
+  }
+  function left(days){
+    if (days < 0) return t('Closed {n} days ago', { n: -days });
+    if (days === 0) return t('Closes today');
+    return days === 1 ? t('1 day left') : t('{n} days left', { n: days });
+  }
+
+  const field = (id, label, input, hint, cls = '') => `<div class="field ${cls}${BAD[id] ? ' bad' : ''}" data-f="${id}">
+      <label for="v-${id}">${label}</label>${input}
+      ${hint ? `<p class="hint" id="h-${id}">${hint}</p>` : ''}<p class="err" id="e-${id}" aria-live="polite">${BAD[id] ? esc(t(BAD[id])) : ''}</p></div>`;
+  const describe = (id, hint) => `aria-describedby="${hint ? `h-${id} ` : ''}e-${id}"${BAD[id] ? ' aria-invalid="true"' : ''}`;
+
+  function formHTML(){
+    if (done) return `<div class="done" id="done">
+      <span class="badge" aria-hidden="true"><span class="msi">check_circle</span></span>
+      <h3 id="doneH" tabindex="-1">${t('Registration received')}</h3>
+      <p>${t("Thanks, <b>{company}</b>. We'll check your documents and email <b>{email}</b> within 5 working days.", { company: esc(done.company), email: esc(done.email) })}</p>
+      <div class="refbox"><div><small>${t('Your reference')}<span class="sample">${t('Sample reference')}</span></small><b dir="ltr">${done.ref}</b></div>
+        <button type="button" class="copy" id="copyRef"><span class="msi" aria-hidden="true">content_copy</span><span>${t('Copy')}</span></button></div>
+      <p>${t('Keep this reference: you will need it when you bid on a tender.')}</p>
+      <button type="button" class="btn btn-secondary" id="again">${t('Register another company')}</button>
+    </div>`;
+    const file = F.file && !F.file.bad
+      ? `<div class="file"><span class="ic" aria-hidden="true"><span class="msi">description</span></span><span><b>${esc(F.file.name)}</b><small>${t('PDF · {size} · ready to send', { size: size(F.file.size) })}</small></span>
+          <button type="button" class="x" id="rmFile" aria-label="${t('Remove {name}', { name: esc(F.file.name) })}"><span class="msi" aria-hidden="true">close</span></button></div>`
+      : `<label class="drop" id="drop"><input type="file" id="v-file" accept=".pdf,application/pdf" ${describe('file', true)}>
+          <span class="ic" aria-hidden="true"><span class="msi">upload_file</span></span>
+          <span><b>${t('Drop your company profile here or <u>choose a file</u>')}</b><small>${t('PDF, up to 10 MB')}</small></span></label>`;
+    return `<form class="form" id="form" novalidate>
+      <h3 class="fs-h">${t('Company')}</h3>
+      ${field('company', t('Company name'), `<div class="input"><input id="v-company" autocomplete="organization" value="${esc(F.company)}" ${describe('company')}></div>`, '', 'full')}
+      ${field('cr', t('Commercial registration (CR) number'), `<div class="input"><input id="v-cr" inputmode="numeric" maxlength="10" autocomplete="off" dir="ltr" placeholder="10XXXXXXXX" value="${esc(F.cr)}" ${describe('cr', true)}></div>`, t('10 digits, as on your CR certificate.'))}
+      ${field('vat', t('VAT number'), `<div class="input"><input id="v-vat" inputmode="numeric" maxlength="15" autocomplete="off" dir="ltr" placeholder="3XXXXXXXXXXXXX3" value="${esc(F.vat)}" ${describe('vat', true)}></div>`, t('15 digits, starts and ends with 3.'))}
+      <div class="field full${BAD.cats ? ' bad' : ''}" data-f="cats">
+        <fieldset class="picks" id="v-cats" ${describe('cats')}><legend>${t('What do you supply?')} <span class="lg-n">${t('Pick all that apply.')}</span></legend><div class="pick-grid">
+          ${CATS.map(c => `<label class="pick"><input type="checkbox" name="cats" value="${c.id}"${F.cats.includes(c.id) ? ' checked' : ''}><span class="box" aria-hidden="true">${TICK}</span><span class="msi" aria-hidden="true">${c.icon}</span><span>${t(c.name)}</span></label>`).join('')}
+        </div></fieldset><p class="err" id="e-cats" aria-live="polite">${BAD.cats ? esc(t(BAD.cats)) : ''}</p></div>
+      <h3 class="fs-h">${t('Contact person')}</h3>
+      ${field('name', t('Full name'), `<div class="input"><input id="v-name" autocomplete="name" value="${esc(F.name)}" ${describe('name')}></div>`, '', 'full')}
+      ${field('phone', t('Mobile'), `<div class="input" dir="ltr"><span class="pre">+966</span><input id="v-phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="5X XXX XXXX" value="${esc(F.phone)}" ${describe('phone')}></div>`, '')}
+      ${field('email', t('Email'), `<div class="input"><input id="v-email" type="email" autocomplete="email" dir="ltr" value="${esc(F.email)}" ${describe('email')}></div>`, '')}
+      <h3 class="fs-h">${t('Company profile')}</h3>
+      <div class="field full${BAD.file ? ' bad' : ''}" data-f="file"><span class="lbl" id="l-file">${t('Company profile (PDF)')}</span>${file}
+        <p class="hint" id="h-file">${t('Nothing is uploaded in this preview: the file stays on your device.')}</p><p class="err" id="e-file" aria-live="polite">${BAD.file ? esc(t(BAD.file)) : ''}</p></div>
+      <div class="field full${BAD.agree ? ' bad' : ''}" data-f="agree"><label class="agree"><input type="checkbox" id="v-agree"${F.agree ? ' checked' : ''} ${describe('agree')}><span>${t('I confirm these details are correct and I can register this company.')}</span></label>
+        <p class="err" id="e-agree" aria-live="polite">${BAD.agree ? esc(t(BAD.agree)) : ''}</p></div>
+      <div class="submit full"><button type="submit" class="btn">${t('Register company')}${ARROW}</button>
+        <p id="sum" aria-live="polite"${tried && Object.keys(BAD).length ? ' class="sum"' : ''}>${tried && Object.keys(BAD).length ? t('Fix the highlighted fields to continue.') : t('All fields are required.')}</p></div>
+    </form>`;
+  }
+
+  function paint(){
+    document.title = `${t('Vendor gate')} · SFA Domes`;
+    root.innerHTML = `
+    <section class="hero" aria-labelledby="h1"><div class="in">
+      <div class="txt">
+        <nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<span>${t('Vendor gate')}</span></nav>
+        <p class="eyebrow"><span><span class="ico" aria-hidden="true"><span class="msi">handshake</span></span>${t('Vendor gate')}</span><span class="sample">${t('Sample content')}</span></p>
+        <h1 id="h1">${t('Work with SFA Domes')}</h1>
+        <p class="lead">${t('We buy from Saudi companies that help us run a year-round home for sport in Dammam. Register once, and we can invite you to quotes and tenders that match what you supply.')}</p>
+        <div class="acts"><a class="btn" href="#register">${t('Register your company')}${ARROW}</a><a class="btn btn-secondary" href="#tenders">${t('See open tenders')}</a></div>
+      </div>
+      <figure class="pic"><img src="f/a_072.webp" alt="${t('The entrance of SFA Domes Dammam')}"><figcaption>${t('SFA Domes Dammam')}</figcaption></figure>
+    </div></section>
+
+    <section class="sec" id="what" aria-labelledby="catH"><div class="in">
+      <div class="head"><h2 id="catH">${t('What we buy')}</h2><p>${t('Seven categories cover most of what the domes need. Pick every one that fits when you register.')}</p></div>
+      <ul class="cats">${CATS.map(c => `<li><span class="ic" aria-hidden="true"><span class="msi">${c.icon}</span></span><h3>${t(c.name)}</h3><p>${t(c.text)}</p><small>${t(c.eg)}</small></li>`).join('')}
+        <li class="more"><span class="ic" aria-hidden="true"><span class="msi">handshake</span></span><h3>${t('Something else?')}</h3><p>${t('Register under the closest category and tell us more in your company profile.')}</p><a href="#register">${t('Register now')}${ARROW}</a></li></ul>
+    </div></section>
+
+    <section class="sec" aria-labelledby="stH"><div class="in">
+      <div class="head"><h2 id="stH">${t('How registration works')}</h2><p>${t('Four steps from sign-up to your first tender.')}</p></div>
+      <ol class="steps">
+        <li><h3>${t('Register your company')}</h3><p>${t('Fill in the form below with your CR, VAT number, categories and a contact person.')}</p><span class="when">${t('10 minutes')}</span></li>
+        <li><h3>${t('We check your documents')}</h3><p>${t('Our procurement team checks your registration and may ask for more papers.')}</p><span class="when">${t('Up to 5 working days')}</span></li>
+        <li><h3>${t('You are approved')}</h3><p>${t('Approved companies join the SFA Domes vendor list for their categories.')}</p><span class="when">${t('By email')}</span></li>
+        <li><h3>${t('Bid on tenders')}</h3><p>${t('We send quote requests and tenders that match your categories. Open ones are listed below.')}</p><span class="when">${t('All year')}</span></li>
+      </ol>
+    </div></section>
+
+    <section class="sec" aria-labelledby="rqH"><div class="in">
+      <div class="head"><h2 id="rqH">${t('Requirements')}</h2><p>${t('Have these ready before you start. All documents must be valid on the day you register.')}</p></div>
+      <div class="req">
+        <ul>
+          ${[['Commercial registration (CR)', 'Active, with the activity you supply listed.'], ['VAT registration certificate', 'From ZATCA, matching the VAT number you enter.'], ['Chamber of Commerce membership', 'A valid membership certificate.'], ['Zakat certificate', 'Valid for the current year.'], ['GOSI certificate', 'Showing your company is up to date.'], ['National address', 'Your registered Saudi national address.'], ['Bank letter with IBAN', 'On bank letterhead, in the company name.'], ['Company profile', 'A PDF with your services, clients and team.']]
+            .map(([b, s]) => `<li><span class="msi" aria-hidden="true">check_circle</span><span><b>${t(b)}</b><span>${t(s)}</span></span></li>`).join('')}
+        </ul>
+        <aside class="note" aria-labelledby="qH"><h3 id="qH">${t('Questions before you register?')}</h3>
+          <p>${t('The SFA Domes team can help with registration and open tenders.')}</p>
+          <a class="ln" href="mailto:${EMAIL}"><span class="msi" aria-hidden="true">mail</span><span dir="ltr">${EMAIL}</span></a>
+          <a class="ln" href="${TEL}"><span class="msi" aria-hidden="true">call</span><span dir="ltr">${PHONE}</span></a></aside>
+      </div>
+    </div></section>
+
+    <section class="sec" id="register" aria-labelledby="rgH"><div class="in reg">
+      <div class="reg-side"><h2 id="rgH">${t('Register your company')}</h2>
+        <p>${t('One registration covers every category you pick. We only use these details to assess you as a supplier.')}</p>
+        <ol><li>${t('Fill in the company and contact details.')}</li><li>${t('Add your company profile as a PDF.')}</li><li>${t('Send, and keep your reference number.')}</li></ol></div>
+      <div class="card" id="regCard">${formHTML()}</div>
+    </div></section>
+
+    <section class="sec" id="tenders" aria-labelledby="tdH"><div class="in">
+      <div class="head"><h2 id="tdH">${t('Open tenders')}</h2><p>${t('Registered vendors can bid on these. Closing dates are at 11:59 PM Saudi time.')}</p></div>
+      <ul class="tenders">
+        <li class="hd" aria-hidden="true"><span>${t('Tender')}</span><span>${t('Closing date')}</span><span>${t('Status')}</span><span></span></li>
+        ${TENDERS.map(x => { const [k, label] = status(x), d = closeDate(x.days); return `<li>
+          <div class="what"><small><span dir="ltr">${x.ref}</span><span>${catName(x.cat)}</span></small><b>${t(x.title)}</b></div>
+          <div class="when"><span class="msi" aria-hidden="true">calendar_month</span><span><span class="lbl-m">${t('Closes')} </span>${P.date(d, 'full')}<small>${left(x.days)}</small></span></div>
+          <div class="st"><span class="tag ${k}">${label}</span></div>
+          <div class="act">${x.days >= 0 ? `<a href="#register">${t('Register to bid')}${ARROW}</a>` : `<span>${x.awarded ? t('Contract awarded') : t('Bids closed, under review')}</span>`}</div>
+        </li>`; }).join('')}
+      </ul>
+    </div></section>`;
+    bind();
+  }
+
+  // ---- form behaviour: validate on blur, re-check on input once a field shows an error, all fields on submit
+  function setBad(id, msg){
+    const box = root.querySelector(`[data-f="${id}"]`); if (!box) return;
+    if (msg) BAD[id] = msg; else delete BAD[id];
+    box.classList.toggle('bad', !!msg);
+    const e = box.querySelector('.err'); if (e) e.textContent = msg ? t(msg) : '';
+    const inp = root.querySelector(`#v-${id}`); if (inp) msg ? inp.setAttribute('aria-invalid', 'true') : inp.removeAttribute('aria-invalid');
+    const sum = root.querySelector('#sum');
+    if (sum && tried){ const n = Object.keys(BAD).length; sum.className = n ? 'sum' : ''; sum.textContent = n ? t('Fix the highlighted fields to continue.') : t('All fields are required.'); }
+  }
+  const check = id => setBad(id, RULES[id](F[id]));
+  function repaintForm(focusSel){
+    const card = root.querySelector('#regCard'); if (!card) return;
+    card.innerHTML = formHTML(); bindForm();
+    if (focusSel){ const el = card.querySelector(focusSel); if (el) el.focus(); }
+  }
+  function pickFile(file){
+    if (!file) return;
+    const pdf = /\.pdf$/i.test(file.name) || file.type === 'application/pdf';
+    F.file = { name: file.name, size: file.size, bad: !pdf ? 'Choose a PDF file.' : file.size > 10 * 1024 * 1024 ? 'That file is over 10 MB. Choose a smaller PDF.' : '' };
+    if (F.file.bad){ const bad = F.file.bad; F.file = { bad }; BAD.file = bad; repaintForm('#v-file'); return; }
+    delete BAD.file; repaintForm('#rmFile');
+  }
+  function bindForm(){
+    const form = root.querySelector('#form');
+    if (!form){
+      const c = root.querySelector('#copyRef');
+      if (c) c.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(done.ref); } catch (e) {}
+        c.querySelector('span:last-child').textContent = t('Copied'); setTimeout(() => { if (c.isConnected) c.querySelector('span:last-child').textContent = t('Copy'); }, 1600);
+      });
+      const a = root.querySelector('#again');
+      if (a) a.addEventListener('click', () => { Object.assign(F, { company: '', cr: '', vat: '', cats: [], name: '', phone: '', email: '', file: null, agree: false }); done = null; tried = false; for (const k in BAD) delete BAD[k]; repaintForm('#v-company'); });
+      return;
+    }
+    const on = (id, fn) => { const el = form.querySelector('#v-' + id); if (el) fn(el); };
+    ['company', 'cr', 'vat', 'name', 'phone', 'email'].forEach(id => on(id, el => {
+      el.addEventListener('input', () => {
+        if (id === 'cr' || id === 'vat') el.value = digits(el.value).slice(0, id === 'cr' ? 10 : 15);
+        if (id === 'phone') el.value = fmtPhone(digits(el.value).replace(/^0/, '').slice(0, 9));
+        F[id] = el.value;
+        if (BAD[id]) check(id);
+      });
+      el.addEventListener('blur', () => { if (F[id] || tried) check(id); });
+    }));
+    form.querySelectorAll('input[name=cats]').forEach(cb => cb.addEventListener('change', () => {
+      F.cats = [...form.querySelectorAll('input[name=cats]:checked')].map(x => x.value);
+      if (BAD.cats || tried) check('cats');
+    }));
+    on('agree', el => el.addEventListener('change', () => { F.agree = el.checked; if (BAD.agree || tried) check('agree'); }));
+    on('file', el => el.addEventListener('change', () => pickFile(el.files && el.files[0])));
+    const drop = form.querySelector('#drop');
+    if (drop){
+      ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('over')));
+      drop.addEventListener('drop', e => { e.preventDefault(); pickFile(e.dataTransfer && e.dataTransfer.files[0]); });
+    }
+    const rm = form.querySelector('#rmFile');
+    if (rm) rm.addEventListener('click', () => { F.file = null; if (tried) BAD.file = RULES.file(null); repaintForm('#v-file'); });
+    form.addEventListener('submit', e => {
+      e.preventDefault(); tried = true;
+      ORDER.forEach(check);
+      const first = ORDER.find(id => BAD[id]);
+      if (first){ const el = form.querySelector(first === 'cats' ? 'input[name=cats]' : '#v-' + first); if (el) el.focus(); return; }
+      // front-end only: nothing is posted; the reference is a SAMPLE
+      const n = new Date(), yymm = String(n.getFullYear()).slice(2) + String(n.getMonth() + 1).padStart(2, '0');
+      done = { ref: `VG-${yymm}-${String(Math.floor(10000 + Math.random() * 90000))}`, company: F.company.trim().replace(/\.+$/, ''), email: F.email.trim() };
+      repaintForm('#doneH');
+      root.querySelector('#register').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+  const bind = () => bindForm();
+
+  paint();
+  addEventListener('sfa:prefs', paint);
+})();
+</script>
+</body>
+</html>

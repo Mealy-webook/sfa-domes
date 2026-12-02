@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Events calendar · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,calendar_month,calendar_view_month,view_list&display=block">
+<style>
+/* Events calendar (2026-12-01): SAMPLE upcoming events (f/community-data.js SFA_EVENTS, dated relative to today):
+   tournaments, open days, program term starts, ladies-only events, holidays and closures. A month view with event dots
+   (the look of matches.html's calendar popover: grey day tiles, square dots, the same month arrows) and the chosen day's
+   events beside it, or a list view grouped by month. Filter by type. DS tokens only; square corners. */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+.hero{padding-top:var(--nav)}
+.cap .kl-crumbs{margin:0}
+.cap{display:grid;gap:var(--space-16);padding-top:clamp(var(--space-32),7vh,72px);animation:up 1s var(--ease) .1s both}
+.eyebrow{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.sub{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.smp{justify-self:start;display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+.sec{padding-block:clamp(var(--space-40),7vh,72px) clamp(var(--space-56),9vh,var(--space-96))}
+
+/* filters: type chips, the view switch on the right */
+.flt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-12) var(--space-24);padding-bottom:var(--space-24);margin-bottom:var(--space-32);border-bottom:1px solid var(--color-border-secondary)}
+.flt .hs{flex:1 1 0}
+.flt > .chips{flex:1 1 0;flex-wrap:wrap}
+.chips{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none;margin:-4px;padding:var(--space-4)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.chip:hover{border-color:var(--color-content-primary)}
+.chip[aria-pressed=true]{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
+.dot{flex:none;display:inline-block;width:8px;height:8px;background:var(--c)}
+.chip[aria-pressed=true] .dot{box-shadow:0 0 0 1px var(--neutral-0)}
+.seg{flex:none;display:flex;border:1px solid var(--color-border-secondary)}
+.seg button{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:0;background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.seg button + button{border-inline-start:1px solid var(--color-border-secondary)}
+.seg button .msi{font-size:var(--fs-20)}
+.seg button[aria-pressed=true]{background:var(--color-content-primary);color:var(--neutral-0)}
+.seg button:not([aria-pressed=true]):hover{background:var(--color-bg-secondary)}
+
+/* month view: the grid, then the chosen day beside it */
+.mv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(var(--space-24),3vw,var(--space-48));align-items:start}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);margin-bottom:var(--space-16)}
+.mh h2{margin:0;font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.mh div{display:flex;gap:var(--space-8)}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-4)}
+.dow{padding-bottom:var(--space-4);font:var(--ts-caption-1-bold);color:var(--color-content-tertiary);text-align:center}
+.md{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:var(--space-8);min-width:0;height:88px;padding:var(--space-8) var(--space-12);border:0;background:var(--color-bg-secondary);font:var(--ts-body-default-bold);color:var(--color-content-primary);text-align:start;cursor:pointer}
+.md:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--color-border-strong)}
+.md:disabled{background:none;color:var(--color-content-disabled);cursor:default}
+.md[aria-pressed=true]{background:var(--color-bg-accent-subtle);box-shadow:inset 0 0 0 2px var(--color-border-accent)}
+.md.today .n{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 var(--space-4);margin:calc(-1 * var(--space-2)) 0 0 calc(-1 * var(--space-4));background:var(--color-content-primary);color:var(--neutral-0)}
+[dir=rtl] .md.today .n{margin:calc(-1 * var(--space-2)) calc(-1 * var(--space-4)) 0 0}
+.ds{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
+.ds i{display:block;width:8px;height:8px;background:var(--c)}
+.ds small{font:var(--ts-caption-1-bold);color:var(--color-content-secondary)}
+.key{display:flex;flex-wrap:wrap;gap:var(--space-8) var(--space-20);margin:var(--space-16) 0 0;padding:0;list-style:none;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.key li{display:flex;align-items:center;gap:var(--space-8)}
+.key .today-k{display:inline-block;width:12px;height:12px;background:var(--color-content-primary)}
+
+.dp{display:grid;gap:var(--space-16);scroll-margin-top:calc(var(--nav) + 16px);padding:var(--space-24);border:1px solid var(--color-border-primary)}
+.dp-h{display:grid;gap:var(--space-4);padding-bottom:var(--space-16);border-bottom:1px solid var(--color-border-primary)}
+.dp-h h3{margin:0;font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.dp-h span{font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
+.dp-none{display:grid;justify-items:start;gap:var(--space-12)}
+.dp-none p{margin:0;font:var(--ts-body-default);color:var(--color-content-secondary)}
+.lnkb{padding:0;border:0;background:none;font:var(--ts-body-default-bold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* one event */
+.evs{display:grid;gap:var(--space-8);margin:0;padding:0;list-style:none}
+.ev{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:var(--space-24);padding:var(--space-20) var(--space-24);border:1px solid var(--color-border-primary);background:var(--color-bg-primary);animation:up .6s var(--ease) both;animation-delay:calc(.04s * var(--i,0))}
+.when{display:grid;justify-items:start;gap:var(--space-2)}
+.when small{font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--color-content-tertiary)}
+.when b{font:var(--ts-title-screen)}
+.eb{display:grid;gap:var(--space-8);min-width:0}
+.et{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-12);font:var(--ts-body-s-bold);color:var(--color-content-secondary)}
+.et .tag{gap:var(--space-8);background:var(--color-bg-secondary);color:var(--color-content-primary)}
+.eb h3,.eb h4{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.eb p{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.evb{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);text-decoration:none;white-space:nowrap;transition:border-color .2s,background-color .2s,color .2s}
+.evb .msi{font-size:var(--fs-20)}
+.evb:hover{border-color:var(--color-content-primary)}
+.evb.pri{border-color:var(--orange-700);background:var(--orange-700);color:var(--neutral-0)}
+.evb.pri:hover{border-color:var(--orange-800);background:var(--orange-800)}
+.ev .evb{min-width:168px}
+.ev.compact{grid-template-columns:minmax(0,1fr);gap:var(--space-16);padding:var(--space-16) var(--space-20)}
+.ev.compact .evb{justify-self:start;min-width:0}
+
+/* list view */
+.lv{display:grid;gap:var(--space-40)}
+.lv h2{margin:0 0 var(--space-16);padding-bottom:var(--space-12);border-bottom:1px solid var(--color-border-primary);font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.empty{display:grid;justify-items:start;gap:var(--space-16);padding:var(--space-40);border:1px dashed var(--color-border-secondary)}
+.empty p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.empty button{height:44px;padding:0 var(--space-20);border:0;background:var(--color-content-primary);color:var(--neutral-0);font:var(--ts-body-default-bold);cursor:pointer}
+
+@media (max-width:1100px){.mv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.flt{flex-direction:column;align-items:stretch}.flt > .chips{flex-wrap:nowrap}.flt .hs{flex:none;width:100%;min-width:0}.seg{align-self:flex-start}}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s)}
+  .md{height:56px;padding:var(--space-4) var(--space-4) var(--space-8);align-items:center;font:var(--ts-body-s-bold)}
+  .md.today .n{margin:0;min-width:22px;height:22px}
+  [dir=rtl] .md.today .n{margin:0}
+  .ds{justify-content:center;gap:var(--space-2)}
+  .ds i{width:6px;height:6px}
+  .ds small{display:none}
+  .dp{padding:var(--space-16)}
+  .ev{grid-template-columns:56px minmax(0,1fr);gap:var(--space-12) var(--space-16);padding:var(--space-16)}
+  .ev .evb{grid-column:1/-1;justify-self:stretch;min-width:0}
+  .ev.compact .evb{justify-self:stretch}
+  .when b{font:var(--ts-title-section)}
+  .empty{padding:var(--space-24)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/community-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-community.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script src="f/hscroll.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, TYPES = window.SFA_EVENT_TYPES, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // a city without a dome open yet shows its 'opening soon' state (f/city.js), as the other listing pages do
+  if (window.SFA_CITY && !window.SFA_CITY.open()){ const soon = () => { root.innerHTML = window.SFA_CITY.soonPage(t('Events calendar')); document.title = `${t('Events calendar')} · SFA Domes`; }; soon(); addEventListener('sfa:prefs', soon); return; }
+  const q = new URLSearchParams(location.search), EV = window.SFA_EVENTS();
+  const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const now = new Date(), TODAY = key(now);
+  const ym = d => d.getFullYear() * 12 + d.getMonth();
+  const FIRST = new Date(now.getFullYear(), now.getMonth(), 1), LAST = (() => { const d = toDate(EV[EV.length - 1].day); return new Date(d.getFullYear(), d.getMonth(), 1); })();
+  const type = k => TYPES.find(x => x.key === k);
+  const f = { type: TYPES.some(x => x.key === q.get('type')) ? q.get('type') : '', view: q.get('view') === 'list' ? 'list' : 'month', m: FIRST, sel: null };
+  const fits = e => !f.type || e.type === f.type;
+  const on = k => EV.filter(e => e.day === k && fits(e));
+  const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
+  const sync = () => { const u = new URLSearchParams(); if (f.type) u.set('type', f.type); if (f.view === 'list') u.set('view', 'list'); history.replaceState(null, '', u.toString() ? '?' + u : location.pathname); };
+  const when = e => e.allDay ? t('All day') : `<bdi>${P.time(e.start)} – ${P.time(e.end)}</bdi>`;
+  const count = n => n === 1 ? t('1 event') : t('{n} events', { n });
+  // the chosen day in a month: today if it has events, else the month's first day with events, else its first open day
+  function defaultSel(m){
+    const days = EV.filter(fits).map(e => e.day).filter(k => k >= TODAY && ym(toDate(k)) === ym(m));
+    if (ym(m) === ym(now) && on(TODAY).length) return TODAY;
+    return days[0] || (ym(m) === ym(now) ? TODAY : key(m));
+  }
+
+  function evRow(e, i, compact){
+    const ty = type(e.type), d = toDate(e.day), H = compact ? 'h4' : 'h3';
+    return `<li class="ev${compact ? ' compact' : ''}" style="--i:${i}">
+      ${compact ? '' : `<div class="when"><small>${P.date(d, { weekday: 'short' })}</small><b>${d.getDate()}</b><small>${P.date(d, { month: 'short' })}</small></div>`}
+      <div class="eb"><div class="et"><span class="tag"><i class="dot" style="--c:${ty.color}" aria-hidden="true"></i>${t(ty.one)}</span><span>${when(e)}</span></div>
+        <${H}>${esc(t(e.title))}</${H}><p>${esc(t(e.text))}</p></div>
+      ${e.cta ? `<a class="evb${e.cta[0] === 'Register' || e.cta[0] === 'Enter a team' ? ' pri' : ''}" href="${e.cta[1]}">${t(e.cta[0])}${ARROW}</a>` : ''}</li>`;
+  }
+
+  function monthView(){
+    const v = f.m, y = v.getFullYear(), mo = v.getMonth(), lead = new Date(y, mo, 1).getDay(), len = new Date(y, mo + 1, 0).getDate();
+    let g = [0, 1, 2, 3, 4, 5, 6].map(i => `<span class="dow" aria-hidden="true">${new Date(2026, 0, 4 + i).toLocaleDateString(P.locale, { weekday: P.lang === 'ar' ? 'narrow' : 'short' }).slice(0, P.lang === 'ar' ? 99 : 3)}</span>`).join('');
+    g += '<span></span>'.repeat(lead);
+    for (let d = 1; d <= len; d++){
+      const k = key(new Date(y, mo, d)), past = k < TODAY, list = past ? [] : on(k);
+      const lbl = `${P.date(toDate(k), 'long')}${past ? '' : (P.lang === 'ar' ? '، ' : ', ') + (list.length ? count(list.length) : t('No events'))}`;
+      g += `<button type="button" class="md${k === TODAY ? ' today' : ''}" data-day="${k}" aria-label="${esc(lbl)}"${past ? ' disabled' : ` aria-pressed="${k === f.sel}"`}><span class="n">${d}</span>${list.length ? `<span class="ds" aria-hidden="true">${list.slice(0, 3).map(e => `<i style="--c:${type(e.type).color}"></i>`).join('')}${list.length > 3 ? `<small>+${list.length - 3}</small>` : ''}</span>` : ''}</button>`;
+    }
+    const sel = on(f.sel), next = EV.find(e => fits(e) && e.day > f.sel);
+    return `<div class="mv"><div>
+        <div class="mh"><h2 id="mH" aria-live="polite">${P.date(v, { month: 'long', year: 'numeric' })}</h2><div>
+          <button type="button" class="hs-arr" data-m="-1" aria-label="${t('Previous month')}"${ym(v) <= ym(FIRST) ? ' disabled' : ''}><span class="hs-i" aria-hidden="true"></span></button>
+          <button type="button" class="hs-arr fwd" data-m="1" aria-label="${t('Next month')}"${ym(v) >= ym(LAST) ? ' disabled' : ''}><span class="hs-i" aria-hidden="true"></span></button></div></div>
+        <div class="mg" role="group" aria-labelledby="mH">${g}</div>
+        <ul class="key">${TYPES.filter(x => !f.type || x.key === f.type).map(x => `<li><i class="dot" style="--c:${x.color}" aria-hidden="true"></i>${t(x.label)}</li>`).join('')}<li><i class="today-k" aria-hidden="true"></i>${t('Today')}</li></ul></div>
+      <section class="dp" aria-labelledby="dpH"><div class="dp-h"><h3 id="dpH">${f.sel === TODAY ? t('Today') + ' · ' : ''}${P.date(toDate(f.sel), 'long')}</h3><span>${sel.length ? count(sel.length) : t('No events')}</span></div>
+        ${sel.length ? `<ul class="evs">${sel.map((e, i) => evRow(e, i, true)).join('')}</ul>`
+          : `<div class="dp-none"><p>${t('Nothing on this day yet. Courts are open as usual.')}</p>${next ? `<button type="button" class="lnkb" data-go="${next.day}">${t('Next event: {date}', { date: P.date(toDate(next.day), 'short') })}</button>` : ''}</div>`}
+      </section></div>`;
+  }
+
+  function listView(){
+    const list = EV.filter(fits);
+    if (!list.length) return `<div class="empty"><p>${t('No events of this type coming up.')}</p><button type="button" data-type="">${t('Show all events')}</button></div>`;
+    const months = [...new Set(list.map(e => e.day.slice(0, 7)))];
+    return `<div class="lv">${months.map(mk => { const items = list.filter(e => e.day.startsWith(mk));
+      return `<section aria-labelledby="m-${mk}"><h2 id="m-${mk}">${P.date(toDate(mk + '-01'), { month: 'long', year: 'numeric' })}</h2><ol class="evs">${items.map((e, i) => evRow(e, i)).join('')}</ol></section>`; }).join('')}</div>`;
+  }
+
+  function paint(focus){
+    const keep = root.querySelector('.chips')?.scrollLeft || 0;
+    document.title = `${t('Events calendar')} · SFA Domes`;
+    if (!f.sel) f.sel = defaultSel(f.m);
+    root.innerHTML = `<section class="hero" aria-labelledby="h1"><div class="in cap"><nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">${t('Calendar')}</span></nav><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">calendar_month</span></span>${t('SFA Domes Dammam')}</p>
+        <h1 id="h1">${t('Events calendar')}</h1><p class="sub">${t('Tournaments, open days, new program terms, ladies-only events, and the days the dome keeps different hours.')}</p><span class="smp">${t('Sample content')}</span></div></section>
+      <section class="sec" aria-label="${t('Upcoming events')}"><div class="in">
+        <div class="flt"><div class="chips" role="group" aria-label="${t('Event type')}"><button type="button" class="chip" data-type="" aria-pressed="${!f.type}">${t('All events')}</button>${TYPES.map(x => `<button type="button" class="chip" data-type="${x.key}" aria-pressed="${f.type === x.key}"><i class="dot" style="--c:${x.color}" aria-hidden="true"></i>${t(x.label)}</button>`).join('')}</div>
+          <div class="seg" role="group" aria-label="${t('View')}"><button type="button" data-view="month" aria-pressed="${f.view === 'month'}"><span class="msi" aria-hidden="true">calendar_view_month</span>${t('Month')}</button><button type="button" data-view="list" aria-pressed="${f.view === 'list'}"><span class="msi" aria-hidden="true">view_list</span>${t('List')}</button></div></div>
+        ${f.view === 'month' ? monthView() : listView()}
+      </div></section>`;
+    // the type chips fit on one line on desktop; narrower screens scroll them sideways with arrows (f/hscroll.js)
+    const row = root.querySelector('.chips'); if (matchMedia('(max-width:820px)').matches){ window.SFA_HSCROLL(row, { prev: t('Previous'), next: t('Next') }); row.scrollLeft = keep; }
+    if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.type !== undefined){ f.type = b.dataset.type; f.sel = defaultSel(f.m); sync(); paint(`.chip[data-type="${f.type}"]`); }
+    else if (b.dataset.view){ f.view = b.dataset.view; sync(); paint(`[data-view="${f.view}"]`); }
+    else if (b.dataset.m){ f.m = new Date(f.m.getFullYear(), f.m.getMonth() + +b.dataset.m, 1); f.sel = defaultSel(f.m); paint(`[data-m="${b.dataset.m}"]:not(:disabled)`); }
+    else if (b.dataset.day){ f.sel = b.dataset.day; paint(`[data-day="${f.sel}"]`); if (matchMedia('(max-width:1100px)').matches) root.querySelector('.dp')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else if (b.dataset.go){ const d = toDate(b.dataset.go); f.m = new Date(d.getFullYear(), d.getMonth(), 1); f.sel = b.dataset.go; paint(`[data-day="${f.sel}"]`); }
+  });
+  paint();
+  addEventListener('sfa:prefs', () => paint());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>News · SFA Domes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="f/fonts.css">
+<link rel="stylesheet" href="f/colors.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,check,link,newspaper&display=block">
+<style>
+/* News (2026-12-01): a list of SAMPLE stories (f/community-data.js SFA_NEWS) with a featured story, category chips and an
+   equal-height card grid; news.html?id=<slug> opens one story: breadcrumb, category and date, title, hero image, body
+   with subheads, copy link, related stories. Same text hero as programs.html; DS tokens only; square corners. */
+:root{color-scheme:light;--nav:90px;--g:clamp(16px,6.67vw,96px);--ease:cubic-bezier(.22,1,.36,1);--max:1440px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px}
+img{display:block;max-width:100%}
+.msi{font-family:"Material Symbols Outlined";font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+[dir=rtl] .fl{scale:-1 1}
+@keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--g)}
+
+/* hero (text only, as programs.html) */
+.hero{padding-top:var(--nav)}
+.cap .kl-crumbs{margin:0}
+.cap{display:grid;gap:var(--space-16);padding-top:clamp(var(--space-32),7vh,72px);animation:up 1s var(--ease) .1s both}
+.eyebrow{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
+.ico{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--color-brand);color:var(--neutral-0)}
+.ico .msi{font-size:var(--fs-20)}
+h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
+.sub{margin:0;max-width:56ch;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.smp{justify-self:start;display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-warning-bg);color:var(--color-warning-content);font:var(--ts-caption-1)}
+
+.list{padding-block:clamp(var(--space-40),7vh,72px) clamp(var(--space-56),9vh,var(--space-96))}
+/* category chips + count */
+.flt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12) var(--space-16);padding-bottom:var(--space-24);margin-bottom:var(--space-32);border-bottom:1px solid var(--color-border-secondary)}
+.chips{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none;margin:-4px;padding:var(--space-4);min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.chip:hover{border-color:var(--color-content-primary)}
+.chip small{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.chip[aria-pressed=true]{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.7}
+.count{margin-inline-start:auto;font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
+
+/* category tag + date */
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-12);margin:0;font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.meta .tag{background:var(--color-bg-secondary);color:var(--color-content-primary)}
+
+/* featured story */
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);margin-bottom:var(--space-48);border:1px solid var(--color-border-primary);text-decoration:none;transition:border-color .25s;animation:up .8s var(--ease) both}
+.feat:hover{border-color:var(--color-content-primary)}
+.feat-img{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--color-bg-secondary)}
+.feat-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.feat:hover .feat-img img{transform:scale(1.04)}
+.feat-b{display:flex;flex-direction:column;gap:var(--space-16);padding:clamp(var(--space-24),3vw,var(--space-48))}
+.feat-b small{font:var(--ts-caption-1-bold);text-transform:var(--type-case-label);color:var(--color-content-primary)}
+.feat-b h2{margin:0;font:var(--ts-title-screen);text-transform:var(--type-case-title)}
+.feat-b p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.more{display:inline-flex;align-items:center;gap:var(--space-8);margin-top:auto;padding-top:var(--space-8);font:var(--ts-body-default-bold)}
+.more .msi{font-size:var(--fs-20);transition:transform .3s var(--ease)}
+a:hover .more .msi{transform:translateX(4px)}
+[dir=rtl] a:hover .more .msi{transform:translateX(-4px) scale(-1,1)}
+
+/* card grid: equal height, "Read story" on the bottom line */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16);margin:0;padding:0;list-style:none}
+.grid > li{min-width:0;animation:up .7s var(--ease) both;animation-delay:calc(.05s * var(--i,0))}
+.nc{display:flex;flex-direction:column;height:100%;border:1px solid var(--color-border-primary);background:var(--color-bg-primary);text-decoration:none;transition:border-color .25s,box-shadow .25s}
+.nc:hover{border-color:var(--color-border-secondary);box-shadow:0 14px 34px -26px rgba(9,9,11,.45)}
+.nc-img{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--color-bg-secondary)}
+.nc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.nc:hover .nc-img img{transform:scale(1.04)}
+.nc-b{display:flex;flex-direction:column;gap:var(--space-8);flex:1;padding:var(--space-16)}
+.nc-b b{font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.nc-b > span:not(.meta):not(.more){font:var(--ts-body-s);color:var(--color-content-secondary)}
+.nc .more{padding-top:var(--space-8);font:var(--ts-body-s-bold)}
+.empty{display:grid;justify-items:start;gap:var(--space-16);padding:var(--space-40);border:1px dashed var(--color-border-secondary)}
+.empty p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+
+/* one story */
+.art{padding-top:calc(var(--nav) + clamp(var(--space-24),5vh,var(--space-48)))}
+.art-h{display:grid;gap:var(--space-16);max-width:880px;animation:up .9s var(--ease) .05s both}
+.art-h .kl-crumbs{margin:0}
+.art-h h1{font:var(--ts-title-screen);text-transform:var(--type-case-title)}
+.art-h .lead{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-12)}
+.copy{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:border-color .2s}
+.copy:hover{border-color:var(--color-content-primary)}
+.copy .msi{font-size:var(--fs-20)}
+.copy.done{border-color:var(--color-content-primary)}
+.share [role=status]{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.art-pic{margin:var(--space-32) 0 0;aspect-ratio:21/9;overflow:hidden;background:var(--color-bg-secondary);animation:up 1s var(--ease) .2s both}
+.art-pic img{width:100%;height:100%;object-fit:cover}
+.art-b{max-width:720px;padding-block:clamp(var(--space-32),6vh,var(--space-56))}
+.art-b h2{margin:var(--space-40) 0 var(--space-12);font:var(--ts-title-section);text-transform:var(--type-case-title)}
+.art-b p{margin:0 0 var(--space-16);font:var(--ts-body-l);color:var(--color-content-primary)}
+.art-b p a{font-weight:600}
+.art-b p:first-child{font-weight:600}
+.rel{padding-block:clamp(var(--space-40),7vh,72px) clamp(var(--space-56),9vh,var(--space-96));border-top:1px solid var(--color-border-primary)}
+.rel h2{margin:0 0 var(--space-24);font:var(--ts-display-s);text-transform:var(--type-case-display)}
+.miss{padding-block:var(--space-40) var(--space-96)}
+.miss h1{font:var(--ts-title-screen);margin-bottom:var(--space-16)}
+.btn{display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-20);border:0;background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-default-bold);text-decoration:none}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art-pic{aspect-ratio:16/10}}
+@media (max-width:639px){
+  h1{font:var(--ts-display-s)}
+  .art-h h1{font:var(--ts-title-screen)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .count{margin-inline-start:0;width:100%}
+  .art-pic{margin-inline:calc(-1 * var(--g));aspect-ratio:4/3}
+  .feat-b h2{font:var(--ts-title-section)}
+  .empty{padding:var(--space-24)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="f/ui.css">
+</head>
+<body>
+<div data-site-nav></div>
+<main id="page"></main>
+<div data-site-footer></div>
+<script src="f/site-nav.js"></script><script src="f/city.js"></script>
+<script src="f/site-footer.js"></script>
+<script src="f/community-data.js"></script>
+<script src="f/i18n-ar.js"></script>
+<script src="f/i18n-ar-community.js"></script>
+<script src="f/prefs.js"></script>
+<script src="f/auth.js"></script>
+<script>
+(() => {
+  const P = window.SFA_PREFS, t = P.t, N = window.SFA_NEWS, CATS = window.SFA_NEWS_CATS, root = document.getElementById('page');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const q = new URLSearchParams(location.search), id = q.get('id');
+  const f = { cat: CATS.some(c => c.key === q.get('cat')) ? q.get('cat') : '' };
+  const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const day = k => P.date(toDate(k), { day: 'numeric', month: 'long', year: 'numeric' });
+  const catName = k => t((CATS.find(c => c.key === k) || {}).label || '');
+  const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
+  const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  const PHONE = '<a href="tel:+966555129139" dir="ltr">+966 55 512 9139</a>';
+  const SAMPLE = () => `<span class="smp">${t('Sample content')}</span>`;
+  const meta = n => `<span class="meta"><span class="tag">${catName(n.cat)}</span><time datetime="${n.date}">${day(n.date)}</time></span>`;
+  const card = (n, i) => `<li style="--i:${i}"><a class="nc" href="news.html?id=${encodeURIComponent(n.id)}"><span class="nc-img"><img src="${n.img}" alt="" loading="lazy" style="object-position:${n.focus}"></span>
+      <span class="nc-b">${meta(n)}<b>${esc(t(n.title))}</b><span>${esc(t(n.excerpt))}</span><span class="more">${t('Read story')}${ARROW}</span></span></a></li>`;
+  const sync = () => { const u = new URLSearchParams(); if (f.cat) u.set('cat', f.cat); history.replaceState(null, '', u.toString() ? '?' + u : location.pathname); };
+
+  function list(focus){
+    document.title = `${t('News')} · SFA Domes`;
+    const items = N.filter(n => !f.cat || n.cat === f.cat), feat = !f.cat ? items[0] : null, rest = feat ? items.slice(1) : items;
+    root.innerHTML = `<section class="hero" aria-labelledby="h1"><div class="in cap"><nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">${t('News')}</span></nav><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">newspaper</span></span>${t('SFA Domes')}</p>
+        <h1 id="h1">${t('News')}</h1><p class="sub">${t('Stories from the domes: events, programs, community and what is coming next.')}</p>${SAMPLE()}</div></section>
+      <section class="list" aria-labelledby="lsH"><div class="in"><h2 id="lsH" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('Stories')}</h2>
+        <div class="flt"><div class="chips" role="group" aria-label="${t('Category')}"><button type="button" class="chip" data-cat="" aria-pressed="${!f.cat}">${t('All')}<small>${N.length}</small></button>${CATS.map(c => `<button type="button" class="chip" data-cat="${c.key}" aria-pressed="${f.cat === c.key}">${t(c.label)}<small>${N.filter(n => n.cat === c.key).length}</small></button>`).join('')}</div>
+          <span class="count" aria-live="polite">${items.length === 1 ? t('1 story') : t('{n} stories', { n: items.length })}</span></div>
+        ${feat ? `<a class="feat" href="news.html?id=${encodeURIComponent(feat.id)}"><span class="feat-img"><img src="${feat.img}" alt="" style="object-position:${feat.focus}"></span>
+          <span class="feat-b"><small>${t('Featured story')}</small>${meta(feat)}<h2>${esc(t(feat.title))}</h2><p>${esc(t(feat.excerpt))}</p><span class="more">${t('Read story')}${ARROW}</span></span></a>` : ''}
+        ${rest.length ? `<ul class="grid">${rest.map(card).join('')}</ul>` : `<div class="empty"><p>${t('No stories in this category yet.')}</p></div>`}
+      </div></section>`;
+    if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
+  }
+
+  function story(){
+    const n = N.find(x => x.id === id);
+    if (!n){
+      document.title = `${t('Story not found')} · SFA Domes`;
+      root.innerHTML = `<section class="art"><div class="in miss"><nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<a href="news.html">${t('News')}</a></nav>
+        <h1>${t('Story not found')}</h1><p class="sub" style="margin-bottom:var(--space-24)">${t('This story may have moved. See all the latest news instead.')}</p><a class="btn" href="news.html">${t('All news')}${ARROW}</a></div></section>`;
+      return;
+    }
+    document.title = `${t(n.title)} · ${t('News')} · SFA Domes`;
+    // related: the same category first, then the newest of the rest
+    const rel = [...N.filter(x => x.id !== n.id && x.cat === n.cat), ...N.filter(x => x.id !== n.id && x.cat !== n.cat)].slice(0, 4);
+    root.innerHTML = `<article class="art" aria-labelledby="h1"><div class="in">
+        <header class="art-h"><nav class="kl-crumbs" aria-label="${t('Breadcrumb')}"><a href="index.html">${t('Home')}</a>${CHEV}<a href="news.html">${t('News')}</a>${CHEV}<span>${esc(t(n.title))}</span></nav>
+          ${SAMPLE()}${meta(n)}
+          <h1 id="h1">${esc(t(n.title))}</h1><p class="lead">${esc(t(n.excerpt))}</p>
+          <div class="share"><button type="button" class="copy" id="copy"><span class="msi" aria-hidden="true">link</span><span>${t('Copy link')}</span></button><span role="status" id="copyMsg"></span></div></header>
+        <figure class="art-pic"><img src="${n.img}" alt="" style="object-position:${n.focus}"></figure>
+        <div class="art-b">${n.body.map(([k, s]) => k === 'h' ? `<h2>${esc(t(s))}</h2>` : `<p>${esc(t(s)).replace('{phone}', PHONE)}</p>`).join('')}</div>
+      </div></article>
+      <section class="rel" aria-labelledby="relH"><div class="in"><h2 id="relH">${t('More stories')}</h2><ul class="grid">${rel.map(card).join('')}</ul></div></section>`;
+    const b = document.getElementById('copy'), msg = document.getElementById('copyMsg');
+    b.addEventListener('click', async () => {
+      const url = location.href;
+      try { await navigator.clipboard.writeText(url); }
+      catch (e) { const ta = document.createElement('textarea'); ta.value = url; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select(); try { document.execCommand('copy'); } catch (err) {} ta.remove(); }
+      b.classList.add('done'); b.querySelector('.msi').textContent = 'check'; b.lastElementChild.textContent = t('Copied'); msg.textContent = t('Link copied to the clipboard');
+      clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.querySelector('.msi').textContent = 'link'; b.lastElementChild.textContent = t('Copy link'); msg.textContent = ''; }, 2500);
+    });
+  }
+
+  const paint = focus => id ? story() : list(focus);
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button[data-cat]'); if (!b) return;
+    f.cat = b.dataset.cat; sync(); list(`.chip[data-cat="${f.cat}"]`);
+  });
+  paint();
+  addEventListener('sfa:prefs', () => paint());
+})();
+</script>
+</body>
+</html>

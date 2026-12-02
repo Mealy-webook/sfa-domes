@@ -144,7 +144,7 @@
       return `<div class="period"><h3>${t(label)}</h3><div class="slots${SLOTS === 'row' ? ' rows' : ''}">${list.map(slotBtn).join('')}</div></div>`;
     }).join('');
     if (!shown) html = `<p class="empty">${t('No more slots today. Pick another day.')}</p>`;
-    else if (!STARTS.some(s => free(k, s))) html = `<p class="empty" style="margin-bottom:16px">${t('This day is fully booked. Try another day.')}</p>` + html;
+    else if (!STARTS.some(s => free(k, s))) html = `<p class="empty" style="margin-bottom:var(--space-16)">${t('This day is fully booked. Try another day.')}</p>` + html;
     return `<div class="slots-head"><p class="slots-day">${fmtLong(fromKey(k))}</p><button class="linkbtn" id="clearDay" type="button"${set ? '' : ' hidden'}>${t('Clear this day')}</button></div>${html}`;
   }
   // strip picker: all bookable days in one scrolling row (built once, so its scroll position survives), times below
@@ -234,6 +234,7 @@
     // on desktop the offers sit under the Check availability card (Ahmed, 2026-11-18); f/offers.css shows one or the other
     if ($('offersSide')) $('offersSide').innerHTML = $('offers') ? $('offers').innerHTML : '';
     if ($('heroOffer') && OF) $('heroOffer').innerHTML = OF.tag('court', item);
+    if ($('goOffer')) $('goOffer').innerHTML = OF ? OF.nudge('court', item, n, SLOT_PRICE, null, true) : '';   // D on phones: the nudge rides on the bottom bar (Ahmed, 2026-12-02)
     $('sumCount').textContent = n ? counts(keys.length, n) : '';
     $('sumDays').innerHTML = !keys.length ? `<p class="sum-empty">${t('No times picked yet. Tap a day, then pick one or more slots.')}</p>` :
       `<ul class="sum-days">${keys.map(k => {

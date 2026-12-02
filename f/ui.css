@@ -1,3 +1,9 @@
+:root{
+  /* 📏 Spacing scale (Figma Spacing collection, 4px grid; Ahmed 2026-12-01: "gaps and spacing should follow the design system").
+     Every gap, padding and margin uses these; off-scale values were snapped to the nearest step (ties down). */
+  --space-0:0px; --space-2:2px; --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-20:20px; --space-24:24px;
+  --space-32:32px; --space-40:40px; --space-48:48px; --space-56:56px; --space-64:64px; --space-80:80px; --space-96:96px;
+}
 /* SFA shared UI (Ahmed, 2026-11-17: "unify the experience across the website", from consistency-audit.html).
    One place for the components every page shares. Loaded after each page's own styles (end of <head>, or end of <body>
    on the homepage, whose styles sit in the body), so these rules win. DS3 tokens only, square corners.
@@ -14,9 +20,9 @@
 /* ---- 10 · buttons ---- */
 .btn:not(.sm),.book,.cta,.btn-primary,.sp-book,.bv .btn.bv-main,#payBtn{height:56px;font:var(--ts-body-l-bold);text-transform:var(--type-case-label)}
 .ghost,.btn.sm,.ghost.sm,.loc-btn,.kl-faq-more,.gal-all,.bv-act,.bv-cxb,.join,.vn-btn,.bv .ghost.bv-sub,.cx-acts .ghost{height:44px;font:var(--ts-body-default-bold)}
-.ghost.sm,.btn.sm{padding:0 16px}
+.ghost.sm,.btn.sm{padding:0 var(--space-16)}
 .mt-mini,.mt-copy,.o-copy,.rm-slot{height:32px;font:var(--ts-body-s-bold)}
-.mt-copy,.o-copy{padding:0 10px}
+.mt-copy,.o-copy{padding:0 var(--space-8)}
 /* square icon buttons beside them */
 .kl-card .share,.hero-actions .share{width:44px;height:44px}
 .cal-nav .arrow,.kl-more-nav .arrow{width:44px;height:44px}
@@ -25,17 +31,17 @@
 .chip,.types .type,.seg button{height:44px}
 
 /* ---- 12 · tags ---- */
-.tag,.lvl,.pj-tag,.of-tag,.wh > .lvl,.wh > .of-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;font:var(--ts-caption-1-bold);border-radius:0}
+.tag,.lvl,.pj-tag,.of-tag,.wh > .lvl,.wh > .of-tag{display:inline-flex;align-items:center;gap:var(--space-4);height:24px;padding:0 var(--space-8);font:var(--ts-caption-1-bold);border-radius:0}
 .pj-tag{background:var(--color-bg-accent-tag);color:var(--orange-800)}   /* discount tags: light orange, not button-like (Ahmed, 2026-11-18) */
-.bv-row-i b em,.bv-o-who b em,.bv-rc em,.opt em,.gst em,.gp-list em,.gp-opt em{display:inline-flex;align-items:center;height:24px;padding:0 8px;background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal}
+.bv-row-i b em,.bv-o-who b em,.bv-rc em,.opt em,.gst em,.gp-list em,.gp-opt em{display:inline-flex;align-items:center;height:24px;padding:0 var(--space-8);background:var(--color-bg-accent-subtle);color:var(--orange-800);font:var(--ts-caption-1-bold);font-style:normal}
 
 /* ---- 13 · cards ---- */
 .kl-card,.gm:not(.mine),.bv-card,.mt-card,.tile,.panel,.ck-card,.o-card{border-color:var(--color-border-primary)}
-.bv-card{padding:24px}
+.bv-card{padding:var(--space-24)}
 
 /* ---- 5 · section headings ---- */
 .kl-h::before,.v-q .booking .step-head h2::before{display:none}
-.kl-h{font:var(--ts-title-section);text-transform:var(--type-case-title);margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--color-border-primary)}
+.kl-h{font:var(--ts-title-section);text-transform:var(--type-case-title);margin:0 0 var(--space-20);padding-bottom:var(--space-12);border-bottom:1px solid var(--color-border-primary)}
 .v-q .booking .step-head h2,.step-head h2{font:var(--ts-title-section);text-transform:var(--type-case-title)}
 
 /* ---- 1 · page titles: two levels. Top-level pages (courts, ladies hours, open games, programs, my account) keep Display;
@@ -44,7 +50,7 @@
 
 /* ---- 2 · the way back: breadcrumbs on every page below the top level, replacing one-off back links. On phones they
    fold to one "← parent" link (the last link in the trail). ---- */
-.kl-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.kl-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin:0 0 var(--space-16);font:var(--ts-body-s);color:var(--color-content-secondary)}
 .kl-crumbs a{color:var(--color-content-primary);text-decoration:none}
 .kl-crumbs a:hover{color:var(--color-content-accent);text-decoration:underline;text-underline-offset:3px}
 .kl-crumbs svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
@@ -53,17 +59,17 @@ html[dir=rtl] .kl-crumbs svg{transform:scaleX(-1)}
 @media (max-width:639px){.kl-crumbs{display:flex !important}.kl-crumbs > :not(a:last-of-type){display:none}.kl-crumbs a:last-of-type::before{content:"← "}html[dir=rtl] .kl-crumbs a:last-of-type::before{content:"→ "}}
 
 /* ---- 14 · status: one "you're all set" box (booking page .bv-stat, confirmation .st-box) ---- */
-.st-box{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start;padding:20px;border:1px solid var(--color-border-primary);border-inline-start:4px solid var(--green-400);background:var(--color-bg-primary)}
+.st-box{display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--space-16);align-items:start;padding:var(--space-20);border:1px solid var(--color-border-primary);border-inline-start:4px solid var(--green-400);background:var(--color-bg-primary)}
 .st-box-ic{display:grid;place-items:center;width:44px;height:44px;background:var(--color-bg-secondary);color:var(--color-content-primary)}
 .st-box-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
 .st-box > div > b{display:block;font:var(--ts-title-body);text-transform:var(--type-case-title)}
-.st-box p{margin:4px 0 0;font:var(--ts-body-default);color:var(--color-content-primary)}
+.st-box p{margin:var(--space-4) 0 0;font:var(--ts-body-default);color:var(--color-content-primary)}
 .st-box p b{font:var(--ts-body-default-bold)}
 
 /* ---- 4 · white pages: the confirmation's grey background is now white (f/result-base.css) ---- */
 
 /* ---- 9 · prices: the unit sits on the same line as the price ("⃁300 / hr"), in the bottom bar too ---- */
-.go-pick strong .go-from:last-child{display:inline;margin-inline-start:4px}
+.go-pick strong .go-from:last-child{display:inline;margin-inline-start:var(--space-4)}
 
 /* ---- main buttons and badges with white text: Orange 700 (5.2:1), hover Orange 800 (Ahmed, 2026-11-17: "fix buttons";
    white on the brand orange is only 3.1:1). The brand orange stays for large display text, borders, picks and icons. ---- */
@@ -78,7 +84,7 @@ html[dir=rtl] .kl-crumbs svg{transform:scaleX(-1)}
 .card-nav__cta:hover{background:var(--orange-800);filter:none}
 
 /* Sideways filter rows with arrows and drag (f/hscroll.js; courts.html sport chips, matches.html chips and days), Ahmed 2026-11-19 */
-.hs{display:flex;align-items:center;gap:8px;min-width:0}
+.hs{display:flex;align-items:center;gap:var(--space-8);min-width:0}
 .hs > :not(.hs-arr){flex:1 1 auto;min-width:0}
 .hs-arr{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);cursor:pointer;transition:border-color .2s,opacity .2s}
 .hs-arr:hover:not(:disabled){border-color:var(--color-content-primary)}
@@ -94,3 +100,26 @@ html[dir=rtl] .kl-crumbs svg{transform:scaleX(-1)}
    as "Every game one dome is waiting" on the home page. Home programme rows, the list headings on Courts / Open games /
    Ladies hours, and the section headings on the court, program and game pages. Hero titles and card titles keep theirs. */
 html :is(.pg-title, .kl-h, .row2 h2, .lh h2, .sec > .head h2, #dayTitle, #planTitle){font:var(--ts-display-s)!important;text-transform:var(--type-case-display)!important;letter-spacing:normal}
+
+/* ---- 8px corners, site-wide (Ahmed, 2026-12-02: Figma 208:49447 rounds controls and cards; "whole site") ----
+   :where() keeps these at zero specificity, so anything a page styles on purpose (round dots, avatars, the round close
+   and back buttons) keeps its own radius. Tags stay square (Tag 10:123), and so do full-width bars, the header bar and
+   the footer. Cards that start with a photo also clip, so the photo follows the corners. */
+:where(button, input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea,
+  a.btn, .btn, .cta, .book, .join, .ghost, .loc-btn, .vn-btn, .o-copy, .gal-all, .kl-hours, .kl-faq-more, .share, .arrow, .hs-arr,
+  .chip, .day, .slot, .md, .sday, .tog, .calbtn, .lg-tab, .sw, .pk-chip, .pk-qty, .kid-opt, .who-opt, .gp-opt, .type,
+  .ic, .ico, .gc-ic, .wi, .st-box-ic, .o-fic, .o-ic, .of-ic){border-radius:var(--radius-8)}
+:where(.cf-card, .cf-sum, .cal-times, .panel, .card, .box, .of, .of-nudge, .st-box, .alert, .doc, dialog, .stage, .who, .sch,
+  .rule, .ev-p, .way, .city, .loc-map, .gm-empty, .kl-card, .kl-note, .kl-pk, .hrs-card, .summary, .gp-form, .gp-add-b,
+  .pp, .pp-box, .pp-form, .pp-place, .pk-kit, .pk-add, .input, .f-why, .o-list, .o-pan, .pl-row, .pl-form, .sf, .tier, .slot-when,
+  .tk, .lr-box, .about, .vn-map, .vis, .hero-cue){border-radius:var(--radius-8)}
+:where(.tile, .kl-mc, .pg-card, .pg-media, .nc, .gc, .ws-card, .mq-tile, .loc-card, .o-hero, .o-rec, .sp, .pic, .about-media,
+  .vp, .ex, .face, .coupon, .of--cp li.cp, .cf-photo, .gm){border-radius:var(--radius-8);overflow:hidden}
+/* round things stay round: dots, avatars, the step numbers, the header's back and close buttons */
+.cf-back,.cf-x,.cf-close,.cf-n,.pj-dot,.avatar,.av{border-radius:50%}
+/* legend keys are tiny squares standing for the tiles: a slight 2px corner, not circles */
+.cf-legend .sw,.legend .sw,.lg .sw,i.sw{border-radius:2px}
+/* UI review (2026-12-02): containers the first corner pass missed, on the new pages and the game page */
+:where(.find, .map-art, .feat, .art-pic, figure.ent, .gm-photo, .top-ph, .lockup, .hero-logo, figure.msg, .vn-map-fallback){border-radius:var(--radius-8);overflow:hidden}
+:where(form.form, .dp, li.ev, aside.note, label.drop, label.pick, li.more, li.w, li.t, .demo-btn, .copied, li.key, aside.chart-note,
+  .seg, section.top, a.lead, .jn, .spots, p.note, li.free, p.ph){border-radius:var(--radius-8)}

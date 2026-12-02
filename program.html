@@ -19,38 +19,38 @@
    the sessions, add-ons (Training Kit), player details and the summary, then pays (or confirms a free trial).
    program.html?p=football-6-8. Design-system tokens only; square corners (radio dots are round, like radios). */
 /* the booking section uses the court page's steps and calendar (f/court-details.css): a plan step above it */
-.v-q .booking > .step + .step{margin-top:clamp(28px,4vh,40px)}
-.pj-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+.v-q .booking > .step + .step{margin-top:clamp(var(--space-24),4vh,var(--space-40))}
+.pj-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12) var(--space-8)}
 /* every card: the dot, title and price share line 1; the description runs the full width under them (line 2), and the
    content sits at the top, so the gaps are the same in every card even when cards in a row stretch to one height */
-.pj-plan{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-rows:minmax(24px,auto);align-items:center;align-content:start;gap:4px 12px;padding:16px 18px 18px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pj-plan{position:relative;display:grid;grid-template-columns:20px minmax(0,1fr) auto;grid-template-rows:minmax(24px,auto);align-items:center;align-content:start;gap:var(--space-4) var(--space-12);padding:var(--space-16) var(--space-16) var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:inherit;text-align:start;cursor:pointer;transition:border-color .2s,background-color .2s}
 .pj-plan:hover{border-color:var(--color-content-primary)}
-.pj-plan[aria-checked=true]{border:2px solid var(--color-brand);padding:15px 17px 17px;background:var(--color-bg-accent-subtle)}
+.pj-plan[aria-checked=true]{border:2px solid var(--color-brand);padding:var(--space-16) var(--space-16) var(--space-16);background:var(--color-bg-accent-subtle)}
 .pj-dot{width:20px;height:20px;border:2px solid var(--color-border-strong);border-radius:50%}
 .pj-plan[aria-checked=true] .pj-dot{border:6px solid var(--color-brand)}
 .pj-plan strong{font:var(--ts-body-l-bold)}
 .pj-plan small{grid-column:2/-1;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.pj-plan .pj-pr{grid-row:1;grid-column:3;display:flex;align-items:baseline;height:24px;gap:8px;font:var(--ts-title-body);white-space:nowrap}
+.pj-plan .pj-pr{grid-row:1;grid-column:3;display:flex;align-items:baseline;height:24px;gap:var(--space-8);font:var(--ts-title-body);white-space:nowrap}
 .pj-plan .pj-pr.free{font:var(--ts-body-l-bold)}
 .pj-plan .pj-was{font:var(--ts-body-s);color:var(--color-content-tertiary);text-decoration:line-through}
-.pj-plan strong{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.pj-plan strong{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-8)}
 .pj-tag{flex:none}   /* the tag sits inside the card, beside the plan name (Ahmed, 2026-11-19: "keep the tags inside the select item") */
 @media (max-width:1023px){.pj-plans{grid-template-columns:minmax(0,1fr)}}
 
 /* start days: only the days a plan can start on (the next 3 training days), one row of equal tiles; the open day's
    times fold out under the row, its pointer under that tile */
-.cal-grid[data-days]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cal-grid[data-days] .day{height:auto;padding:12px 8px;gap:4px}
+.cal-grid[data-days]{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-8)}
+.cal-grid[data-days] .day{height:auto;padding:var(--space-12) var(--space-8);gap:var(--space-4)}
 .cal-grid[data-days] .day small{font:var(--ts-caption-1-bold);text-transform:none}
 .cal-grid[data-days] .day b{font:var(--ts-title-body)}
 .cal-grid[data-days] .day.picked small{color:inherit}
-.cal-grid[data-days] .cal-times{margin:8px 0 0}
+.cal-grid[data-days] .cal-times{margin:var(--space-8) 0 0}
 .cal-grid[data-days] .cal-times::before{inset-inline-start:calc((var(--col) + .5) / 3 * 100%)}
 
 /* the program's own sections */
 .pj-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.pj-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--color-border-primary);font:var(--ts-body-default)}
-.pj-list li::before{content:"";width:8px;height:8px;margin:8px 8px 0;background:var(--color-brand)}
+.pj-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:var(--space-12);padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary);font:var(--ts-body-default)}
+.pj-list li::before{content:"";width:8px;height:8px;margin:var(--space-8) var(--space-8) 0;background:var(--color-brand)}
 .pj-terms{counter-reset:t}
 .pj-terms li{counter-increment:t;font:var(--ts-body-s);color:var(--color-content-secondary)}
 .pj-terms li::before{content:counter(t,decimal-leading-zero);width:auto;height:auto;margin:0;background:none;font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
@@ -59,7 +59,7 @@
 
 /* gallery: a big photo with up to four beside it (layout follows how many there are), Show all photos opens the
    viewer; phones get a swipeable strip with a counter, and a tap opens the viewer */
-.gal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:clamp(320px,38vw,520px);margin:0 0 28px}
+.gal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr));gap:var(--space-8);height:clamp(320px,38vw,520px);margin:0 0 var(--space-24)}
 .gal button.ph{position:relative;display:block;padding:0;border:0;overflow:hidden;background:var(--color-bg-tertiary);cursor:zoom-in}
 .gal button.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .3s}
 .gal button.ph:hover img{transform:scale(1.04);filter:brightness(.92)}
@@ -69,7 +69,7 @@
 .gal.n4 .ph:nth-child(2){grid-column:2}
 .gal.n4,.gal.n5{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
 .gal.n4 .ph:nth-child(2){grid-column:2/-1}
-.gal-all{position:absolute;inset-inline-end:16px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--color-content-primary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer}
+.gal-all{position:absolute;inset-inline-end:16px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:var(--space-8);height:40px;padding:0 var(--space-16);border:1px solid var(--color-content-primary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer}
 .gal-all:hover{background:var(--color-content-primary);color:var(--neutral-0)}
 .gal-all svg{width:16px;height:16px;fill:currentColor}
 .gal-count{display:none}
@@ -79,13 +79,13 @@
   .gal button.ph{flex:0 0 100%;scroll-snap-align:start}
   .gal-all{display:none}
   .gal-wrap{position:relative}
-  .gal-count{display:block;position:absolute;inset-inline-end:12px;bottom:40px;z-index:1;padding:4px 8px;background:rgba(9,9,11,.7);color:var(--neutral-0);font:var(--ts-caption-1-bold)}
+  .gal-count{display:block;position:absolute;inset-inline-end:12px;bottom:40px;z-index:1;padding:var(--space-4) var(--space-8);background:rgba(9,9,11,.7);color:var(--neutral-0);font:var(--ts-caption-1-bold)}
 }
 /* the viewer: one photo at a time, arrows and arrow keys, thumbnails underneath */
 .lb{width:100vw;max-width:none;height:100svh;max-height:none;margin:0;padding:0;border:0;background:var(--neutral-950);color:var(--neutral-0)}
 .lb::backdrop{background:var(--neutral-950)}
 .lb-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
-.lb-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16) var(--space-20)}
 .lb-top span{font:var(--ts-body-default-bold);color:var(--neutral-300)}
 .lb-x{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--white-a16);background:none;color:inherit;cursor:pointer}
 .lb-x svg,.lb-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
@@ -95,12 +95,12 @@
 .lb-nav:disabled{opacity:.3;cursor:default}
 .lb-prev{inset-inline-start:12px}.lb-next{inset-inline-end:12px}
 [dir=rtl] .lb-nav svg{scale:-1 1}
-.lb-thumbs{display:flex;justify-content:center;gap:8px;padding:16px 20px 20px;overflow-x:auto}
+.lb-thumbs{display:flex;justify-content:center;gap:var(--space-8);padding:var(--space-16) var(--space-20) var(--space-20);overflow-x:auto}
 .lb-thumbs button{flex:none;width:88px;aspect-ratio:4/3;padding:0;border:2px solid transparent;background:none;opacity:.55;cursor:pointer}
 .lb-thumbs button[aria-current=true]{border-color:var(--color-brand);opacity:1}
 .lb-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:1023px){.lb-stage img{max-width:100%}.lb-nav{display:none}.lb-thumbs button{width:64px}}
-.side-sub{margin:8px 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
+.side-sub{margin:var(--space-8) 0 0;font:var(--ts-body-s);color:var(--color-content-secondary)}
 
 @media (max-width:1023px){
 }
@@ -181,7 +181,7 @@
             <p class="loc-name">SFA Domes Dammam</p>
             <p class="loc-city">Dammam, Saudi Arabia</p>
             <ul class="loc-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><a href="tel:+966537448666" dir="ltr">+966 53 744 8666</a></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1"/></svg><a href="tel:+966555129139" dir="ltr">+966 55 512 9139</a></li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:Domes.info@sfa.sa">Domes.info@sfa.sa</a></li>
             </ul>
             <a class="loc-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.4047835,50.0250094" target="_blank" rel="noopener"><span>Directions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -262,20 +262,22 @@
   // a plan starts on one of the next 3 training days; only those can be opened in the calendar
   const startDays = window.SFA_PROGRAM_START_DAYS(p);
   const PLANS = window.SFA_PROGRAM_PLANS, price = plan => window.SFA_PROGRAM_PRICE(p, plan);
-  const st = { plan: 'month', start: null, time: null };
+  const st = { plan: null, start: null, time: null };   // no plan picked at first (Ahmed, 2026-12-02: "don't preselect Subscription")
   // coming back from checkout ("Edit booking"): the plan, day and time you picked are still there
   let saved = null; try { saved = JSON.parse(sessionStorage.getItem('sfaOrder')); } catch (e) {}
   if (saved && saved.kind === 'program' && saved.program === id){
     const sd = saved.start && toDate(saved.start);
-    st.plan = Object.hasOwn(PLANS, saved.plan || '') ? saved.plan : 'month';
+    st.plan = Object.hasOwn(PLANS, saved.plan || '') ? saved.plan : null;
     if (sd && startDays.includes(saved.start)) st.start = saved.start;
     if (st.start && p.slots.some(s => s.time === saved.time && left(s) > 0)) st.time = saved.time;
   }
-  const sessions = () => st.start && st.time != null ? window.SFA_PROGRAM_SESSIONS(p, st.start, st.plan) : [];
+  const sessions = () => st.plan && st.start && st.time != null ? window.SFA_PROGRAM_SESSIONS(p, st.start, st.plan) : [];
 
   // ---- the picker: only the days a plan can start on (Ahmed: no full calendar), as the court page's day buttons; the
   //      open day's times fold out under the row, and picking a time makes that day the start day.
   const dayOpen = d => startDays.includes(key(d)) && p.slots.some(s => left(s) > 0);
+  // the first open start day and its first free time are picked to begin with (Ahmed, 2026-12-02); the plan isn't
+  if (!st.start){ const k = startDays.find(d => dayOpen(toDate(d))), sl = k && p.slots.find(x => left(x) > 0); if (k && sl){ st.start = k; st.time = sl.time; } }
   let active = st.start;   // the day whose times are showing
   if (!active) active = startDays.find(k => dayOpen(toDate(k))) || null;
   // each time keeps its words together, so a narrow time button wraps only after the dash (as on the court page)
@@ -289,8 +291,8 @@
       if (k === 'trial') return `<button ${on}><span class="pj-dot"></span><strong>${t('Free trial')}</strong><span class="pj-pr free">${t('Free of charge')}</span><small>${t('One {m}-minute session', { m: p.minutes })}</small></button>`;
       const full = window.SFA_PROGRAM_FULL_PRICE(p, k), save = full - price(k), weeks = PLANS[k].months * 4;
       const num = n => n.toLocaleString('en-US', { maximumFractionDigits: 2 });   // plain numbers on the tag and the struck price (Figma 145:9511)
-      const tag = k === 'month' ? t('Most popular') : t('Save {amount}', { amount: num(save) });
-      return `<button ${on}><span class="pj-dot"></span><strong>${t(PLAN_NAMES[k])}<span class="pj-tag">${tag}</span></strong><span class="pj-pr">${save ? `<s class="pj-was"><span class="sr-only">${t('Was')} </span>${num(full)}</s>` : ''}${P.money(price(k))}</span><small>${t(weeks > 10 && P.lang === 'ar' ? '{n} sessions over {w} weeks (11+)' : '{n} sessions over {w} weeks', { n: perMonth * PLANS[k].months, w: weeks })}</small></button>`;
+      const tag = save ? `<span class="pj-tag">${t('Save {amount}', { amount: num(save) })}</span>` : '';
+      return `<button ${on}><span class="pj-dot"></span><strong>${t(PLAN_NAMES[k])}</strong><span class="pj-pr">${tag}${save ? `<s class="pj-was"><span class="sr-only">${t('Was')} </span>${num(full)}</s>` : ''}${P.money(price(k))}</span><small>${t(weeks > 10 && P.lang === 'ar' ? '{n} sessions over {w} weeks (11+)' : '{n} sessions over {w} weeks', { n: perMonth * PLANS[k].months, w: weeks })}</small></button>`;
     }).join('');
   }
   // the same month calendar as court details (Ahmed, 2026-11-17: one day picker); only the next 3 training days open
@@ -326,11 +328,11 @@
   // the bottom bar works like the court page's: before a pick it shows the price and jumps to the calendar; once a day
   // and time are picked it shows them and books (on desktop it only appears then)
   function goBar(){
-    const when = !!(st.start && st.time != null), list = sessions(), price = st.plan === 'trial' ? t('Free of charge') : P.money(window.SFA_PROGRAM_PRICE(p, st.plan));
-    $('goWhen').textContent = when ? `${P.date(toDate(st.start), 'short')} · ${P.time(st.time)} · ${t('{n} sessions', { n: list.length })}` : t('{name} · pick a start day and time', { name: tx(p.name) });
-    $('goTotal').innerHTML = when || CF ? price : `<small class="go-from">${t('From')}</small> ${P.money(p.month)}`;
+    const when = !!(st.start && st.time != null), list = sessions(), price = !st.plan ? '' : st.plan === 'trial' ? t('Free of charge') : P.money(window.SFA_PROGRAM_PRICE(p, st.plan));
+    $('goWhen').textContent = when ? `${P.date(toDate(st.start), 'short')} · ${P.time(st.time)}${st.plan ? ` · ${t('{n} sessions', { n: list.length })}` : ''}` : t('{name} · pick a start day and time', { name: tx(p.name) });
+    $('goTotal').innerHTML = st.plan && (when || CF) ? price : `<small class="go-from">${t('From')}</small> ${P.money(p.month)}`;
     const FL = window.SFA_FLOW && window.SFA_FLOW.on;
-    $('goBtn').innerHTML = `<span>${when ? (FL ? t('Continue · {total}', { total: price }) : st.plan === 'trial' ? t('Book free trial') : t('Book · {total}', { total: price })) : FL ? t('Pick a start day and time') : t('Book this program')}</span>`;
+    $('goBtn').innerHTML = `<span>${!when ? (FL ? t('Pick a start day and time') : t('Book this program')) : !st.plan ? t('Choose a subscription') : FL ? t('Continue · {total}', { total: price }) : st.plan === 'trial' ? t('Book free trial') : t('Book · {total}', { total: price })}</span>`;
     $('go').classList.add('on'); document.body.classList.toggle('has-picks', when);
     if (CF) cfSum();
   }
@@ -358,27 +360,26 @@
     root.innerHTML = `${CFX.header(0, infoUrl, CFX.PROGRAM_STEPS)}
       <main class="cf-page"><div class="cf-title">${CFX.back(infoUrl).replace('<span>', '<h1>').replace('</span>', '</h1>')}</div>
         <div class="cf-cols"><div class="cf-stack">
-            <section class="cf-card" aria-labelledby="cfH"><header class="cf-card-h"><h2 id="cfH">${t('Select start date & time')}</h2>
-                <ul class="cf-legend"><li><i class="sw"></i>${t('Free')}</li><li><i class="sw pk"></i>${t('Picked')}</li><li><i class="sw bk"></i>${t('Booked')}</li></ul></header>
-              <div class="cf-body" id="cfDays"></div></section>
-            <section class="cf-card" aria-labelledby="cfPH"><header class="cf-card-h"><h2 id="cfPH">${t('Select Subscription')}</h2></header><div class="cf-body"><div id="cfPlans"></div></div></section>
+            <section class="cf-sec" aria-labelledby="cfH"><h2 class="cf-sec-h" id="cfH">${t('Select start date & time')}</h2><div class="cf-sec-b" id="cfDays"></div></section>
+            <section class="cf-sec" aria-labelledby="cfPH"><h2 class="cf-sec-h" id="cfPH">${t('Select Subscription')}</h2><div class="cf-sec-b" id="cfPlans"></div></section>
           </div>
-          <aside class="cf-sum" id="cfSum" aria-label="${t('Booking summary')}"></aside></div></main>`;
+          <div class="cf-side"><aside class="cf-sum" id="cfSum" aria-label="${t('Booking summary')}"></aside><div class="cf-go"><button type="button" class="cf-btn" id="cfGo" disabled>${t('Pick a time')}</button></div></div></div></main>`;
     $('cfPlans').append(plansEl);
     cfDays(); cfSum();
   }
   function cfSum(){
     const box = $('cfSum'); if (!box) return;
-    const when = !!(st.start && st.time != null), list = sessions(), trial = st.plan === 'trial', amount = trial ? 0 : window.SFA_PROGRAM_PRICE(p, st.plan);
-    const planName = trial ? t('Free trial') : t(PLAN_NAMES[st.plan]);
-    const head = when ? P.date(toDate(st.start), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : t('Pick a start day and time');
+    const when = !!(st.start && st.time != null), list = sessions(), trial = st.plan === 'trial', amount = !st.plan || trial ? 0 : window.SFA_PROGRAM_PRICE(p, st.plan);
+    const n = when ? list.length : perMonth * (PLANS[st.plan] ? PLANS[st.plan].months || 0 : 0);
+    const line = !st.plan ? t('Choose a subscription') : trial ? `${t('Free trial')} · ${t('One {m}-minute session', { m: p.minutes })}` : t('{plan} subscription · {n} sessions', { plan: t(PLAN_NAMES[st.plan]), n });
+    const date = when ? `${P.date(toDate(st.start), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} (<bdi>${range(st.time)}</bdi>)` : '';
     box.innerHTML = `<div class="cf-photo"><img src="${img}" alt="" style="object-position:${p.focus || '50% 50%'}"><span class="cf-scrim" aria-hidden="true"></span>
-        <div class="cf-ph-t"><small>${esc(t(sp.name))} · ${t('Training program')}</small><b>${esc(tx(p.name))}</b></div></div>
-      <div class="cf-lines"><div class="cf-day"><p class="cf-date">${head}</p>
-        <div class="cf-row"><span class="cf-time">${planName}${when ? ` · ${t('{n} sessions', { n: list.length })}` : ''}</span><span class="cf-p">${trial ? t('Free of charge') : P.money(amount)}</span></div>
-        ${when ? `<div class="cf-row"><span class="cf-time">${t('Starts')} · ${range(st.time)}</span><button type="button" class="cf-rm" data-cf-clear aria-label="${t('Clear the start day and time')}">${window.SFA_CF.icon('f/flow/close-sm.svg', 10.8284, 10.8284)}</button></div>` : ''}</div></div>
-      <div class="cf-total"><span>${t('Total')} <small class="cf-each">${t('per participant')}</small></span><strong>${trial ? t('Free of charge') : P.money(amount)}</strong></div>
-      <div class="cf-go"><button type="button" class="cf-btn" id="cfGo"${when ? '' : ' disabled'}>${t(when ? 'Continue' : 'Pick a time')}</button></div>`;
+        <div class="cf-ph-t"><small>${esc(t(sp.name))}</small><b>${esc(tx(p.name))}</b>${date ? `<span class="cf-ph-d">${date}</span>` : ''}</div></div>
+      <div class="cf-lines"><p class="cf-sum-h">${t('Booking summary')}</p><p class="cf-sum-l">${when ? line : t('Pick a start day and time')}</p></div>
+      <div class="cf-totals">${st.plan && !trial && window.SFA_OFFER_UI ? `<div class="cf-pb">${(() => { const full = window.SFA_PROGRAM_FULL_PRICE(p, st.plan);
+        return window.SFA_OFFER_UI.breakdown({ subtotal: full, discounts: [full > amount ? [t('Plan saving'), full - amount] : null], total: amount }); })()}</div>` : ''}
+      <div class="cf-total"><span>${t('Total')}</span><strong>${!st.plan ? '—' : trial ? t('Free of charge') : P.money(amount)}</strong></div></div>`;
+    const go = $('cfGo'); if (go){ go.disabled = !(when && st.plan); go.textContent = t(!when ? 'Pick a time' : !st.plan ? 'Choose a subscription' : 'Continue'); }
   }
   document.addEventListener('click', e => {
     if (!CF) return;
@@ -476,6 +477,7 @@
   // already added there is kept if you come back and change the day
   function toCheckout(){
     if (!st.start || st.time == null) return;
+    if (!st.plan){ const pl = document.getElementById('plans'); pl && pl.scrollIntoView({ block: 'center', behavior: 'smooth' }); pl && pl.querySelector('[data-plan]')?.focus({ preventScroll: true }); return; }
     const keep = saved && saved.kind === 'program' && saved.program === id ? saved : {};
     const order = { kind: 'program', program: id, plan: st.plan, start: st.start, time: st.time, people: keep.people || null, kitSizes: keep.kitSizes || [] };
     try { sessionStorage.setItem('sfaOrder', JSON.stringify(order)); } catch (e) {}

@@ -37,12 +37,12 @@
 
   const CSS = `
 .cn-city{position:relative;flex:none}
-.cn-city-btn{gap:8px;cursor:pointer;background:none;font:var(--ts-body-default-bold)}
+.cn-city-btn{gap:var(--space-8);cursor:pointer;background:none;font:var(--ts-body-default-bold)}
 .cn-city-btn .cn-city-chev{transition:transform .2s ease}
 .cn-city-btn[aria-expanded=true] .cn-city-chev{transform:rotate(180deg)}
-.cn-city-menu{position:fixed;z-index:60;min-width:220px;margin:0;padding:4px;list-style:none;background:var(--neutral-950);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
+.cn-city-menu{position:fixed;z-index:60;min-width:220px;margin:0;padding:var(--space-4);list-style:none;background:var(--neutral-950);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
 .cn-city-menu[hidden]{display:none}
-.cn-city-menu button,.cn-city-m button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;background:none;color:var(--neutral-0);font:var(--ts-body-default-bold);text-align:start;cursor:pointer}
+.cn-city-menu button,.cn-city-m button{display:flex;align-items:center;gap:var(--space-12);width:100%;min-height:48px;padding:var(--space-8) var(--space-12);border:0;background:none;color:var(--neutral-0);font:var(--ts-body-default-bold);text-align:start;cursor:pointer}
 .cn-city-menu button:hover,.cn-city-menu button:focus-visible{background:rgba(255,255,255,.08)}
 .cn-city-menu small,.cn-city-m small{margin-inline-start:auto;font:var(--ts-caption-1-bold);color:var(--neutral-400);white-space:nowrap}
 /* in the phone menu the row follows the bar's light or dark theme (f/site-nav.js --cn-* colours) */
@@ -53,25 +53,25 @@
 .cn-city-m{display:none}
 @media (max-width:639px){
   .card-nav__end .cn-city{display:none}
-  .cn-city-m{display:block;margin:0 0 12px;padding:12px;border:1px solid var(--cn-line,rgba(255,255,255,.12))}
-  .cn-city-m p{margin:0 0 4px;font:var(--ts-caption-1-bold);color:var(--cn-muted,var(--neutral-400));text-transform:var(--type-case-label)}
+  .cn-city-m{display:block;margin:0 0 var(--space-12);padding:var(--space-12);border:1px solid var(--cn-line,rgba(255,255,255,.12))}
+  .cn-city-m p{margin:0 0 var(--space-4);font:var(--ts-caption-1-bold);color:var(--cn-muted,var(--neutral-400));text-transform:var(--type-case-label)}
   .cn-city-m ul{margin:0;padding:0;list-style:none;display:grid}
   .cn-city-m button{padding-inline:0}
 }
 /* a listing page in a city that hasn't opened yet */
-.cs{padding:calc(90px + clamp(32px,7vh,72px)) clamp(16px,6.67vw,96px) clamp(56px,9vh,96px)}
-.cs-in{max-width:1440px;margin:0 auto;display:grid;gap:16px}
-.cs-eb{display:flex;align-items:center;gap:8px;margin:0;font:var(--ts-body-l-bold)}
+.cs{padding:calc(90px + clamp(var(--space-32),7vh,72px)) clamp(var(--space-16),6.67vw,var(--space-96)) clamp(var(--space-56),9vh,var(--space-96))}
+.cs-in{max-width:1440px;margin:0 auto;display:grid;gap:var(--space-16)}
+.cs-eb{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
 .cs-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--color-brand);color:var(--neutral-0)}
 .cs-h{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
-.cs-box{display:grid;justify-items:start;gap:12px;max-width:640px;margin-top:24px;padding:32px;border:1px solid var(--color-border-primary);background:var(--color-bg-secondary)}
-.cs-tag{padding:4px 8px;background:var(--color-bg-accent-tag);color:var(--color-content-accent);font:var(--ts-caption-1-bold)}
+.cs-box{display:grid;justify-items:start;gap:var(--space-12);max-width:640px;margin-top:var(--space-24);padding:var(--space-32);border:1px solid var(--color-border-primary);background:var(--color-bg-secondary)}
+.cs-tag{padding:var(--space-4) var(--space-8);background:var(--color-bg-accent-tag);color:var(--color-content-accent);font:var(--ts-caption-1-bold)}
 .cs-h2{margin:0;font:var(--ts-title-section);text-transform:var(--type-case-title)}
 .cs-box p{margin:0;font:var(--ts-body-l);color:var(--color-content-secondary)}
-.cs-go{display:inline-flex;align-items:center;gap:8px;height:56px;margin-top:8px;padding:0 24px;border:0;background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-l-bold);cursor:pointer}
+.cs-go{display:inline-flex;align-items:center;gap:var(--space-8);height:56px;margin-top:var(--space-8);padding:0 var(--space-24);border:0;background:var(--color-brand);color:var(--neutral-0);font:var(--ts-body-l-bold);cursor:pointer}
 .cs-go:hover{filter:brightness(.92)}
-@media (max-width:639px){.cs-box{padding:24px}.cs-h{font:var(--ts-display-s)}}
-.cs.cs-home{position:relative;z-index:3;padding-top:clamp(56px,9vh,96px);background:var(--color-bg-primary)}
+@media (max-width:639px){.cs-box{padding:var(--space-24)}.cs-h{font:var(--ts-display-s)}}
+.cs.cs-home{position:relative;z-index:3;padding-top:clamp(var(--space-56),9vh,var(--space-96));background:var(--color-bg-primary)}
 .cs.cs-home .cs-box{margin-top:0}
 html.city-soon #sports,html.city-soon #programs{display:none!important}
 `;

@@ -6,12 +6,12 @@
 .cf body{background:var(--color-bg-secondary)}
 
 /* ---- checkout header: logo, steps in the middle, close ---- */
-.cf-hd{position:relative;display:flex;align-items:center;justify-content:space-between;height:90px;padding:0 80px;background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-primary)}
+.cf-hd{position:relative;display:flex;align-items:center;justify-content:space-between;height:90px;padding:0 var(--space-80);background:var(--color-bg-primary);border-bottom:1px solid var(--color-border-primary)}
 .cf-logo{display:block;flex:none;line-height:0}
-.cf-logo img{width:73px;height:58px}
+.cf-logo img{width:50px;height:40px}   /* smaller in the flow header (Ahmed, 2026-12-01) */
 .cf-steps{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;margin:0;padding:0;list-style:none}
-.cf-steps li{display:flex;align-items:center;gap:8px}
-.cf-line{display:block;width:40px;height:2px;margin:0 12px;border-radius:2px;background:rgba(0,0,0,.2)}
+.cf-steps li{display:flex;align-items:center;gap:var(--space-8)}
+.cf-line{display:block;width:40px;height:2px;margin:0 var(--space-12);border-radius:2px;background:rgba(0,0,0,.2)}
 .cf-steps li.done .cf-line,.cf-steps li.now .cf-line{background:var(--color-brand)}
 .cf-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.2);font:700 12px/16px Figtree,var(--type-font);letter-spacing:.12px;color:var(--color-content-disabled)}
 .cf-steps li.done .cf-n,.cf-steps li.now .cf-n{border-color:var(--color-brand);background:var(--color-brand);color:var(--color-content-on-accent)}
@@ -26,26 +26,28 @@
 .cf-x:focus-visible,.cf-back:focus-visible,.cf-btn:focus-visible,.cf-rm:focus-visible{outline:2px solid var(--color-brand);outline-offset:2px}
 
 /* ---- page ---- */
-.cf-page{display:grid;gap:32px;padding:48px 96px 80px}
-.cf-title{display:flex;align-items:center;gap:16px}
+.cf-page{display:grid;gap:var(--space-32);padding:var(--space-48) var(--space-96) var(--space-80)}
+.cf-title{display:none}   /* the Back row moved into the header (Webook-style back, 2026-12-01) */
+.cf-start{display:flex;align-items:center;gap:var(--space-12);min-width:0;flex:none}
+.cf-hd-t{font:var(--ts-body-default-bold);color:var(--color-content-primary);white-space:nowrap}
 .cf-title h1{margin:0;font:var(--ts-title-screen);letter-spacing:-.15px;text-transform:var(--type-case-title)}
-.cf-cols{display:flex;align-items:flex-start;gap:56px}
+.cf-cols{display:flex;align-items:flex-start;gap:var(--space-56)}
 
 /* the "Select date & time" card */
 .cf-card{flex:1;min-width:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary)}
-.cf-card-h{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:16px 24px;border-bottom:1px solid var(--color-border-primary)}
+.cf-card-h{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);height:56px;padding:var(--space-16) var(--space-24);border-bottom:1px solid var(--color-border-primary)}
 .cf-card-h h2{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;text-transform:var(--type-case-title)}
-.cf-legend,.cf-key{display:flex;gap:16px;margin:0;padding:0;list-style:none}
-.cf-legend li,.cf-key li{display:flex;align-items:center;gap:8px;font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-tertiary);white-space:nowrap}
+.cf-legend,.cf-key{display:flex;gap:var(--space-16);margin:0;padding:0;list-style:none}
+.cf-legend li,.cf-key li{display:flex;align-items:center;gap:var(--space-8);font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-tertiary);white-space:nowrap}
 .sw{display:block;flex:none;width:12px;height:12px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary)}
 .sw.pk{border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
 .sw.bk{background:var(--color-bg-tertiary)}
 .sw.op{border:2px solid var(--color-border-strong)}
-.cf-body{display:grid;gap:16px;padding:16px 24px 24px}
-.cf-key{padding-top:8px}
-.cf-month{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px}
+.cf-body{display:grid;gap:var(--space-16);padding:var(--space-16) var(--space-24) var(--space-24)}
+.cf-key{padding-top:var(--space-8)}
+.cf-month{display:flex;align-items:center;justify-content:space-between;padding-bottom:var(--space-8)}
 .cf-month #calMonth{margin:0;font:var(--ts-body-default-bold);letter-spacing:.1875px;color:var(--color-content-primary);text-transform:none}
-.cf-arrows{display:flex;gap:8px}
+.cf-arrows{display:flex;gap:var(--space-8)}
 .cf-arrows .arrow{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);cursor:pointer}
 .cf-arrows .arrow:hover:not(:disabled){background:var(--color-content-primary)}
 .cf-arrows .arrow:hover:not(:disabled) img{filter:invert(1)}
@@ -53,21 +55,21 @@
 .cf-arrows .arrow img{display:block}
 
 /* the month: weekdays, then weeks of day tiles; the open day's times fold out under its week */
-.cf #calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0;padding:0;border:0;background:none}
-.cf #calGrid .cal-dow{display:block;margin-bottom:8px;font:var(--ts-caption-1-bold);letter-spacing:.12px;text-align:center;color:var(--color-content-tertiary);text-transform:none}
-.cf #calGrid .day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:56px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:var(--color-bg-secondary);font:var(--ts-body-l-bold);color:var(--color-content-primary);cursor:pointer;box-shadow:none}
+.cf #calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--space-8);margin:0;padding:0;border:0;background:none}
+.cf #calGrid .cal-dow{display:block;margin-bottom:var(--space-8);font:var(--ts-caption-1-bold);letter-spacing:.12px;text-align:center;color:var(--color-content-tertiary);text-transform:none}
+.cf #calGrid .day{border-radius:var(--radius-8)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4);height:56px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:var(--color-bg-secondary);font:var(--ts-body-l-bold);color:var(--color-content-primary);cursor:pointer;box-shadow:none}
 .cf #calGrid .day:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--color-border-strong)}
 .cf #calGrid .day small{display:none}
 .cf #calGrid .day:disabled{background:none;color:var(--color-content-disabled);cursor:default}
 .cf #calGrid .day.active{box-shadow:inset 0 0 0 2px var(--color-border-strong)}
 .cf #calGrid .day.picked{background:var(--color-bg-accent-subtle);box-shadow:inset 0 0 0 2px var(--color-border-accent)}
 .cf #calGrid .day.today:not(.active):not(.picked)::after{content:none}
-.cf #calGrid .cal-times{grid-column:1/-1;display:grid;gap:12px;margin:0;padding:16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-secondary);animation:none}
+.cf #calGrid .cal-times{grid-column:1/-1;display:grid;gap:var(--space-12);margin:0;padding:var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-secondary);animation:none}
 .cf #calGrid .cal-times::before{content:none}
-.cf #calGrid .slots-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.cf #calGrid .slots-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);margin:0}
 .cf #calGrid .slots-day{margin:0;font:var(--ts-body-l-bold);color:var(--color-content-primary);text-transform:none}
-.cf #calGrid .slots{display:flex;flex-wrap:wrap;gap:8px;margin:0}
-.cf #calGrid .slot{position:relative;display:flex;align-items:center;justify-content:center;width:184px;max-width:100%;height:52px;margin:0;padding:0 8px;border:1px solid var(--color-border-secondary);border-radius:0;background:var(--color-bg-primary);font:var(--ts-body-l-bold);color:var(--color-content-primary);white-space:nowrap;cursor:pointer;box-shadow:none}
+.cf #calGrid .slots{display:flex;flex-wrap:wrap;gap:var(--space-8);margin:0}
+.cf #calGrid .slot{border-radius:var(--radius-8)!important;position:relative;display:flex;align-items:center;justify-content:center;width:184px;max-width:100%;height:52px;margin:0;padding:0 var(--space-8);border:1px solid var(--color-border-secondary);border-radius:0;background:var(--color-bg-primary);font:var(--ts-body-l-bold);color:var(--color-content-primary);white-space:nowrap;cursor:pointer;box-shadow:none}
 .cf #calGrid .slot:hover:not(:disabled){border-color:var(--color-border-strong)}
 .cf #calGrid .slot[aria-pressed=true]{border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
 .cf #calGrid .slot:disabled{border-color:var(--color-border-primary);background:var(--color-bg-secondary);color:var(--color-content-disabled);cursor:not-allowed}
@@ -80,28 +82,28 @@
 .cf-photo{position:relative;height:224px;overflow:hidden}
 .cf-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cf-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.05) 30%,rgba(9,9,11,.75))}
-.cf-ph-t{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:4px;color:var(--color-content-on-accent)}
+.cf-ph-t{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:var(--space-4);color:var(--color-content-on-accent)}
 html[dir=rtl] .cf-ph-t{text-align:right}
 .cf-ph-t small{font:var(--ts-caption-1);letter-spacing:.12px}
 .cf-ph-t b{font:var(--ts-title-section);letter-spacing:-.11px;text-transform:var(--type-case-title)}
-.cf-lines{display:grid;gap:16px;padding:16px}
-.cf-day{display:grid;gap:12px}
-.cf-day + .cf-day{padding-top:16px;border-top:1px solid var(--color-border-primary)}
+.cf-lines{display:grid;gap:var(--space-16);padding:var(--space-16)}
+.cf-day{display:grid;gap:var(--space-12)}
+.cf-day + .cf-day{padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
 .cf-date{margin:0;font:var(--ts-body-l-bold);color:var(--color-content-primary)}
-.cf-row{display:flex;align-items:center;gap:16px}
+.cf-row{display:flex;align-items:center;gap:var(--space-16)}
 .cf-time{flex:1;min-width:0;font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-secondary)}
 .cf-p{font:var(--ts-body-default-bold);letter-spacing:.1875px;color:var(--color-content-primary);white-space:nowrap}
 .cf-rm{display:grid;place-items:center;width:16px;height:16px;margin:0;padding:0;border:0;background:none;cursor:pointer}
 .cf-rm img{width:10.8284px;height:10.8284px}
 .cf-rm:hover{opacity:.6}
 .cf-empty{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
-.cf-line-of{display:flex;justify-content:space-between;gap:16px;padding:0 16px 16px;font:var(--ts-body-s-bold);color:var(--color-content-primary)}
-.cf-total{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border-top:1px solid var(--color-border-primary)}
+.cf-line-of{display:flex;justify-content:space-between;gap:var(--space-16);padding:0 var(--space-16) var(--space-16);font:var(--ts-body-s-bold);color:var(--orange-800)}
+.cf-total{display:flex;align-items:center;justify-content:space-between;gap:var(--space-16);padding:var(--space-16);border-top:1px solid var(--color-border-primary)}
 .cf-total span{font:var(--ts-body-l-bold);color:var(--color-content-primary)}
 .cf-total strong{font:var(--ts-display-xs);letter-spacing:-.5px;color:var(--color-content-primary);white-space:nowrap}
-.cf-total strong s{margin-inline-end:6px;font:var(--ts-body-s);color:var(--color-content-tertiary)}
-.cf-go{padding:16px}
-.cf-btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 24px;border:0;background:var(--orange-700);color:var(--color-content-on-accent);font:var(--ts-body-l-bold);cursor:pointer}
+.cf-total strong s{margin-inline-end:var(--space-4);font:var(--ts-body-s);color:var(--color-content-tertiary)}
+.cf-go{padding:var(--space-16)}
+.cf-btn{display:flex;align-items:center;justify-content:center;width:100%;height:56px;padding:0 var(--space-24);border:0;background:var(--orange-700);color:var(--color-content-on-accent);font:var(--ts-body-l-bold);cursor:pointer}
 .cf-btn:hover:not(:disabled){background:var(--orange-800)}
 .cf-btn:disabled{background:var(--color-bg-tertiary);color:var(--color-content-disabled);cursor:not-allowed}
 html[dir=rtl] .cf-flip{transform:scaleX(-1)}
@@ -111,27 +113,27 @@ html[dir=rtl] .cf-flip{transform:scaleX(-1)}
 
 /* ---- tablets and phones: one column, the summary under the calendar ---- */
 @media (max-width:1023px){
-  .cf-hd{padding:0 24px}
-  .cf-page{padding:32px 24px calc(120px + env(safe-area-inset-bottom,0px))}
-  .cf-cols{flex-direction:column;align-items:stretch;gap:24px}
+  .cf-hd{padding:0 var(--space-24)}
+  .cf-page{padding:var(--space-32) var(--space-24) calc(120px + env(safe-area-inset-bottom,0px))}
+  .cf-cols{flex-direction:column;align-items:stretch;gap:var(--space-24)}
   .cf-sum{width:auto}
   .cf-go{display:none}
 }
 @media (max-width:639px){
-  .cf-hd{height:72px;padding:0 16px}
-  .cf-logo img{width:58px;height:46px}
+  .cf-hd{height:72px;padding:0 var(--space-16)}
+  .cf-logo img{width:46px;height:37px}
   .cf-steps .cf-l{display:none}
   .cf-steps li.now .cf-l{display:inline}
-  .cf-line{width:20px;margin:0 8px}
-  .cf-page{gap:24px;padding:24px 16px calc(120px + env(safe-area-inset-bottom,0px))}
+  .cf-line{width:20px;margin:0 var(--space-8)}
+  .cf-page{gap:var(--space-24);padding:var(--space-24) var(--space-16) calc(120px + env(safe-area-inset-bottom,0px))}
   .cf-title h1{font:var(--ts-title-section)}
-  .cf-card-h{height:auto;flex-wrap:wrap;padding:14px 16px}
-  .cf-legend{gap:12px}
-  .cf-body{padding:16px}
-  .cf #calGrid{gap:6px}
+  .cf-card-h{height:auto;flex-wrap:wrap;padding:var(--space-12) var(--space-16)}
+  .cf-legend{gap:var(--space-12)}
+  .cf-body{padding:var(--space-16)}
+  .cf #calGrid{gap:var(--space-4)}
   .cf #calGrid .day{height:44px;font:var(--ts-body-default-bold)}
   .cf #calGrid .slot{width:calc(50% - 4px)}
-  .cf #calGrid .cal-times{padding:12px}
+  .cf #calGrid .cal-times{padding:var(--space-12)}
 }
 /* the site's price markup takes the size and weight of where it sits */
 .cf-sum .sfa-money{font:inherit;letter-spacing:inherit}
@@ -139,111 +141,116 @@ html[dir=rtl] .cf-flip{transform:scaleX(-1)}
 .cf-card-h{flex-wrap:wrap;height:auto;min-height:56px}
 /* phones: the steps sit between the logo and close (numbers, the current one named), times in two columns */
 @media (max-width:639px){
-  .cf-hd{gap:12px}
+  .cf-hd{gap:var(--space-12)}
   .cf-steps{position:static;transform:none;flex:1;justify-content:center;min-width:0}
   .cf-steps li.now .cf-l{display:none}
-  .cf-logo img{width:50px;height:40px}
-  .cf #calGrid .slot{font:var(--ts-body-default-bold);padding:0 4px}
+  .cf-logo img{width:40px;height:32px}
+  .cf #calGrid .slot{font:var(--ts-body-default-bold);padding:0 var(--space-4)}
 }
 @media (max-width:379px){.cf #calGrid .slot{font:var(--ts-body-s-bold)}}
 @media (max-width:639px){.cf #calGrid .slot{font:var(--ts-body-s-bold)}}
 
 /* ================= step 2 · Details (checkout.html for courts; Figma 142:9278) ================= */
-.cf-ck #page{max-width:none;margin:0;padding:48px 96px 80px;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"head head" "main side";gap:32px 56px}
+.cf-ck #page{max-width:none;margin:0;padding:var(--space-48) var(--space-96) var(--space-80);grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"main side";gap:var(--space-32) var(--space-56)}   /* no head row: Back moved into the header, so the cards start at the same height as step 1 */
 .cf-ck #ckCrumbs{display:none !important}
-.cf-ck .ck-h{display:flex;align-items:center;gap:16px;margin:0;font:var(--ts-title-screen);letter-spacing:-.15px;text-transform:var(--type-case-title)}
-.cf-ck .ck-main{display:grid;gap:40px}
+.cf-ck .ck-h{display:flex;align-items:center;gap:var(--space-16);margin:0;font:var(--ts-title-screen);letter-spacing:-.15px;text-transform:var(--type-case-title)}
+.cf-ck .ck-main{display:grid;gap:var(--space-40)}
 /* the Booking for card */
 .cf-ck .ck-main .ck-who{margin:0;padding:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary)}
-.cf-ck .ck-who > .step-head{display:flex;align-items:center;justify-content:space-between;height:56px;margin:0;padding:16px 24px;border-bottom:1px solid var(--color-border-primary)}
+.cf-ck .ck-who > .step-head{display:flex;align-items:center;justify-content:space-between;height:56px;margin:0;padding:var(--space-16) var(--space-24);border-bottom:1px solid var(--color-border-primary)}
 .cf-ck .ck-who > .step-head h2{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;text-transform:var(--type-case-title)}
-.cf-ck .ck-who-body{padding:16px 24px 24px}
-.cf-ck .who{grid-template-columns:minmax(0,1fr);gap:8px}
-.cf-ck .who-opt{min-height:84px;gap:16px;padding:16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);box-shadow:none}
+.cf-ck .ck-who-body{padding:var(--space-16) var(--space-24) var(--space-24)}
+.cf-ck .who{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+.cf-ck .who-opt{min-height:84px;gap:var(--space-16);padding:var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);box-shadow:none}
 .cf-ck .who-opt:hover{border-color:var(--color-content-primary)}
-.cf-ck .who-opt:has(input:checked){padding:15px;border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle);box-shadow:none}
+.cf-ck .who-opt:has(input:checked){padding:var(--space-16);border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle);box-shadow:none}
 .cf-ck .who-opt.off{opacity:.55}
 .cf-ck .who-mark{width:20px;height:20px;border:0;background:url(flow/radio-off.svg) center/20px 20px no-repeat}
 .cf-ck .who-mark svg{display:none}
 .cf-ck .who-opt:has(input:checked) .who-mark{background:url(flow/radio-on.svg) center/20px 20px no-repeat}
 .cf-ck .who-opt strong{font:var(--ts-body-l-bold);text-transform:none}
-.cf-ck .who-opt small{margin-top:4px;font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-secondary)}
-.cf-ck .ck-who .guest .panel{margin-top:8px}
-.cf-ck .lady-note{margin:12px 0 0}
+.cf-ck .who-opt small{margin-top:var(--space-4);font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-secondary)}
+.cf-ck .ck-who .guest .panel{margin-top:var(--space-8)}
+.cf-ck .lady-note{margin:var(--space-12) 0 0}
 /* agree & pay */
-.cf-ck .confirm{display:grid;gap:16px;margin:0}
+.cf-ck .confirm{display:grid;gap:var(--space-16);margin:0}
 .cf-ck .agree{margin:0}
 .cf-ck .terms{letter-spacing:.13px}
-.cf-ck #payBtn{display:inline-flex;align-items:center;justify-self:start;gap:8px;height:56px;padding:0 24px;font:var(--ts-body-l-bold)}
-.cf-ck #payBtn .cf-arr{display:block;width:14.9142px;height:14.4951px;margin:0 2.6px 0 3.1px}
+.cf-ck #payBtn{display:inline-flex;align-items:center;justify-self:start;gap:var(--space-8);height:56px;padding:0 var(--space-24);font:var(--ts-body-l-bold)}
+.cf-ck #payBtn .cf-arr{display:block;width:14.9142px;height:14.4951px;margin:0 var(--space-2) 0 var(--space-4)}
 /* the summary card */
 .cf-ck .pay{position:sticky;top:24px;max-height:none}
 .cf-ck .pay .ck-card{border:1px solid var(--color-border-primary);background:var(--color-bg-primary);box-shadow:none}
 .cf-ck .pay .ck-photo{height:224px;aspect-ratio:auto}
 .cf-ck .pay .ck-photo img{width:100%;height:100%;object-fit:cover}
-.cf-ck .pay .ck-photo > div{left:16px;right:16px;bottom:16px;gap:4px}
+.cf-ck .pay .ck-photo > div{left:16px;right:16px;bottom:16px;gap:var(--space-4)}
 .cf-ck .pay .ck-photo .eb{font:var(--ts-caption-1);letter-spacing:.12px;text-transform:none;color:var(--color-content-on-accent)}
 .cf-ck .pay .ck-photo strong{font:var(--ts-title-section);letter-spacing:-.11px;text-transform:var(--type-case-title);color:var(--color-content-on-accent)}
 .cf-ck .pay .ck-photo small,.cf-ck:not(.cf-prog) .pay .ck-photo .ck-when{display:none !important}
-.cf-prog .pay .ck-photo .ck-when{margin-top:4px;font:var(--ts-body-s-bold);color:var(--color-content-on-accent)}
+.cf-prog .pay .ck-photo .ck-when{margin-top:var(--space-4);font:var(--ts-body-s-bold);color:var(--color-content-on-accent)}
 .cf-ck #revTitle{display:none}
-.cf-ck .pay .ck-card .days{padding:8px 24px;overflow:visible;max-height:none}
-.cf-ck .pay .ck-card .days > li{display:grid;gap:8px;padding:16px 0;margin:0;border:0}
+.cf-ck .pay .ck-card .days{padding:var(--space-8) var(--space-24);overflow:visible;max-height:none}
+.cf-ck .pay .ck-card .days > li{display:grid;gap:var(--space-8);padding:var(--space-16) 0;margin:0;border:0}
 .cf-ck .pay .ck-card .days > li + li{margin:0;border-top:1px solid var(--color-border-primary)}
 .cf-ck .pay .ck-card .days > li > b{font:var(--ts-body-l-bold);color:var(--color-content-primary)}
-.cf-ck .pay .ck-card .days ul{display:grid;gap:8px;margin:0}
-.cf-ck .pay .ck-card .days ul li{display:flex;align-items:center;gap:16px;min-height:0}
+.cf-ck .pay .ck-card .days ul{display:grid;gap:var(--space-8);margin:0}
+.cf-ck .pay .ck-card .days ul li{display:flex;align-items:center;gap:var(--space-16);min-height:0}
 .cf-ck .pay .ck-card .days ul li > span:first-child{flex:1;min-width:0;font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-secondary)}
 .cf-ck .pay .ck-card .days .slot-p{font:var(--ts-body-default-bold);letter-spacing:.1875px;color:var(--color-content-primary)}
 .cf-ck .pay .ck-card .days .slot-p .sfa-money{font:inherit}
 .cf-ck .pay .ck-card .days .rm-slot{display:grid;place-items:center;width:16px;height:16px;margin:0;padding:0;color:inherit}
 .cf-ck .pay .ck-card .days .rm-slot img{width:10.8284px;height:10.8284px}
-.cf-ck .pay .ck-card .ck-sum{padding:16px 24px 24px;border:0}
-.cf-ck .pay .ck-card .total{display:flex;align-items:center;justify-content:space-between;margin:0;padding:16px 0;border-top:1px solid var(--color-border-primary)}
+.cf-ck .pay .ck-card .ck-sum{padding:var(--space-16) var(--space-24) var(--space-24);border:0}
+.cf-ck .pay .ck-card .total{display:flex;align-items:center;justify-content:space-between;margin:0;padding:var(--space-16) 0;border-top:1px solid var(--color-border-primary)}
 .cf-ck .pay .ck-card .total small{font:var(--ts-body-l-bold);text-transform:none;color:var(--color-content-primary)}
 .cf-ck .pay .ck-card .total strong{font:var(--ts-display-xs);letter-spacing:-.5px}
 .cf-ck .pay .ck-card .total strong .sfa-money{font:inherit}
-.cf-ck #ckOffers .of{margin:0 0 16px}
+.cf-ck #ckOffers .of{margin:0 0 var(--space-16)}
 @media (max-width:1023px){
-  .cf-ck #page{padding:32px 24px 48px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main" "side";gap:24px}
+  .cf-ck #page{padding:var(--space-32) var(--space-24) var(--space-48);grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:var(--space-24)}
+  /* the booking summary sits above the terms and Pay (Ahmed, 2026-12-01): the form cards, then the summary, then Pay */
+  .cf-ck .ck-main{display:contents}
+  .cf-ck .ck-main > *,.cf-ck .pay{grid-area:auto}
+  .cf-ck .ck-main > .confirm{order:3}
+  .cf-ck .pay{order:2}
   .cf-ck .pay{position:static}
 }
 @media (max-width:639px){
-  .cf-ck #page{padding:24px 16px 40px}
+  .cf-ck #page{padding:var(--space-24) var(--space-16) var(--space-40)}
   .cf-ck .ck-h{font:var(--ts-title-section)}
-  .cf-ck .ck-who > .step-head{padding:14px 16px}
-  .cf-ck .ck-who-body{padding:16px}
+  .cf-ck .ck-who > .step-head{padding:var(--space-12) var(--space-16)}
+  .cf-ck .ck-who-body{padding:var(--space-16)}
   .cf-ck #payBtn{justify-self:stretch;justify-content:center}
-  .cf-ck .pay .ck-card .days{padding:8px 16px}
-  .cf-ck .pay .ck-card .ck-sum{padding:16px 16px 20px}
+  .cf-ck .pay .ck-card .days{padding:var(--space-8) var(--space-16)}
+  .cf-ck .pay .ck-card .ck-sum{padding:var(--space-16) var(--space-16) var(--space-20)}
 }
 /* Ladies hours step 1 (ladies-hours.html in the flow): sport chips on top, the day's times grouped by court */
-.cf .lf-sports{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.cf .lf-sports{display:flex;flex-wrap:nowrap;gap:var(--space-8);margin:0 0 var(--space-8);overflow-x:auto;scrollbar-width:none}
 .cf .lf-sports .chip{flex:none}
-.cf .lf-court{display:grid;gap:8px}
-.cf .lf-court + .lf-court{padding-top:12px;border-top:1px solid var(--color-border-primary)}
+.cf .lf-court{display:grid;gap:var(--space-8)}
+.cf .lf-court + .lf-court{padding-top:var(--space-12);border-top:1px solid var(--color-border-primary)}
 .cf .lf-court-h{margin:0;font:var(--ts-body-default-bold);color:var(--color-content-primary)}
 .cf .lf-court-h small{font:var(--ts-body-s);color:var(--color-content-secondary)}
-.cf .lf-note{margin:0;padding:8px 12px;background:var(--color-bg-primary);border-inline-start:3px solid var(--color-brand);font:var(--ts-body-s)}
+.cf .lf-note{margin:0;padding:var(--space-8) var(--space-12);background:var(--color-bg-primary);border-inline-start:3px solid var(--color-brand);font:var(--ts-body-s)}
 .cf .cf-page .bar{z-index:30}
 @media (min-width:1024px){.cf .cf-page .bar{display:none !important}}
 .cf:not(.cf-ck) main#page{display:none !important}
 .cf #calGrid .slots{padding:0;margin:0;grid-template-columns:none}
 /* training programs: plans on top of the step-1 card; on Details the participants and Training Kit cards */
-.cf #cfPlans .pj-plans{margin:0 0 8px;grid-template-columns:minmax(0,1fr)}   /* one under the other (Ahmed, 2026-11-18: "make them vertical") */
+.cf #cfPlans .pj-plans{margin:0 0 var(--space-8);grid-template-columns:minmax(0,1fr)}   /* one under the other (Ahmed, 2026-11-18: "make them vertical") */
 .cf-each{font:var(--ts-caption-1);color:var(--color-content-secondary)}
 .cf-total span .cf-each{display:block}
-.cf-ck #progMain{display:grid;gap:40px;margin:0}
+.cf-ck #progMain{display:grid;gap:var(--space-40);margin:0}
 .cf-ck #progMain[hidden]{display:none}
 .cf-ck #progMain > .ck-card{margin:0;background:var(--color-bg-primary);border:1px solid var(--color-border-primary);box-shadow:none}
-.cf-ck #progMain > .ck-card > .step-head{display:flex;align-items:center;justify-content:space-between;height:56px;margin:0;padding:16px 24px;border-bottom:1px solid var(--color-border-primary)}
+.cf-ck #progMain > .ck-card > .step-head{display:flex;align-items:center;justify-content:space-between;height:56px;margin:0;padding:var(--space-16) var(--space-24);border-bottom:1px solid var(--color-border-primary)}
 .cf-ck #progMain > .ck-card > .step-head h2{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;text-transform:var(--type-case-title)}
-@media (max-width:639px){.cf-ck #progMain > .ck-card > .step-head{padding:14px 16px}}
+@media (max-width:639px){.cf-ck #progMain > .ck-card > .step-head{padding:var(--space-12) var(--space-16)}}
 .cf #footer,.cf footer.ft{display:none !important}
 /* tablets and small laptops: the 4-step program header can't sit centred over the logo, so the steps sit between the
    logo and close; only the current step is named below 1280px (Ahmed, 2026-11-18: "fix in responsive") */
 @media (max-width:1279px){
-  .cf-hd{gap:24px}
+  .cf-hd{gap:var(--space-24)}
   .cf-steps{position:static;transform:none;flex:1;justify-content:center;min-width:0}
 }
 @media (min-width:640px) and (max-width:1279px){
@@ -252,36 +259,36 @@ html[dir=rtl] .cf-flip{transform:scaleX(-1)}
 }
 
 /* offers in the step they count: times under the summary card (Date & time), participants / players inside their card */
-.cf-side{flex:none;width:400px;display:grid;gap:16px;align-content:start}
+.cf-side{flex:none;width:400px;display:grid;gap:var(--space-16);align-content:start}
 .cf-side > .cf-sum{width:auto}
 .cf-of:empty{display:none}
 .cf-of .of,.ck-of .of{margin:0}
-.ck-of{margin-top:16px}
+.ck-of{margin-top:var(--space-16)}
 @media (max-width:1023px){.cf-side{width:auto}}
 
 /* ---------- Program booking step 1 (Figma 145:9511, Ahmed 2026-11-19): "Select start date & time" + "Select Subscription"
    stacked in the main column. Start days as "Count day" buttons (112 wide; picked = the plan-card style), the chosen day's
    times in a grey panel ("Time slot", 184 × 52; picked = plan-card style; full = struck through on grey). ---------- */
-.cf-stack{flex:1;min-width:0;display:grid;gap:24px}
+.cf-stack{flex:1;min-width:0;display:grid;gap:var(--space-24)}
 .cf-stack > .cf-card{flex:none}
-.cf-pdays{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cf-pdays{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none}
 .cf-pdays::-webkit-scrollbar{display:none}
-.cf-pday{flex:none;display:grid;justify-items:start;gap:2px;width:112px;padding:12px 16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);text-align:start;cursor:pointer}
+.cf-pday{flex:none;display:grid;justify-items:start;gap:var(--space-2);width:112px;padding:var(--space-12) var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);text-align:start;cursor:pointer}
 .cf-pday small{font:var(--ts-caption-1);letter-spacing:.12px;color:var(--color-content-secondary);white-space:nowrap}
 .cf-pday b{font:var(--ts-body-l-bold);white-space:nowrap}
 .cf-pday:hover:not(:disabled){border-color:var(--color-content-primary)}
-.cf-pday[aria-pressed=true]{padding:11px 15px;border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
+.cf-pday[aria-pressed=true]{padding:var(--space-12) var(--space-16);border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
 .cf-pday:disabled{cursor:not-allowed;background:var(--color-bg-tertiary);color:var(--color-content-disabled)}
 .cf-pday:disabled small{color:inherit}
-.cf-ptimes{padding:16px;border:1px solid var(--color-border-secondary);background:var(--color-bg-secondary)}
-.cf-pslots{display:flex;flex-wrap:wrap;gap:8px}
-.cf-pslot{display:flex;align-items:center;justify-content:center;width:184px;height:52px;padding:0 8px;border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-l-bold);white-space:nowrap;cursor:pointer}
+.cf-ptimes{padding:var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-secondary)}
+.cf-pslots{display:flex;flex-wrap:wrap;gap:var(--space-8)}
+.cf-pslot{display:flex;align-items:center;justify-content:center;width:184px;height:52px;padding:0 var(--space-8);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-l-bold);white-space:nowrap;cursor:pointer}
 .cf-pslot:hover:not(:disabled){border-color:var(--color-content-primary)}
 .cf-pslot[aria-pressed=true]{border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
 .cf-pslot:disabled{cursor:not-allowed;color:var(--color-content-disabled);background:var(--color-bg-tertiary);text-decoration:line-through}
 @media (max-width:639px){.cf-pslot{width:calc(50% - 4px);font:var(--ts-body-default-bold)}.cf-pday{width:auto;min-width:96px}}
 /* Ladies hours: the second row under "Other sports" (volleyball, netball, GFX, table tennis), set off by an accent rule */
-.lf-sub{margin-top:8px;padding-inline-start:12px;border-inline-start:2px solid var(--color-border-accent)}
+.lf-sub{margin-top:var(--space-8);padding-inline-start:var(--space-12);border-inline-start:2px solid var(--color-border-accent)}
 
 /* ---- tablets and phones (Ahmed, 2026-11-19: "remove this section in responsive, keep the bar and make it clickable to show
    the summary"): the summary card leaves the page; tapping the bottom bar's total opens it as a sheet above the bar,
@@ -290,7 +297,7 @@ html[dir=rtl] .cf-flip{transform:scaleX(-1)}
   html.fl-on .cf-sum{display:none}
   html.fl-on.cf-sheet .cf-sum{display:block;position:fixed;left:0;right:0;bottom:var(--cf-bar,88px);z-index:29;width:auto;max-height:calc(100svh - var(--cf-bar,88px) - 24px);overflow:auto;margin:0;border:0;border-top:1px solid var(--color-border-primary);box-shadow:0 -18px 40px -16px rgba(0,0,0,.3);animation:cfSheet .35s cubic-bezier(.22,1,.36,1)}
   html.cf-sheet .cf-sum .cf-photo{display:none}
-  [data-cf-sheet]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;cursor:pointer}
+  [data-cf-sheet]{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--space-12);cursor:pointer}
   [data-cf-sheet] > *{grid-column:1}
   [data-cf-sheet]::after{content:"";grid-column:2;grid-row:1 / span 3;width:8px;height:14px;background:currentColor;-webkit-mask:url(flow/chevron-left.svg) center/contain no-repeat;mask:url(flow/chevron-left.svg) center/contain no-repeat;rotate:90deg;transition:rotate .25s}
   html.cf-sheet [data-cf-sheet]::after{rotate:-90deg}
@@ -300,3 +307,142 @@ html[dir=rtl] .cf-flip{transform:scaleX(-1)}
 }
 @keyframes cfSheet{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){html.cf-sheet .cf-sum{animation:none}}
+
+/* Webook-style back and stepper on phones (Ahmed, 2026-12-01): the header's first row holds the logo (step 1) or the round
+   back button with the step name (step 2 on) and close; under it the steps become a thin progress line, one segment per
+   step, filled for the steps done and the current one. Numbers, labels and connector lines are hidden. */
+@media (max-width:639px){
+  .cf-hd{flex-wrap:wrap;height:auto;min-height:72px;padding:var(--space-12) var(--space-16) var(--space-12);row-gap:var(--space-12);column-gap:var(--space-12)}
+  .cf-hd .cf-start{flex:1 1 0;min-width:0;order:1}
+  .cf-hd .cf-logo{order:1}
+  .cf-hd .cf-x{order:2;margin-inline-start:auto}
+  .cf-hd .cf-steps{order:3;position:static;transform:none;flex:1 1 100%;display:flex;gap:var(--space-4);justify-content:stretch}
+  .cf-hd .cf-steps li{flex:1 1 0;display:block;height:3px;background:var(--color-border-primary)}
+  .cf-hd .cf-steps li.done,.cf-hd .cf-steps li.now{background:var(--color-brand)}
+  .cf-hd .cf-steps .cf-n,.cf-hd .cf-steps .cf-l,.cf-hd .cf-steps .cf-line{display:none!important}
+  .cf-hd-t{overflow:hidden;text-overflow:ellipsis}
+}
+
+/* ---- booking steps, one look (Ahmed, 2026-12-02: Figma 208:49447, program step 1; "apply the changes in step 1 for all other steps") ---- */
+/* sections sit straight on the grey page: a bold title, then the choices; no white card around them, no legend */
+html.cf .cf-stack{gap:var(--space-32)}
+.cf-sec{display:grid;gap:var(--space-16);min-width:0}
+.cf-sec-h{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;color:var(--color-content-primary);text-transform:var(--type-case-title)}
+.cf-sec-b{display:grid;gap:var(--space-16);min-width:0}
+/* start days: white tiles, weekday over the date, centred */
+html.cf .cf-pday{width:auto;justify-items:center;gap:0;padding:var(--space-16) var(--space-24);border:0;border-radius:var(--radius-8);background:var(--color-bg-primary);text-align:center}
+html.cf .cf-pday small{font:var(--ts-caption-1-bold);color:var(--color-content-primary)}
+html.cf .cf-pday b{font:var(--ts-body-l-bold)}
+html.cf .cf-pday:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--color-content-primary)}
+html.cf .cf-pday[aria-pressed=true]{padding:calc(var(--space-16) - 2px) calc(var(--space-24) - 2px);border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle)}
+/* times: no grey panel around them */
+html.cf .cf-ptimes{padding:0;border:0;background:none}
+html.cf .cf-pslot{border-radius:var(--radius-8)}
+html.cf .cf-pslot:disabled{border-color:var(--color-border-primary)}
+/* plans (Plan card 12:168): white cards, no radio dot, the saving tag + struck price + price on the right */
+html.cf #cfPlans .pj-plans{gap:var(--space-8);margin:0}
+html.cf .pj-plan{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2) var(--space-12);padding:var(--space-20);border:0;border-radius:var(--radius-8);background:var(--color-bg-primary)}
+html.cf .pj-plan:hover{box-shadow:inset 0 0 0 1px var(--color-content-primary)}
+html.cf .pj-plan[aria-checked=true]{padding:calc(var(--space-20) - 2px);border:2px solid var(--color-border-accent);background:var(--color-bg-accent-subtle);box-shadow:none}
+html.cf .pj-dot{display:none}
+html.cf .pj-plan small{grid-column:1/-1}
+html.cf .pj-plan .pj-pr{grid-column:2;align-items:center;gap:var(--space-12)}
+html.cf .pj-plan .pj-pr .pj-tag{height:auto;padding:var(--space-4) var(--space-8)}
+/* summary card + Continue under it */
+html.cf .cf-sum{border-radius:var(--radius-8);overflow:hidden}
+html.cf .cf-ph-d{font:var(--ts-body-s)}
+html.cf .cf-sum-h{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;color:var(--color-content-primary)}
+html.cf .cf-sum-l{margin:0;font:var(--ts-body-default);color:var(--color-content-secondary)}
+html.cf .cf-side > .cf-go{padding:0}
+html.cf .cf-btn{border-radius:var(--radius-8)}
+html.cf .cf-btn:disabled{background:var(--color-bg-tertiary);color:var(--color-content-disabled);cursor:not-allowed}
+@media (max-width:1023px){html.cf .cf-side > .cf-go{display:none}}
+
+/* every step card becomes a section on the grey page: the title in bold, then the content; no white box, no legend */
+html.cf .cf-card{background:none;border:0;border-radius:0}
+html.cf .cf-card-h{height:auto;min-height:0;padding:0 0 var(--space-16);border:0}
+html.cf .cf-legend{display:none}
+html.cf .cf-body{padding:0}
+/* the month calendar on grey: white rounded day tiles, the open day's times on the page (no grey panel) */
+html.cf #calGrid .day{background:var(--color-bg-primary)}
+html.cf #calGrid .day.picked{background:var(--color-bg-accent-subtle)}
+html.cf #calGrid .day:disabled{background:none}
+html.cf #calGrid .cal-times{padding:var(--space-8) 0;border:0;background:none}
+html.cf #calGrid .slot:disabled{background:var(--color-bg-tertiary)}
+html.cf .cf-arrows .arrow{border-color:var(--color-border-primary)}
+/* summary card (rounded) with Continue under it, and the offers below that */
+html.cf .cf-sum .cf-go{display:none}
+@media (min-width:1024px){html.cf .cf-side > .cf-go{display:block}}
+@media (max-width:1023px){html.cf .cf-side > .cf-go{display:none}}
+html.cf .cf-side > .cf-of .of{margin:0}
+
+/* ---- checkout in the same look ---- */
+/* sections on grey (Booking for, Participants, Players, Add-ons, Booking for a child…) */
+html.cf-ck .ck-main > .panel.ck-card,html.cf-ck #progMain .panel.ck-card,html.cf-ck .ck-main .step.panel{background:none;border:0;box-shadow:none;border-radius:0}
+html.cf-ck .ck-main .ck-card-head,html.cf-ck .ck-main .step-head{padding:0 0 var(--space-16);border:0;background:none}
+html.cf-ck .ck-main .ck-card-head h2,html.cf-ck .ck-main .step-head h2{font:var(--ts-title-body);letter-spacing:-.09px}
+html.cf-ck .ck-main .ck-who-body,html.cf-ck .ck-main .ck-card-body{padding:0}
+/* choices as white rounded cards, selected = 2px brand + tint (Plan card); no radio circle */
+html.cf-ck .who-opt{border:0;border-radius:var(--radius-8);background:var(--color-bg-primary)}
+html.cf-ck .who-opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--color-border-accent);background:var(--color-bg-accent-subtle)}
+html.cf-ck .who-opt .who-mark{display:none}
+html.cf-ck .ck-main .form.panel{border:0;border-radius:var(--radius-8);background:var(--color-bg-primary)}
+/* the summary card is rounded; on desktop the terms and Pay sit under it (moved there by checkout.html) */
+html.cf-ck .pay .ck-card{border-radius:var(--radius-8);overflow:hidden}
+html.cf-ck .pay > .confirm{margin-top:var(--space-16)}
+html.cf-ck .pay > .confirm .btn{width:100%;justify-content:center}
+html.cf-ck #payBtn{border-radius:var(--radius-8)}
+/* program checkout cards (they carry an id-level rule above) */
+html.cf-ck #progMain > .ck-card{background:none;border:0;border-radius:0}
+html.cf-ck #progMain > .ck-card > .step-head{height:auto;padding:0 0 var(--space-16);border:0}
+html.cf-ck #progMain > .ck-card .pk-body,html.cf-ck .ck-main .ck-card .gp-body,html.cf-ck .ck-main .ck-card .lt-body{padding-inline:0}
+/* rows you pick in checkout follow the Plan card: white, borderless, rounded; selected = 2px brand + tint */
+html.cf-ck .pp,html.cf-ck .gp-opt,html.cf-ck .pk-kit{border-color:transparent;border-radius:var(--radius-8);background:var(--color-bg-primary)}
+html.cf-ck .pp.no{background:var(--color-bg-tertiary)}
+html.cf-ck .pp[aria-checked=true],html.cf-ck .gp-opt[aria-checked=true],html.cf-ck .gp-opt[aria-pressed=true]{border-color:var(--color-border-accent);box-shadow:inset 0 0 0 1px var(--color-border-accent);background:var(--color-bg-accent-subtle)}
+html.cf-ck .pk-kit.on{border-color:var(--color-border-accent)}
+html.cf-ck .pp-addbtn,html.cf-ck .gp-add-b{border-radius:var(--radius-8)}
+/* the open-game checkout (its own step flow, html.fl-ck) in the same look */
+html.fl-ck .ck-main .step.panel{background:none;border:0;box-shadow:none;border-radius:0}
+html.fl-ck .ck-main .ck-card-head,html.fl-ck .ck-main .step-head{padding:0 0 var(--space-16);border:0;background:none}
+html.fl-ck .ck-main .ck-card-head h2,html.fl-ck .ck-main .step-head h2{font:var(--ts-title-body);letter-spacing:-.09px}
+html.fl-ck .ck-main .gp-body,html.fl-ck .ck-main .gp-hint,html.fl-ck .ck-main .ck-recap,html.fl-ck .ck-main .ck-pm{padding-inline:0}
+html.fl-ck .gp-opt,html.fl-ck .pp,html.fl-ck .who-opt{border-color:transparent;border-radius:var(--radius-8);background:var(--color-bg-primary)}
+html.fl-ck .gp-opt[aria-checked=true],html.fl-ck .gp-opt[aria-pressed=true],html.fl-ck .pp[aria-checked=true]{border-color:var(--color-border-accent);box-shadow:inset 0 0 0 1px var(--color-border-accent);background:var(--color-bg-accent-subtle)}
+html.fl-ck .pay .ck-card{border-radius:var(--radius-8);overflow:hidden}
+.ck-of.ck-of-top{margin:0 0 var(--space-16)}   /* offers first in Participants (Ahmed, 2026-12-02) */
+.cf-pb{padding:0 var(--space-16) var(--space-16)}
+.cf-pb:empty{display:none}
+
+/* ---- court step 1 (Ahmed, 2026-12-02: Figma 208:50151): the bold title on grey, the calendar in a white box with grey
+   day tiles, the open day's times in a grey panel three to a row, the key under the month ---- */
+html.cf .cf-card > .cf-body{gap:var(--space-16);padding:var(--space-16) var(--space-24) var(--space-24);background:var(--color-bg-primary);border-radius:var(--radius-8)}
+html.cf .cf-card > .cf-card-h{padding:0 0 var(--space-24)}
+html.cf .cf-month{padding-bottom:0}
+html.cf .cf-month #calMonth{font:var(--ts-body-default-bold)}
+html.cf .cf-arrows .arrow{border-color:var(--color-border-secondary)}
+html.cf #calGrid .cal-dow{color:var(--color-content-secondary)}
+html.cf #calGrid .day{height:48px;background:var(--color-bg-secondary)}
+html.cf #calGrid .day.picked{background:var(--color-bg-accent-subtle)}
+html.cf #calGrid .day:disabled{background:none}
+html.cf #calGrid .cal-times{gap:var(--space-12);padding:var(--space-16);border:1px solid var(--color-border-primary);background:var(--color-bg-secondary);border-radius:var(--radius-8)}
+html.cf #calGrid .slot{width:calc((100% - 2 * var(--space-8)) / 3);max-width:none}
+html.cf #calGrid .slot:disabled{background:var(--color-bg-secondary);border-color:var(--color-border-primary)}
+html.cf .cf-key{padding-top:0}
+@media (max-width:639px){
+  html.cf .cf-card > .cf-body{padding:var(--space-16)}
+  html.cf #calGrid .slot{width:calc((100% - var(--space-8)) / 2)}
+  html.cf #calGrid .cal-times{padding:var(--space-12)}
+}
+/* the summary card: "Booking summary" over the picked times */
+.cf-sum-h{margin:0;font:var(--ts-title-body);letter-spacing:-.09px;color:var(--color-content-primary)}
+
+/* price breakdown sits with the Total, under the divider (Ahmed, 2026-12-02: "price breakdown above the total") */
+html.cf .cf-totals{border-top:1px solid var(--color-border-primary)}
+html.cf .cf-totals .cf-pb{padding:var(--space-16) var(--space-16) 0}
+html.cf .cf-totals .cf-total{border-top:0}
+html.cf .cf-totals .cf-pb:not(:empty) + .cf-total{padding-top:var(--space-12)}
+html.cf .cf-ck .pay .ck-card .ck-totals,html.cf-ck .pay .ck-card .ck-totals,.fl-ck .pay .ck-card .ck-totals{border-top:1px solid var(--color-border-primary)}
+html.cf-ck .pay .ck-card .ck-totals #ckBreak:not(:empty),.fl-ck .pay .ck-card .ck-totals #ckBreak:not(:empty){padding-top:var(--space-16)}
+html.cf-ck .pay .ck-card .ck-totals .total,.fl-ck .pay .ck-card .ck-totals .total{border-top:0}
+#ckBreak .pb{margin:0}

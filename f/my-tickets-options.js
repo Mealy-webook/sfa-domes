@@ -632,7 +632,7 @@
   //  7 the ref in the header, copyable   8 payment as a receipt   9 help at the end   10 tabs for dense pages on phones
   // profile.html?bv=rail | tabs | order #tickets/<ref>. Same data and actions as the live page.
   // =====================================================================================================================
-  const HELP = { tel: '+966537448666', telTxt: '+966 53 744 8666', mail: 'Domes.info@sfa.sa' };
+  const HELP = { tel: '+966555129139', telTxt: '+966 55 512 9139', mail: 'Domes.info@sfa.sa' };
   const IC2 = {
     phone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
     doc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>',
@@ -736,7 +736,7 @@
     const refunds = m.people.filter(p => p.gone && p.refund).map(p => [t('{name} removed', { name: esc(p.name) }), '− ' + P.money(p.refund)]);
     if (m.cancelled && b.refund) refunds.push([t('Booking cancelled'), '− ' + P.money(b.refund - m.people.reduce((a, p) => a + (p.gone ? p.refund || 0 : 0), 0))]);
     return `<div class="bv-rc"><dl class="bv-rc-l">${L.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-      <dl class="bv-rc-t"><div><dt>${t('Total paid')}</dt><dd>${b.free || !b.amount ? t('Free of charge') : P.money(b.amount)}</dd></div>${refunds.map(([k, v]) => `<div class="ref"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <dl class="bv-rc-t"><div><dt>${t('Total paid')}</dt><dd>${b.free || !b.amount ? t('Free of charge') : P.money(b.amount)}</dd></div>${b.amount && !b.free && window.SFA_VAT ? `<div class="vat"><dt>${t('VAT (15%) included')}</dt><dd>${P.money(window.SFA_VAT(b.amount))}</dd></div>` : ''}${refunds.map(([k, v]) => `<div class="ref"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <dl class="bv-rc-m">${b.paidAt && !b.free ? `<div><dt>${t('Paid on')}</dt><dd>${P.date(new Date(b.paidAt), 'full')}</dd></div>` : ''}${b.tranRef ? `<div><dt>${t('Paid by')}</dt><dd>${t('Card')} · ${t(b.test ? 'Test ref' : 'PayTabs ref')} <bdi>${esc(b.tranRef)}</bdi></dd></div>` : ''}</dl>
       <a class="bv-rc-doc" href="result.html?cart=${encodeURIComponent(b.cartId)}">${IC2.doc}<span>${t('View confirmation')}</span>${CHEV}</a></div>`;
   }
