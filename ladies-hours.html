@@ -328,7 +328,7 @@ html body .head{border-bottom:0!important;padding-bottom:0!important}
     const SHOW_WEEK = true;
     root.innerHTML = `<section class="hero" aria-labelledby="h1"><div class="cap"><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">woman</span></span>${t('SFA Domes Dammam')}</p>
         <h1 id="h1">${t('Ladies hours')}</h1><p class="sub">${t('Courts 1 and 3 are kept for women and girls at set times every week. Pick a session and get a ticket for yourself and your friends.')}</p>
-        ${L.sample ? `<span class="sample">${t('Sample schedule and prices · the real ones are coming')}</span>` : ''}</div></section>
+</div></section>
       ${listing()}
       <!-- "Every week": hidden 2026-11-17, shown again 2026-12-02 (Ahmed: "Yes, show sessions"); SHOW_WEEK = false hides it -->
       ${SHOW_WEEK ? `<section class="sec" id="wkSec" aria-labelledby="wk"><div class="head"><h2 id="wk">${t('Every week')}</h2><span>${t('Courts 1 and 3')}</span></div>${week()}

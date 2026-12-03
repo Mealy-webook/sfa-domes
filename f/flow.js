@@ -68,7 +68,8 @@
       place(); mq.addEventListener('change', place);
     }
     // Ladies hours draws its page from script: give its hero a Book button
-    if (kindHere === 'ladies'){
+    // removed 2026-12-03 (Ahmed: "remove"): the sport cards below the hero lead to booking now
+    if (false && kindHere === 'ladies'){
       const add = () => { const cap = document.querySelector('.hero .cap'); if (cap && !cap.querySelector('.fl-cta')) cap.insertAdjacentHTML('beforeend', `<a class="btn fl-cta" href="${flowUrl()}"><span>${t('Book a court')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a>`); };
       new MutationObserver(add).observe(document.documentElement, { childList: true, subtree: true }); add();
     }
