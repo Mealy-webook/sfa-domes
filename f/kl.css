@@ -4,7 +4,7 @@
    (open today, slot length, address) on the left, a sticky "From" price card on the right. Section tabs stick under
    the bar and follow the scroll. Booking is a package card: court chips, a row of days, priced times, and the total
    with Book now at the card's foot. Then highlights, details, location and FAQ, all in the left column. */
-.kl{padding-top:calc(90px + var(--space-20));background:var(--color-bg-primary)}
+.kl{padding-top:calc(90px + var(--space-20));background:none} /* page grey shows through (2026-12-02) */
 .kl-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin:0 0 var(--space-16);font:var(--ts-body-s);color:var(--color-content-tertiary)}
 .kl-crumbs a{color:var(--color-content-primary);text-decoration:none}
 .kl-crumbs a:hover{color:var(--color-content-accent)}
@@ -191,3 +191,24 @@ html[dir=rtl] .kl-more-nav svg{transform:scaleX(-1)}
 .kl-mc-img{aspect-ratio:1/1}
 @media (max-width:1023px){.kl-more-row{grid-auto-columns:calc((100% - 2 * 16px) / 3)}}
 @media (max-width:639px){.kl-more-row{grid-auto-columns:calc((100% - 16px) / 2);margin-inline:0;padding-inline:0}}
+/* detail pages (2026-12-02): no badge row, no underline under titles, Share sits next to the title, the tab bar has
+   no background until it sticks while scrolling (f/site-nav.js adds .stuck) */
+.kl-badges{display:none}
+.kl-title{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-16)}
+.kl-title h1{min-width:0}
+.kl-title .share{width:44px;height:44px;margin-top:var(--space-4)}
+.kl-tabs{background:none;transition:top .45s var(--ease),background-color .2s}
+.kl-tabs.stuck{background:var(--color-bg-primary)}
+.step-head{border-bottom:0;padding-bottom:0}
+/* the page title in the section-title face (2026-12-02) */
+html body .kl-head h1{font:var(--ts-display-s)!important;text-transform:var(--type-case-display)!important;letter-spacing:normal}   /* = the section titles (ui.css .kl-h) */
+/* stuck tab bar = a full-width white bar with the price and the main CTA on the right (desktop; f/site-nav.js builds
+   .kl-buy from the side card and sets --kl-out = how far the page column runs past the tabs) */
+.kl-tabs.stuck{box-shadow:0 0 0 100vmax var(--color-bg-primary),0 1px 0 100vmax var(--color-border-primary);clip-path:inset(0 -100vmax -1px -100vmax)}
+.kl-buy{display:none}
+@media (min-width:1024px){
+  .kl-tabs.stuck .kl-buy{position:absolute;top:0;bottom:0;inset-inline-end:calc(-1 * var(--kl-out,0px));display:flex;align-items:center;gap:var(--space-16)}
+  .kl-buy-p{font:var(--ts-body-default);color:var(--color-content-secondary);white-space:nowrap}
+  .kl-buy-p b{font:var(--ts-body-l-bold);color:var(--color-content-primary)}
+  .kl-buy .cta{height:40px;min-height:0;padding:0 var(--space-16);font:var(--ts-body-default-bold)}
+}

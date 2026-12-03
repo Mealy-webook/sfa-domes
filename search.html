@@ -178,6 +178,10 @@ mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--color-brand)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="f/ui.css">
+<style id="bg-grey">/* page-level overrides: grey page, white borderless cards (2026-12-02) */
+/* cards: white, no border (2026-12-02) */
+html body section.top,html body article.tile{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+</style>
 </head>
 <body>
 <div data-site-nav></div>
@@ -190,6 +194,7 @@ mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--color-brand)}
 <script src="f/games-data.js"></script>
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
+<script src="f/bk-card.js"></script>
 <script src="f/auth.js"></script>
 <script>
 (() => {
@@ -284,27 +289,13 @@ mark{background:none;color:inherit;box-shadow:inset 0 -2px 0 var(--color-brand)}
   const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   let online = {};
-  const court = (e, i) => { const { k, c } = e, href = `court-details.html?sport=${encodeURIComponent(k)}&court=${e.i}`;
-    return `<article class="tile" style="--i:${i}"><div class="ph"><img src="${window.SFA_COURT_IMG(k, c)}" alt="" loading="lazy"><div class="tags">${c[3] ? `<span class="tag">${esc(t(c[3]))}</span>` : ''}</div></div>
-      <div class="bd"><p class="sp"><span aria-hidden="true">${icon(S[k])}</span>${esc(t(S[k].name))} · ${esc(t(c[1]))}</p><h3 class="nm"><a class="lnk" href="${href}" aria-label="${t('View court')}: ${esc(t(c[0]))}"></a>${esc(t(c[0]))}</h3>
-      <p class="pr"><b>${P.money(c[5] * SLOT / 60)}</b><small>${t('/ session')}</small></p></div></article>`; };
-  const program = (e, i) => { const p = e.p, sp = S[p.sport], img = p.img || window.SFA_COURT_IMG(p.sport, sp.courts[p.court || 0]);
-    return `<article class="pc" style="--i:${i}"><a class="kl-mc" href="program.html?p=${encodeURIComponent(e.id)}"><span class="kl-mc-img"><img src="${img}" alt="" loading="lazy" style="object-position:${p.focus || '50% 50%'}">${p.women ? `<span class="tags"><span class="tag w">${t('Women only')}</span></span>` : ''}</span>` +
-      `<span class="kl-mc-body"><small>${esc(t(sp.name))}</small><b>${esc(tx(p.name))}</b><span>${t('Ages {a}', { a: `⁦${p.ages}⁩` })} · ${esc(tx(p.level))}</span><em><span>${t('From')}</span> ${P.money(p.month)} <span>${t('/ month')}</span></em></span></a></article>`; };
-  const ladies = (e, i) => { const k = e.k, n = e.next;
-    return `<article class="tile" style="--i:${i}"><div class="ph"><img src="f/courts/${k}.jpg" alt="" loading="lazy"><div class="tags"><span class="tag w">${t('Ladies hours')}</span></div></div>
-      <div class="bd"><p class="sp"><span aria-hidden="true">${icon(S[k])}</span>${esc(t(S[k].name))}</p><h3 class="nm"><a class="lnk" href="ladies-hours.html?sport=${encodeURIComponent(k)}#book" aria-label="${t('Ladies hours')}: ${esc(t(S[k].name))}"></a>${esc(t(S[k].name))} · ${t('Ladies hours')}</h3>
-      <p class="meta">${n ? t('Next: {when}', { when: `${n.d === TODAY ? t('Today') : n.d === TOMORROW ? t('Tomorrow') : P.date(day(n.d), 'short')} · <bdi>${P.time(n.s)}</bdi>` }) : t('No sessions in the next 2 weeks')}</p>
-      <p class="pr"><b>${P.money(L.ticket)}</b><small>${t('/ ticket')}</small></p></div></article>`; };
-  const game = (e, i) => { const g = e.g, sp = S[g.sport], c = sp.courts[g.court], n = g.base + ((online[g.id] || {}).taken || 0), left = g.spots - n, href = `game.html?id=${encodeURIComponent(g.id)}`;
-    const when = g.date === TODAY ? t('Today') : g.date === TOMORROW ? t('Tomorrow') : P.date(day(g.date), 'short');
-    return `<li class="gr" style="--i:${i}"><div class="gr-t"><b>${when}</b><small><bdi>${P.time(g.start)}</bdi> – <bdi>${P.time(g.start + SLOT)}</bdi></small></div>
-      <div class="gr-w"><strong><span aria-hidden="true">${icon(sp)}</span>${esc(t(sp.name))}</strong><span>${esc(t(c[0]))} · ${esc(t(g.format))}</span><span class="who-t${g.who === 'kids' ? ' kids' : ''}">${t(window.SFA_GAME_WHO[g.who].label)}</span></div>
-      <div class="gr-s${left <= 0 ? ' full' : ''}"><b>${left <= 0 ? t('Full') : left === 1 ? t('1 spot left') : t('{n} spots left', { n: left })}</b><small>${t('{a} of {b} players', { a: n, b: g.spots })}</small></div>
-      <div class="gr-a"><span class="p"><b>${P.money(g.price)}</b> <small>${t('/ player')}</small></span><a class="go" href="${href}">${t('View game')}</a></div>
-      <a class="lnk" href="${href}" tabindex="-1" aria-hidden="true"></a></li>`; };
+  // the bookable card everywhere (f/bk-card.js)
+  const court = (e, i) => window.SFA_BK.court(e.k, e.i, { i });
+  const program = (e, i) => window.SFA_BK.program(e.id, { i });
+  const ladies = (e, i) => { const n = e.next; return window.SFA_BK.ladies(e.k, { i, meta: n ? t('Next: {when}', { when: `${n.d === TODAY ? t('Today') : n.d === TOMORROW ? t('Tomorrow') : P.date(day(n.d), 'short')} · <bdi>${P.time(n.s)}</bdi>` }) : t('No sessions in the next 2 weeks') }); };
+  const game = (e, i) => window.SFA_BK.game(e.g, { i, online });
   const CARD = { court, program, game, ladies };
-  const many = (type, list) => type === 'game' ? `<ol class="games">${list.map(game).join('')}</ol>` : `<div class="grid">${list.map(CARD[type]).join('')}</div>`;
+  const many = (type, list) => `<div class="bk-grid">${list.map(CARD[type]).join('')}</div>`;
 
   // ---- suggestions when nothing is typed or nothing matches
   const POP = () => [...['football', 'padel', 'basketball', 'tennis', 'volleyball'].map(k => [t(S[k].name), icon(S[k])]),

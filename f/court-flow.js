@@ -47,7 +47,7 @@
             <ul class="cf-key"><li><i class="sw pk"></i>${t('Has times picked')}</li><li><i class="sw op"></i>${t('Open day')}</li></ul>
           </div>
         </section>
-        <div class="cf-side"><aside class="cf-sum" aria-label="${t('Booking summary')}" id="cfSum"></aside><div class="cf-go"><button type="button" class="cf-btn" id="cfGoSide" disabled>${t('Pick a time')}</button></div><div class="cf-of" id="cfOffers"></div></div>
+        <div class="cf-side"><div class="cf-of" id="cfOffers"></div><aside class="cf-sum" aria-label="${t('Booking summary')}" id="cfSum"></aside><div class="cf-go"><button type="button" class="cf-btn" id="cfGoSide" disabled>${t('Pick a time')}</button></div></div>
       </div>
     </main>`;
   }

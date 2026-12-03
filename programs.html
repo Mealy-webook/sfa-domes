@@ -111,6 +111,10 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
 .kl-mc-body .sar{width:.75em;height:.75em}
 </style>
 <link rel="stylesheet" href="f/ui.css">
+<style id="bg-grey">/* page-level overrides: grey page, white borderless cards (2026-12-02) */
+/* cards: white, no border (2026-12-02) */
+html body a.kl-mc{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+</style>
 </head>
 <body>
 <div data-site-nav></div>
@@ -122,6 +126,7 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
 <script src="f/programs-data.js"></script>
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
+<script src="f/bk-card.js"></script>
 <script src="f/auth.js"></script>
 <script>
 (() => {
@@ -159,23 +164,24 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
   function paint(keep){
     document.title = `${t('Training programs')} · SFA Domes`;
     const list = ids.filter(fits), age = x => x.dob ? window.SFA_AGE(x.dob, window.SFA_TODAY()) : null;
-    const opts = [`<option value="">${t('Anyone')}</option>`]
-      .concat(people().length ? [`<optgroup label="${t('Your account')}">${people().map(x => `<option value="${x.key}"${f.who === x.key ? ' selected' : ''}>${esc(x.you ? t('Myself') : x.first)}${age(x) != null ? ` · ${t('Age {n}', { n: age(x) })}` : ''}</option>`).join('')}</optgroup>`] : [])
-      .concat(`<optgroup label="${t('By age')}">${Array.from({ length: 12 }, (_, i) => i + 6).map(a => `<option value="age:${a}"${f.who === 'age:' + a ? ' selected' : ''}>${t('Age {n}', { n: a })}</option>`).join('')}<option value="adult"${f.who === 'adult' ? ' selected' : ''}>${t('Adults (18+)')}</option></optgroup>`);
+    // an age filter (Ahmed, 2026-12-02): every age from 6 to 17, then adults; a ?who=me / kid link from elsewhere still works
+    { const pp = f.who && !f.who.startsWith('age:') && f.who !== 'adult' ? person() : null, a = pp ? age(pp) : null; if (a != null) f.who = a >= 18 ? 'adult' : a >= 6 ? 'age:' + Math.min(a, 17) : ''; }
+    const opts = [`<option value="">${t('All ages')}</option>`]
+      .concat(Array.from({ length: 12 }, (_, i) => i + 6).map(a => `<option value="age:${a}"${f.who === 'age:' + a ? ' selected' : ''}>${t('Age {n}', { n: a })}</option>`))
+      .concat(`<option value="adult"${f.who === 'adult' ? ' selected' : ''}>${t('Adults (18+)')}</option>`);
     const x = person();
     const html = `<section class="hero" aria-labelledby="h1"><div class="cap"><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">exercise</span></span>${t('SFA Domes Dammam')}</p>
         <h1 id="h1">${t('Training programs')}</h1><p class="sub">${t('Coach-led programs for children, teens and women. Start on any training day, and try one session free before you subscribe.')}</p></div></section>
       <section class="list" aria-labelledby="lh"><h2 id="lh" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${t('Programs')}</h2>
         <div class="flt">
           <div class="chips" role="group" aria-label="${t('Sport')}"><button type="button" class="chip" data-sport="" aria-pressed="${!f.sport}">${t('All sports')}<small>${ids.length}</small></button>${sports.map(k => { const sp = window.SFA_SPORT_INFO(k); return `<button type="button" class="chip" data-sport="${k}" aria-pressed="${f.sport === k}"><span aria-hidden="true">${icon(sp)}</span>${esc(t(sp.name))}<small>${ids.filter(id => inSport(PR[id], k)).length}</small></button>`; }).join('')}</div>
-          <div class="row2"><div class="who"><label for="who">${t("Who's it for?")}</label><select id="who">${opts.join('')}</select>${CHEV}</div>
+          <div class="row2"><div class="who"><label for="who">${t('Age')}</label><select id="who">${opts.join('')}</select>${CHEV}</div>
             <button type="button" class="tog" role="checkbox" aria-checked="${f.women}" id="women"><span class="box" aria-hidden="true">${TICK}</span>${t('Women and girls only')}</button>
             <div class="count" aria-live="polite"><span>${list.length === 1 ? t('1 program') : t('{n} programs', { n: list.length })}</span>${f.sport || f.who || f.women ? `<button type="button" class="clear" data-clear>${t('Clear filters')}</button>` : ''}</div></div>
         </div>
         ${x && x.dob ? `<p class="forwho">${x.you ? t('Programs you can join, from their next start day.') : t('Programs {name} can join, from their next start day.', { name: esc(x.first) })}</p>` : ''}
         ${list.length ? `<div class="grid">${list.map((id, i) => { const p = PR[id], sp = S[p.sport], img = p.img || window.SFA_COURT_IMG(p.sport, sp.courts[p.court || 0]);
-          return `<article class="pc" style="--i:${keep ? 0 : i}"><a class="kl-mc" href="program.html?p=${encodeURIComponent(id)}"><span class="kl-mc-img"><img src="${img}" alt="" loading="lazy" style="object-position:${p.focus || '50% 50%'}"></span>` +
-            `<span class="kl-mc-body"><small>${esc(t(sp.name))}</small><b>${esc(tx(p.name))}</b><span>${t('Ages {a}', { a: `⁦${p.ages}⁩` })} · ${esc(tx(p.level))}</span><em><span>${t('From')}</span> ${P.money(p.month)} <span>${t('/ month')}</span></em></span></a></article>`; }).join('')}</div>`
+          return window.SFA_BK.program(id, { i: keep ? 0 : i, cls: 'pc' }); }).join('')}</div>`
           : `<div class="empty"><p>${x ? (x.you ? t('No programs fit you right now.') : t('No programs fit {name} right now.', { name: esc(x.first) })) : t('No programs match these filters.')}</p><button type="button" data-clear>${t('Clear filters')}</button></div>`}
       </section>`;
     root.innerHTML = html;

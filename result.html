@@ -39,6 +39,8 @@ body[data-state=paid] .cf-grid{display:block}
 .o-facts dd small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
 .o-refrow{grid-column:1/-1;grid-template-columns:40px max-content auto!important;justify-content:start}   /* the ref spans the row; Copy sits right after it */
 .o-refrow dd bdi{white-space:nowrap}
+.o-facts > div.o-has{grid-template-columns:40px minmax(0,1fr) auto}   /* Where + Get directions (2026-12-02) */
+.o-dir{text-decoration:none}.o-dir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .o-refrow dd bdi{font:var(--ts-body-l-bold)}
 .o-copy{display:inline-flex;align-items:center;gap:var(--space-4);height:40px;padding:0 var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 .o-copy:hover{border-color:var(--color-content-primary)}
@@ -92,6 +94,10 @@ body[data-view=own] .cf-grid{display:block}
 .f-note svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 </style>
 <link rel="stylesheet" href="f/ui.css">
+<style id="bg-grey">/* page-level overrides: grey page, white borderless cards (2026-12-02) */
+/* cards: white, no border (2026-12-02) */
+html body section.o-hero,html body div.st-box.bad,html body ul.o-list,html body ul.f-why{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+</style>
 </head>
 <body>
 <div data-site-nav></div>
@@ -125,7 +131,7 @@ window.RESULT_VIEW = {
     const facts = [
       [TAG, t('What'), m.prog ? esc(m.D.label) : esc(t(m.sport?.name || '')) + (m.game ? ` · ${t('Open game')}` : m.ladies ? ` · ${t('Ladies hours')}` : ''), m.prog ? t('{n} sessions', { n }) + (m.coach ? ` · ${esc(m.coach)}` : '') : m.game ? `${t(m.b.order.format)}${m.b.order.who ? ' · ' + t({ adults: 'Adults (18+)', kids: 'Kids 6–17' }[m.b.order.who]) : ''}` : n > 1 ? t('{n} sessions', { n }) : ''],
       [ICON.cal, t('When'), n === 1 ? m.date(s0) : m.when, n === 1 ? m.time(s0) : m.pattern],
-      [ICON.pin, t('Where'), m.place, m.prog ? '' : esc(t(m.court?.[0] || ''))],
+      [ICON.pin, t('Where'), m.place, m.prog ? '' : esc(t(m.court?.[0] || '')), `<a class="o-copy o-dir" href="${acts.dir}" target="_blank" rel="noopener" aria-label="${t('Get directions')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span>${t('Get directions')}</span></a>`],
       [USER, t(m.prog ? (many ? 'Participants' : 'Participant') : m.game && m.b.order.participants ? (many ? 'Players' : 'Player') : 'Booked for'), m.who, m.by ? t('Booked by {name}', { name: m.by }) : '']
     ];
     // what to book next: other kinds of booking (and, for a program, other programs)
@@ -143,7 +149,7 @@ window.RESULT_VIEW = {
             const when = dd <= 0 ? t('Today') : dd === 1 ? t('Tomorrow') : t('In {n} days', { n: dd });
             return `<div class="st-box"><span class="st-box-ic">${ICON.check}</span><div><b>${t(m.b.free ? (m.game ? (many ? 'Each player’s first open game is free.' : 'Your first open game is free.') : 'Your free trial is booked.') : 'Booked and paid')}</b><p><b>${when}</b> · ${m.date(s0, 'short')} · ${m.time(s0)}</p></div></div>`; })()}
           <p class="o-mail" id="oMail" hidden></p>
-          <dl class="o-facts">${facts.map(([ic, k, v, sub]) => `<div><span class="o-fic">${ic}</span><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`).join('')}
+          <dl class="o-facts">${facts.map(([ic, k, v, sub, x]) => `<div${x ? ' class="o-has"' : ''}><span class="o-fic">${ic}</span><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd>${x || ''}</div>`).join('')}
             <div class="o-refrow"><span class="o-fic">${HASH}</span><dt>${t('Booking ref')}</dt><dd><bdi id="oRef">${esc(m.b.cartId)}</bdi></dd>
               <button type="button" class="o-copy" id="oCopy" aria-label="${t('Copy booking ref')}">${COPY}<span>${t('Copy')}</span></button></div></dl></div></section>
       <ul class="o-list">
@@ -153,7 +159,7 @@ window.RESULT_VIEW = {
           <div class="o-pan" id="oDates" hidden><ol class="o-dates">${m.days.map(s => `<li><small>${t('Session {n}', { n: s.n })}${s.date === todayK ? ' · ' + t('Today') : ''}</small><b>${m.date(s, 'short')}</b><span>${m.time(s)}</span></li>`).join('')}</ol></div></li>` : ''}
         <li>${row('button', 'type="button" aria-expanded="false" aria-controls="oPay"', RCPT, t('Booking details'), m.b.free ? t('Free of charge') : t('Paid {amount}', { amount: m.money(m.b.amount) }))}
           <div class="o-pan" id="oPay" hidden>${m.rows}</div></li>
-        ${acts.more ? `<li>${row('a', `href="${acts.more.href}"`, PLUS, acts.more.label, t('Keep playing at SFA Domes'))}</li>` : ''}
+        ${acts.more && m.prog && m.b.order.plan === 'trial' ? `<li>${row('a', `href="${acts.more.href}"`, PLUS, acts.more.label, t('Keep playing at SFA Domes'))}</li>` : ''}
       </ul></div>
       <aside class="o-side"><h2>${t('More at SFA Domes')}</h2>${recs.slice(0, 3).map(([h, img, k, b, s]) => `<a class="o-rec" href="${h}"><img src="${img}" alt="" loading="lazy"><div><small>${k}</small><b>${esc(b)}</b><span>${s}</span></div></a>`).join('')}</aside></div>`;
   },

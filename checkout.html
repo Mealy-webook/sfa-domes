@@ -1389,5 +1389,49 @@ button.who-opt:disabled small{color:var(--danger)}
     if (d && c.parentElement !== pay) pay.appendChild(c); else if (!d && c.parentElement !== main) main.appendChild(c); };
   place(); addEventListener('resize', place); new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); })();
 </script>
+<style>
+/* review: the sessions in this order, folded (2026-12-02, same row as the confirmation page's "See your sessions") */
+.ck-rev{margin:0 0 var(--space-16);padding:0;background:var(--color-bg-primary);border:0;border-radius:var(--radius-8);overflow:hidden}
+.ck-rev-row{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:var(--space-16);align-items:center;padding:var(--space-16) var(--space-20);border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.ck-rev-ic{display:grid;place-items:center;width:48px;height:48px;background:var(--color-bg-secondary);border-radius:var(--radius-8)}
+.ck-rev-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.ck-rev-row b{display:block;font:var(--ts-body-l-bold)}
+.ck-rev-row small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ck-rev-go{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;margin:0 var(--space-4) var(--space-4);transition:rotate .2s}
+.ck-rev-row[aria-expanded=true] .ck-rev-go{rotate:-135deg;margin-bottom:0;margin-top:var(--space-4)}
+.ck-rev-pan{padding:0 var(--space-20) var(--space-20) calc(var(--space-20) + 48px + var(--space-16))}
+.ck-rev-pan ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--space-8)}
+.ck-rev-pan li{display:grid;gap:var(--space-2);padding:var(--space-12) var(--space-16);background:var(--color-bg-secondary);border-radius:var(--radius-8)}
+.ck-rev-pan li small{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ck-rev-pan li b{font:var(--ts-body-l-bold)}
+.ck-rev-pan li span{font:var(--ts-body-s)}
+@media (max-width:639px){.ck-rev-pan{padding-inline-start:var(--space-20)}.ck-rev-pan ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>
+(function () {
+  const P = window.SFA_PREFS, t = P.t, main = document.querySelector('.ck-main'), days = document.getElementById('days');
+  if (!main || !days) return;
+  const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const today = window.SFA_TODAY ? window.SFA_TODAY() : '';
+  let open = false;
+  function list(){
+    let o; try { o = JSON.parse(sessionStorage.getItem('sfaOrder') || 'null'); } catch (e) { o = null; }
+    if (!o) return [];
+    if (o.kind === 'program'){ const p = (window.SFA_PROGRAMS || {})[o.program]; if (!p || !o.plan || !o.start || o.time == null) return [];
+      return (window.SFA_PROGRAM_SESSIONS(p, o.start, o.plan) || []).map(date => ({ date, start: o.time, end: o.time + (p.minutes || 90) })); }
+    return [];   // programs only (Ahmed, 2026-12-02): court and ladies summaries already list every time
+  }
+  function paint(){
+    const L = list(); let box = document.getElementById('ckRev');
+    if (L.length < 2){ if (box) box.remove(); return; }
+    if (!box){ box = document.createElement('section'); box.id = 'ckRev'; box.className = 'ck-rev'; main.prepend(box); }
+    box.innerHTML = `<button type="button" class="ck-rev-row" aria-expanded="${open}" aria-controls="ckRevPan"><span class="ck-rev-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></span><span><b>${t('See your sessions')}</b><small>${t('{n} sessions', { n: L.length })}</small></span><span class="ck-rev-go" aria-hidden="true"></span></button>
+      <div class="ck-rev-pan" id="ckRevPan"${open ? '' : ' hidden'}><ol>${L.map((x, i) => `<li><small>${t('Session {n}', { n: i + 1 })}${x.date === today ? ' · ' + t('Today') : ''}</small><b>${P.date(toDate(x.date), 'short')}</b><span><bdi>${P.time(x.start)}</bdi> – <bdi>${P.time(x.end)}</bdi></span></li>`).join('')}</ol></div>`;
+    box.querySelector('.ck-rev-row').onclick = () => { open = !open; paint(); };
+  }
+  new MutationObserver(paint).observe(days, { childList: true, subtree: true });
+  paint();
+})();
+</script>
 </body>
 </html>

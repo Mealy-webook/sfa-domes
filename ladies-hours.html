@@ -129,6 +129,51 @@ body.has-picks main{padding-bottom:120px}
 <link rel="stylesheet" href="f/ui.css">
 <link rel="stylesheet" href="f/flow.css">
 <link rel="stylesheet" href="f/court-flow.css">
+<style id="bg-grey">/* the page is grey like the booking journey (2026-12-02): boxes that were grey on white turn white */
+.wd{background:var(--color-bg-primary)}
+/* section titles: no underline (2026-12-02) */
+html body .head{border-bottom:0!important;padding-bottom:0!important}
+</style>
+<style id="lh-list">
+/* ladies hours listing (2026-12-03, Ahmed: "the same listing of book court"): sport chips, then one card per ladies sport
+   in the Sports courts card style (courts.html); each card opens that sport's ladies page (court-details.html?…&ladies=1) */
+.lh-list{max-width:var(--max);margin:0 auto;padding:clamp(var(--space-40),7vh,72px) var(--g) 0}
+.lh-list .flt{display:grid;gap:var(--space-16);padding-bottom:var(--space-24);margin-bottom:var(--space-24)}
+.lh-list .lchips{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none;margin:-4px;padding:var(--space-4)}
+.lh-list .lchips::-webkit-scrollbar{display:none}
+.lh-list .lchip{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);cursor:pointer;border-radius:var(--radius-8)}
+.lh-list .lchip:hover{border-color:var(--color-content-primary)}
+.lh-list .lchip .msi{font-size:var(--fs-20)}
+.lh-list .lchip .mi{width:20px;height:20px}
+.lh-list .lchip small{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.lh-list .lchip[aria-pressed=true]{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
+.lh-list .lchip[aria-pressed=true] small{color:inherit;opacity:.7}
+.lh-list .row2{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8) var(--space-16)}
+.lh-list .row2 h2{margin:0}
+.lh-list .count{margin-inline-start:auto;font:var(--ts-body-default-bold);color:var(--color-content-tertiary)}
+.mi{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16)}
+.ltile{position:relative;display:grid;grid-template-rows:auto 1fr;background:var(--color-bg-primary);border-radius:var(--radius-8);overflow:hidden}
+.ltile .ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--color-bg-tertiary)}
+.ltile .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.ltile:hover .ph img{transform:scale(1.05)}
+.ltile .tags{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.ltile .tag{padding:var(--space-4) var(--space-8);background:var(--color-bg-primary);font:var(--ts-caption-1-bold);border-radius:var(--radius-8)}
+.ltile .tag.w{background:var(--color-programme-women);color:var(--neutral-0)}
+.ltile .bd{display:flex;flex-direction:column;gap:var(--space-8);padding:var(--space-16)}
+.ltile .sp{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.ltile .sp .msi{font-size:var(--fs-18);color:var(--color-content-accent)}
+.ltile .sp .mi{width:18px;height:18px;color:var(--color-content-accent)}
+.ltile .nm{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title)}
+.ltile .meta{margin:0 0 var(--space-8);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ltile .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-4) var(--space-8);margin-top:auto;padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
+.ltile .pr small{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.ltile .pr b{font:var(--ts-title-body)}
+.ltile .pr em{margin-inline-start:auto;font:var(--ts-caption-1-bold);font-style:normal;color:var(--color-content-accent)}
+.ltile .lnk{position:absolute;inset:0;z-index:1}
+@media (max-width:1023px){.lgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:639px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div data-site-nav></div>
@@ -141,6 +186,7 @@ body.has-picks main{padding-bottom:120px}
 <script src="f/programs-data.js"></script>
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
+<script src="f/bk-card.js"></script>
 <script src="f/court-flow.js"></script>
 <script src="f/auth.js"></script>
 <script>
@@ -219,7 +265,7 @@ body.has-picks main{padding-bottom:120px}
         return `<button type="button" class="day${dkey === k ? ' active' : ''}${dkey === k && st.start !== null ? ' picked' : ''}" data-day="${dkey}" aria-expanded="${dkey === k}"${open ? '' : ' disabled'} aria-label="${P.date(date, 'long')}">${date.getDate()}</button>`; }).join('');
       if (wk.some(date => date && dk(date) === k)){ const list = sessionsOf(k);
         html += `<div class="cal-times" role="region" aria-label="${t('Times for {date}', { date: P.date(toDate(k), 'long') })}"><div class="slots-head"><p class="slots-day">${P.date(toDate(k), 'long')}</p></div>
-          ${list.length ? `<div class="lf-court"><p class="lf-court-h">${t('Courts 1 and 3')} <small>· ${P.money(L.ticket)} ${t('/ ticket')}</small></p><div class="slots">${list.map(s => sessionBtn(k, s, false)).join('')}</div></div>` : ''}</div>`; }
+          ${list.length ? `<div class="lf-court"><div class="slots">${list.map(s => sessionBtn(k, s, false)).join('')}</div></div>` : ''}</div>`; }
     }
     return `${sportChips('lf-sports')}
       <div class="cf-month"><p id="calMonth">${P.date(v, 'month')}</p><div class="cf-arrows"><button type="button" class="arrow" data-cal="-1" aria-label="${t('Previous month')}"${v <= firstView ? ' disabled' : ''}>${I('f/flow/cal-prev.svg', 8.66176, 14.4951, 'cf-flip')}</button><button type="button" class="arrow" data-cal="1" aria-label="${t('Next month')}"${v >= lastView ? ' disabled' : ''}>${I('f/flow/cal-next.svg', 7.82843, 12.8284, 'cf-flip')}</button></div></div>
@@ -231,7 +277,7 @@ body.has-picks main{padding-bottom:120px}
     const sp = S[st.sport], c = sp.courts[L.courts[0]], I = window.SFA_CF.icon, s = st.start;
     return `<div class="cf-photo"><img src="${window.SFA_COURT_IMG(st.sport, c)}" alt=""><span class="cf-scrim" aria-hidden="true"></span>
         <div class="cf-ph-t"><small>${esc(t(sp.name))} · ${t('Ladies hours')}</small><b>${t('Courts 1 and 3')}</b></div></div>
-      <div class="cf-lines">${s !== null ? `<div class="cf-day"><p class="cf-date">${P.date(toDate(st.day), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p><div class="cf-row"><span class="cf-time">${range(s, s + SCH.SLOT)}</span><span class="cf-p">${leftText(leftOf(st.day, s))}</span><button type="button" class="cf-rm" data-rm="1" aria-label="${t('Remove {slot}', { slot: `${P.time(s)} – ${P.time(s + SCH.SLOT)}` })}">${I('f/flow/close-sm.svg', 10.8284, 10.8284)}</button></div></div>`
+      <div class="cf-lines"><p class="cf-sum-h">${t('Booking summary')}</p>${s !== null ? `<div class="cf-day"><p class="cf-date">${P.date(toDate(st.day), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</p><div class="cf-row"><span class="cf-time">${range(s, s + SCH.SLOT)}</span><span class="cf-p">${leftText(leftOf(st.day, s))}</span><button type="button" class="cf-rm" data-rm="1" aria-label="${t('Remove {slot}', { slot: `${P.time(s)} – ${P.time(s + SCH.SLOT)}` })}">${I('f/flow/close-sm.svg', 10.8284, 10.8284)}</button></div></div>`
           : `<p class="cf-empty">${t('Pick a day, then a session.')}</p>`}</div>
       <div class="cf-totals">${window.SFA_OFFER_UI ? `<div class="cf-pb">${window.SFA_OFFER_UI.breakdown({ total: L.ticket })}</div>` : ''}
       <div class="cf-total"><span>${t('Per ticket')}</span><strong>${P.money(L.ticket)}</strong></div></div>
@@ -252,6 +298,21 @@ body.has-picks main{padding-bottom:120px}
     b.querySelector('.bar-t').innerHTML = `<small>${esc(t(S[st.sport].name))} · ${P.date(toDate(st.day), 'short')} · ${P.time(st.start)} · ${leftText(leftOf(st.day, st.start))}</small><strong>${P.money(L.ticket)} <span class="bar-p">${t('/ ticket')}</span></strong>`;
     b.querySelector('#go').innerHTML = `${t('Continue')}${ARROW}`;
   }
+  // ---- the listing: All + one chip per ladies sport; a card per sport (Courts 1 and 3, the ticket price)
+  const lIcon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  let lKey = 'all';
+  const detailUrl = k => `court-details.html?sport=${encodeURIComponent(k)}&court=${L.courts[0]}&ladies=1`;
+  function lCards(){ const ks = lKey === 'all' ? SPORTS : [lKey];
+    return ks.map((k, j) => window.SFA_BK.ladies(k, { i: j })).join(''); }
+  function listing(){
+    return `<section class="lh-list" aria-labelledby="lhH"><div class="flt"><div class="lchips" id="lChips" role="group" aria-label="${t('Sport')}">${['all', ...SPORTS].map(k => { const sp = k === 'all' ? { name: 'All' } : S[k];
+        return `<button type="button" class="lchip" data-lsport="${k}" aria-pressed="${k === lKey}">${k === 'all' ? '' : `<span aria-hidden="true">${lIcon(sp)}</span>`}${esc(t(sp.name))}</button>`; }).join('')}</div>
+      <div class="row2"><h2 id="lhH">${t('Choose a sport')}</h2><span class="count" id="lCount">${t(SPORTS.length === 1 ? '1 sport' : '{n} sports', { n: lKey === 'all' ? SPORTS.length : 1 })}</span></div></div>
+      <div class="lgrid" id="lGrid">${lCards()}</div></section>`;
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lsport]'); if (!b) return; lKey = b.dataset.lsport;
+    document.querySelectorAll('[data-lsport]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lsport === lKey));
+    document.getElementById('lGrid').innerHTML = lCards(); const n = lKey === 'all' ? SPORTS.length : 1; document.getElementById('lCount').textContent = t(n === 1 ? '1 sport' : '{n} sports', { n }); });
   function paint(focus){
     document.title = `${t('Ladies hours')} · SFA Domes`;
     if (CF){
@@ -268,6 +329,7 @@ body.has-picks main{padding-bottom:120px}
     root.innerHTML = `<section class="hero" aria-labelledby="h1"><div class="cap"><p class="eyebrow"><span class="ico" aria-hidden="true"><span class="msi">woman</span></span>${t('SFA Domes Dammam')}</p>
         <h1 id="h1">${t('Ladies hours')}</h1><p class="sub">${t('Courts 1 and 3 are kept for women and girls at set times every week. Pick a session and get a ticket for yourself and your friends.')}</p>
         ${L.sample ? `<span class="sample">${t('Sample schedule and prices · the real ones are coming')}</span>` : ''}</div></section>
+      ${listing()}
       <!-- "Every week": hidden 2026-11-17, shown again 2026-12-02 (Ahmed: "Yes, show sessions"); SHOW_WEEK = false hides it -->
       ${SHOW_WEEK ? `<section class="sec" id="wkSec" aria-labelledby="wk"><div class="head"><h2 id="wk">${t('Every week')}</h2><span>${t('Courts 1 and 3')}</span></div>${week()}
         <p class="where">${t('All indoor multipurpose sports: {list}.', { list: window.SFA_LADIES_SPORTS().map(k => t(S[k].name)).join(P.lang === 'ar' ? '، ' : ', ') })}</p></section>` : ''}
@@ -275,7 +337,7 @@ body.has-picks main{padding-bottom:120px}
       <div class="bar" id="bar" hidden><div class="bar-in"><div class="bar-t"></div><button type="button" class="go" id="go"></button></div></div>`;
     bar(); if (focus) root.querySelector(focus)?.focus({ preventScroll: true });
   }
-  const repaint = focus => { document.getElementById('bookIn').innerHTML = booking(); if (CF) document.getElementById('cfSum').innerHTML = cfSum(); bar(); if (focus) root.querySelector(focus)?.focus({ preventScroll: true }); };
+  const repaint = focus => { document.getElementById('bookIn').innerHTML = booking(); if (CF){ document.getElementById('cfSum').innerHTML = cfSum(); const g = document.getElementById('cfGoSide'); if (g){ g.disabled = st.start === null; g.textContent = t(st.start !== null ? 'Continue' : 'Pick a session'); } } bar(); if (focus) root.querySelector(focus)?.focus({ preventScroll: true }); };
   root.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.sport){ const gs = window.SFA_SPORT_GROUPS[b.dataset.sport]; if (gs && topOf(st.sport) === b.dataset.sport) return;

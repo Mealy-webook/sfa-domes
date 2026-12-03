@@ -446,3 +446,15 @@ html.cf .cf-ck .pay .ck-card .ck-totals,html.cf-ck .pay .ck-card .ck-totals,.fl-
 html.cf-ck .pay .ck-card .ck-totals #ckBreak:not(:empty),.fl-ck .pay .ck-card .ck-totals #ckBreak:not(:empty){padding-top:var(--space-16)}
 html.cf-ck .pay .ck-card .ck-totals .total,.fl-ck .pay .ck-card .ck-totals .total{border-top:0}
 #ckBreak .pb{margin:0}
+/* selected = one stroke everywhere: a 2px brand border, no extra inset ring on top (2026-12-02, Ahmed: "unify the
+   stroke size for the selected items"). Day tiles keep their 2px inset ring (they have no border to colour). */
+html :is(.who-opt:has(input:checked), .who-opt[aria-checked=true], .kid-opt:has(input:checked), .pp[aria-checked=true],
+  .gp-opt[aria-checked=true], .gp-opt[aria-pressed=true], .gp-gst, .pk-kit.on, .pk-add[aria-pressed=true], .pk-chip[aria-checked=true],
+  .pk-person.on .pk-add, .pj-plan[aria-checked=true], .cf-pday[aria-pressed=true], .cf-pslot[aria-pressed=true], #calGrid .slot[aria-pressed=true]){
+  border:2px solid var(--color-border-accent)!important;box-shadow:none!important}
+html.cf #calGrid .day.picked{box-shadow:inset 0 0 0 2px var(--color-border-accent)}
+/* "Someone else" + the player's details read as one card: the picked option opens downwards into the form, same
+   2px brand stroke and tint, even padding (2026-12-02) */
+html.cf-ck .ck-who-body:has(#guest.on) .who-opt:has(input[value=other]:checked){border-bottom-width:0!important;border-radius:var(--radius-8) var(--radius-8) 0 0;padding-bottom:var(--space-8)}
+html.cf-ck .ck-who #guest .panel.form{margin-top:0;padding:var(--space-8) var(--space-16) var(--space-16);background:var(--color-bg-accent-subtle);border:2px solid var(--color-border-accent);border-top:0;border-radius:0 0 var(--radius-8) var(--radius-8)}
+html.cf-ck .ck-who #guest:not(.on) .panel.form{border-color:transparent}

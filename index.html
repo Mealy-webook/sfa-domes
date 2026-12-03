@@ -1,6 +1,12 @@
 <!doctype html><html data-mode="dark"><head>
 <script src="f/demo-seed.js"></script><script src="f/demo-api.js"></script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300..700,0,0&icon_names=arrow_forward,exercise,fitness_center,pickleball,sports_basketball,sports_handball,sports_rugby,sports_soccer,sports_tennis,sports_volleyball,stadium,woman&display=block">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--neutral-0);color:var(--black)}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:var(--neutral-0);color:var(--black)}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style id="bg-grey">/* page-level overrides: grey page, white borderless cards (2026-12-02) */
+/* cards: white, no border (2026-12-02) */
+html body li.pg-card,html body div.mq-tile,html body article.ws-card{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+/* section titles: no underline (2026-12-02) */
+html body .trust-head{border-bottom:0!important;padding-bottom:0!important}
+</style>
+</head><body>
 <title>SFA Domes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +22,7 @@
   --cyan:var(--color-programme-cyan);
   --youth:var(--color-programme-youth); --families:var(--color-programme-families); --women:var(--color-programme-women); --elders:var(--color-programme-elders); --pros:var(--color-programme-pros);
   /* SFA DS · Surfaces & content */
-  --surface-base:var(--color-bg-primary); --surface-l1:var(--color-bg-secondary); --surface-l2:var(--color-bg-tertiary);
+  --page-bg:var(--neutral-100); --surface-base:var(--color-bg-primary); --surface-l1:var(--color-bg-secondary); --surface-l2:var(--color-bg-tertiary);
   --content-primary:var(--color-content-primary); --content-secondary:var(--color-content-secondary); --content-tertiary:var(--color-content-tertiary);
   --border-primary:var(--neutral-200); --border-tertiary:var(--color-border-secondary);
   --overlay-50:var(--color-overlay); --overlay-10:var(--color-overlay-light);
@@ -417,9 +423,9 @@ html[lang=ar] .hero-cue-ring text{font-size:13px;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.fd [data-li]{opacity:1;transform:none}.fd-map .pulse{animation:none}}
 
 /* ---------- Orbit gallery: pinned scroll-spin ring of site cards, dropped in after the track video ---------- */
-.orbit{--orbit-ink:#121216;--orbit-display:var(--font-body);position:relative;z-index:3;height:calc(100svh + 140svh + 34vh);margin-top:-34vh;padding-top:34vh;background:linear-gradient(to bottom,rgba(255,255,255,0) 0,var(--neutral-0) 34vh,var(--neutral-0) 100%);color-scheme:light}
-.orbit-pin{position:sticky;top:0;height:100svh;overflow:hidden;font-family:var(--orbit-display);background:var(--neutral-0)}
-.orbit-stage{position:absolute;inset:0;background:var(--neutral-0);transform:translateY(18%)}
+.orbit{--orbit-ink:#121216;--orbit-display:var(--font-body);position:relative;z-index:3;height:calc(100svh + 140svh + 34vh);margin-top:-34vh;padding-top:34vh;background:linear-gradient(to bottom,rgba(244,244,245,0) 0,var(--page-bg) 34vh,var(--page-bg) 100%);color-scheme:light}
+.orbit-pin{position:sticky;top:0;height:100svh;overflow:hidden;font-family:var(--orbit-display);background:var(--page-bg)}
+.orbit-stage{position:absolute;inset:0;background:var(--page-bg);transform:translateY(18%)}
 .orbit-stage canvas{display:block;width:100%;height:100%}
 .orbit-loading{position:absolute;inset:0;display:grid;place-items:center;font:var(--type-w-title) clamp(28px,6vw,64px)/1.05 var(--font-label);text-transform:var(--type-case-title);text-align:center;pointer-events:none;color:var(--orbit-ink);transition:opacity .6s}
 .orbit-intro{position:absolute;z-index:2;left:max(24px,5vw);right:24px;top:max(56px,9vh);max-width:620px;text-align:left}
@@ -492,8 +498,8 @@ html[lang=ar] .hero-cue-ring text{font-size:13px;letter-spacing:0}
 }
 @media (prefers-reduced-motion:reduce){.sp-list a,.sp-photo > img,.sp-photo,.sp-list li,.sp-list li::before,.sp-list li::after{transition:none!important}}
 /* ---------- Programmes accordion (Figma 98:8698 closed / 96:5817 open): counts up on first view, then Ladies hours opens ---------- */
-.pg{position:relative;z-index:4;background:var(--neutral-0);color:var(--neutral-950)}
-.pg-row{background:var(--neutral-0);border-top:1px solid rgba(24,24,27,.2)}
+.pg{position:relative;z-index:4;background:var(--page-bg);color:var(--neutral-950)}
+.pg-row{background:var(--page-bg);border-top:1px solid rgba(24,24,27,.2)}
 .pg-row:first-child{border-top:0}
 .pg-row:last-child{border-bottom:1px solid rgba(24,24,27,.2)}
 .pg-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-24);width:100%;margin:0;padding:var(--space-48) clamp(var(--space-20),6.67vw,var(--space-96));box-sizing:border-box;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -569,7 +575,7 @@ html[lang=ar] .hero-cue-ring text{font-size:13px;letter-spacing:0}
 }
 @media (prefers-reduced-motion:reduce){.lc-card>img{transition:none}}
 /* ---------- Stats marquee (Figma 96:5906): three stat tiles scrolling on a loop ---------- */
-.mq{position:relative;z-index:3;background:var(--neutral-0);color:var(--neutral-950);border-top:1px solid rgba(0,0,0,.3);overflow:hidden}
+.mq{position:relative;z-index:3;background:var(--page-bg);color:var(--neutral-950);border-top:1px solid rgba(0,0,0,.3);overflow:hidden}
 .mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
 .mq:hover .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -582,7 +588,7 @@ html[lang=ar] .hero-cue-ring text{font-size:13px;letter-spacing:0}
 @media (max-width:639px){.mq-tile{width:86vw;padding:var(--space-20) var(--space-24)}.mq-row img{width:56px;height:56px}.mq-lbl{font:var(--ts-body-l)}}
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-track{animation:none}.mq-set[aria-hidden]{display:none}}
 /* ---------- Why SFA Domes (Figma 96:5911): big headline + four feature cards ---------- */
-.ws{position:relative;z-index:3;background:var(--neutral-0);color:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:var(--space-56);padding:var(--space-96) clamp(var(--space-20),6.67vw,var(--space-96))}
+.ws{position:relative;z-index:3;background:var(--page-bg);color:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:var(--space-56);padding:var(--space-96) clamp(var(--space-20),6.67vw,var(--space-96))}
 .ws-h{font:var(--ts-display-s);margin:0;text-align:center;color:var(--neutral-950);text-transform:var(--type-case-display)}
 .ws-h>span{display:block}
 .ws-grid{display:grid;grid-template-columns:repeat(2,340px);gap:var(--space-24);max-width:100%}
@@ -2421,6 +2427,26 @@ void main() {
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
 <script src="f/auth.js"></script>
+<script src="f/games-data.js"></script>
+<script src="f/bk-card.js"></script>
+<script>
+// home rows use the bookable card (f/bk-card.js, 2026-12-03): the training programs, the next open games, the ladies sports.
+// The static cards in the HTML are the no-script fallback; these replace them and redraw when the language changes.
+(() => {
+  const BK = window.SFA_BK; if (!BK) return;
+  const fill = (id, cards) => { const ul = document.querySelector(`#${id} .pg-cards`); if (ul && cards.length) ul.innerHTML = cards.map((c, k) => `<li class="pg-card" style="--k:${k}">${c}</li>`).join(''); };
+  function draw(){
+    fill('pg-training', Object.keys(window.SFA_PROGRAMS || {}).slice(0, 5).map(id => BK.program(id)));
+    const games = [], d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+    for (let i = 0; i < 14 && games.length < 5 && window.SFA_GAMES_ON; i++){ const x = new Date(); x.setDate(x.getDate() + i);
+      const k = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+      window.SFA_GAMES_ON(k).filter(g => i || g.start > now).forEach(g => games.length < 5 && games.push(g)); }
+    fill('pg-matches', games.map(g => BK.game(g)));
+    fill('pg-ladies', (window.SFA_LADIES_SPORTS ? window.SFA_LADIES_SPORTS() : []).slice(0, 5).map(k => BK.ladies(k)));
+  }
+  draw(); addEventListener('sfa:prefs', () => setTimeout(draw));
+})();
+</script>
 <script>
 /* the Training programs cards: names from f/programs-data.js in the page's language (they were fixed English text) */
 (() => {

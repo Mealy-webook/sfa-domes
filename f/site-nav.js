@@ -139,3 +139,23 @@
   })();
 
 })();
+
+// detail pages: the section tab bar gets its background only while it is stuck at the top (2026-12-02, f/kl.css .stuck)
+(function () {
+  const bars = () => document.querySelectorAll('.kl-tabs');
+  let raf = 0;
+  // the price + CTA copied from the side card into the bar (clicks go to the real CTA, so its handlers stay the only ones)
+  const buy = b => { if (b.querySelector('.kl-buy')) return; const side = document.querySelector('.kl-side .kl-card'); if (!side) return;
+    const cta = side.querySelector('.cta'), price = side.querySelector('.hero-price'); if (!cta) return;
+    const box = document.createElement('div'); box.className = 'kl-buy';
+    if (price) { const p = document.createElement('p'); p.className = 'kl-buy-p'; p.innerHTML = price.innerHTML; box.append(p); }
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'cta'; c.innerHTML = cta.innerHTML;   // a button, so the tab links' a-styles don't reach it
+    c.addEventListener('click', e => { e.preventDefault(); cta.click(); }); box.append(c); b.append(box); };
+  const check = () => { raf = 0; bars().forEach(b => { const top = parseFloat(getComputedStyle(b).top) || 0, on = b.getBoundingClientRect().top <= top + 1 && scrollY > 0;
+    if (on) { buy(b); const col = b.closest('.kl-cols') || b.parentElement, rtl = getComputedStyle(b).direction === 'rtl', br = b.getBoundingClientRect(), cr = col.getBoundingClientRect();
+      b.style.setProperty('--kl-out', Math.max(0, rtl ? br.left - cr.left : cr.right - br.right) + 'px');
+      const p = b.querySelector('.kl-buy-p'), src = document.querySelector('.kl-side .hero-price'); if (p && src && p.innerHTML !== src.innerHTML) p.innerHTML = src.innerHTML; }
+    b.classList.toggle('stuck', on); }); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  addEventListener('resize', check); addEventListener('load', check);
+})();

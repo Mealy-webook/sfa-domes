@@ -89,6 +89,10 @@ img{display:block}
 @media (max-width:639px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="f/ui.css">
+<style id="bg-grey">/* page-level overrides: grey page, white borderless cards (2026-12-02) */
+/* cards: white, no border (2026-12-02) */
+html body article.tile{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+</style>
 </head>
 <body>
 <div data-site-nav></div>
@@ -100,6 +104,7 @@ img{display:block}
 <script src="f/courts-data.js"></script><script src="f/offers-data.js"></script>
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
+<script src="f/bk-card.js"></script>
 <script src="f/auth.js"></script>
 <script src="f/hscroll.js"></script>
 <script>
@@ -162,15 +167,11 @@ img{display:block}
     root.querySelector('#heroSub').textContent = subFor();
     root.querySelectorAll('#chips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.sport === key));
     root.querySelector('#count').textContent = n === 1 ? t('1 court') : t('{n} courts', { n });
-    root.querySelector('#grid').innerHTML = list.map(({ k, c, i }, j) => `<article class="tile" style="--i:${quick ? Math.min(j, 5) : j}">
-          <div class="ph"><img src="${window.SFA_COURT_IMG(k, c)}" alt="" loading="lazy" style="${crop(i)}"><div class="tags">${S[k].sample ? `<span class="tag">${t('Sample')}</span>` : ''}${c[3] ? `<span class="tag">${esc(t(c[3]))}</span>` : ''}${ladies(k, i) ? `<span class="tag w">${t('Ladies hours')}</span>` : ''}${window.SFA_OFFER_UI ? window.SFA_OFFER_UI.tag('court', { sport: k, court: i }) : ''}</div></div>
-          <div class="bd"><p class="sp"><span aria-hidden="true">${icon(S[k])}</span>${esc(t(S[k].name))} · ${esc(t(c[1]))}</p><h3 class="nm"><a class="lnk" href="${url(k, i)}" data-k="${k}" data-i="${i}" aria-label="${t('View court')}: ${esc(t(c[0]))}"></a>${esc(t(c[0]))}</h3>
-            ${[c[2], c[4]].some(Boolean) ? `<p class="meta">${[c[2], c[4]].filter(Boolean).map(v => esc(t(v))).join(' · ')}</p>` : ''}
-            <p class="pr"><b>${P.money(c[5] * window.SFA_SCHEDULE.SLOT / 60)}</b><small>${t('/ session')}</small><em>${t('90-minute slots')}</em></p></div></article>`).join('');
+    root.querySelector('#grid').innerHTML = list.map(({ k, c, i }, j) => window.SFA_BK.court(k, i, { i: quick ? Math.min(j, 5) : j, linkAttrs: ` data-k="${k}" data-i="${i}"` })).join('');
     // back from the details page: the court you opened stays marked
     if (params.has('court') && params.get('sport') === key){
       const cs = multi() ? params.get('cs') : key;
-      root.querySelector(`.lnk[data-k="${cs}"][data-i="${params.get('court')}"]`)?.closest('.tile').classList.add('picked');
+      root.querySelector(`.bk-lnk[data-k="${cs}"][data-i="${params.get('court')}"]`)?.closest('.bk').classList.add('picked');
     }
     arrows();
   }
@@ -187,7 +188,7 @@ img{display:block}
     const b = e.target.closest('[data-sport]');
     if (b){ if (b.dataset.sport === key) return; key = b.dataset.sport; params.delete('court'); history.replaceState(null, '', `?sport=${encodeURIComponent(key)}`); update(true); reveal(true); return; }
     // remember which court was opened, so Back lands on this page with it marked
-    const a = e.target.closest('.lnk'); if (a) history.replaceState(null, '', `?sport=${encodeURIComponent(key)}&court=${a.dataset.i}${multi() ? `&cs=${encodeURIComponent(a.dataset.k)}` : ''}`);
+    const a = e.target.closest('.bk-lnk'); if (a) history.replaceState(null, '', `?sport=${encodeURIComponent(key)}&court=${a.dataset.i}${multi() ? `&cs=${encodeURIComponent(a.dataset.k)}` : ''}`);
   });
   paint();
   addEventListener('sfa:prefs', () => paint());

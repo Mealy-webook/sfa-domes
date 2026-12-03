@@ -231,6 +231,13 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="f/ui.css">
+<style id="bg-grey">/* the page is grey like the booking journey (2026-12-02): boxes that were grey on white turn white */
+.steps li,.tag.closed,.refbox{background:var(--color-bg-primary)}
+/* cards: white, no border (2026-12-02) */
+html body aside.note,html body div.card{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+/* section titles: no underline (2026-12-02) */
+html body .fs-h{border-bottom:0!important;padding-bottom:0!important}
+</style>
 </head>
 <body>
 <div data-site-nav></div>

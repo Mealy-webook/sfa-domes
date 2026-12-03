@@ -108,6 +108,12 @@
 <link rel="stylesheet" href="f/ui.css">
 <link rel="stylesheet" href="f/flow.css">
 <link rel="stylesheet" href="f/court-flow.css">
+<style id="bg-grey">/* the page is grey like the booking journey (2026-12-02): boxes that were grey on white turn white */
+.kl-badges li{background:var(--color-bg-primary)}
+/* cards: white, no border (2026-12-02) */
+html body ul.about-feats > li,html body div.loc-card,html body div.kl-card,html body a.kl-mc{background-color:var(--color-bg-primary)!important;border:0!important;border-radius:var(--radius-8)}
+html body div.loc-map{border:0!important}
+</style>
 </head>
 <body class="v-q" data-go-always>
 <div data-site-nav></div>
@@ -120,7 +126,7 @@
       <div class="kl-main">
         <header class="kl-head about" id="overview" aria-labelledby="progName" style="padding:0;border:0;background:none">
           <p class="eyebrow lbl" id="eyebrow"></p>
-          <h1 id="progName"></h1>
+          <div class="kl-title"><h1 id="progName"></h1><button class="share" id="shareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v9h14v-9"/></svg></button></div>
           <p class="hero-sub" id="sub"></p>
           <ul class="kl-badges" id="badges"></ul>
           <ul class="kl-facts" id="facts"></ul>
@@ -198,9 +204,9 @@
         <div class="kl-card">
           <div class="hero-book">
             <p class="hero-price"><small>From</small><b id="sidePrice"></b></p>
-            <div class="hero-actions"><button class="share" id="shareBtn" type="button" aria-label="Share" title="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v9h14v-9"/></svg></button><a class="cta" href="#book"><span>Book now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a></div>
+            <div class="hero-actions"><a class="cta" href="#book"><span>Book now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14m-6-7 7 7-7 7"/></svg></a></div>
           </div>
-          <p class="side-sub" id="sideSub"></p><span id="sideOffer"></span>
+          <p class="side-sub" id="sideSub"></p>
         </div>
         <div id="offersSide" class="kl-offers"></div>
         <p class="kl-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Try one session free before you subscribe.</span></p>
@@ -236,6 +242,7 @@
 <script src="f/programs-data.js"></script>
 <script src="f/i18n-ar.js"></script>
 <script src="f/prefs.js"></script>
+<script src="f/bk-card.js"></script>
 <script src="f/court-flow.js"></script>
 <script src="f/auth.js"></script>
 <script>
@@ -414,7 +421,7 @@
     $('sideSub').textContent = t('{n} sessions a month · free trial available', { n: perMonth });
     // offers (f/offers-data.js): booking several participants; who takes part is picked at checkout, where it's applied
     const OF = window.SFA_OFFER_UI, oi = { sport: p.sport, program: id };
-    if (OF){ $('sideOffer').innerHTML = OF.tag('program', oi); $('offers').innerHTML = OF.block('program', oi, 0, 0, t('Applied at checkout when you add the participants.')); if ($('offersSide')) $('offersSide').innerHTML = $('offers').innerHTML; }
+    if (OF){ $('offers').innerHTML = OF.block('program', oi, 0, 0, t('Applied at checkout when you add the participants.')); if ($('offersSide')) $('offersSide').innerHTML = $('offers').innerHTML; }
     $('learnList').innerHTML = p.learn.map(l => `<li>${chk}<span>${esc(tx(l))}</span></li>`).join('');
     $('aboutLead').textContent = tx(p.about);
     $('stats').innerHTML = [[t('Ages'), ages(p.ages)], [t('Level'), tx(p.level)], [t('Training days'), dayNames()], [t('Session length'), t('{m} minutes', { m: p.minutes })], [t('Group size'), t('Up to {n} players', { n: p.capacity })], [t('Coaches'), [...new Set(p.slots.map(s => tx(s.coach)))].join(' · ')]]
@@ -423,8 +430,7 @@
     $('termsList').innerHTML = window.SFA_PROGRAM_TERMS.map(x => `<li>${esc(tx(x))}</li>`).join('');
     termsLabel();
     $('moreRow').innerHTML = Object.entries(PR).filter(([k]) => k !== id).map(([k, o]) => { const s2 = S[o.sport];
-      return `<li><a class="kl-mc" href="program.html?p=${k}"><span class="kl-mc-img"><img src="${o.img || window.SFA_COURT_IMG(o.sport, s2.courts[o.court || 0])}" alt="" loading="lazy" style="object-position:${o.focus}"></span>` +
-        `<span class="kl-mc-body"><small>${esc(t(s2.name))}</small><b>${esc(tx(o.name))}</b><span>${t('Ages {a}', { a: ages(o.ages) })} · ${esc(tx(o.level))}</span><em><span>${t('From')}</span> ${P.money(o.month)} <span>${t('/ month')}</span></em></span></a></li>`; }).join('');
+      return `<li>${window.SFA_BK.program(k)}</li>`; }).join('');
     moreArrows();
     booking();
     if (CF) cfFrame();

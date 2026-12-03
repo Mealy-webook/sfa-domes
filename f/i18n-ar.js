@@ -2,6 +2,9 @@
    {name} marks a value filled in at runtime. SFA_AR_RULES cover patterned data (court names, formats, sizes).
    Drafted for review: have a native Arabic copywriter check tone and terms before launch. */
 window.SFA_AR = {
+  'One ticket per person. Bring your friends.': 'تذكرة لكل شخص. أحضري صديقاتك.',
+  '90-minute sessions': 'جلسات 90 دقيقة', '1 sport': 'رياضة واحدة',
+  'All ages': 'كل الأعمار', 'Age': 'العمر',
   // ---- brand + header
   'SFA Domes': 'دوم الرياضة للجميع',
   'SFA Domes Dammam': 'دوم الرياضة للجميع - الدمام',

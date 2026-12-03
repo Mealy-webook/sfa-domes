@@ -41,7 +41,7 @@
 
 /* ---- 5 · section headings ---- */
 .kl-h::before,.v-q .booking .step-head h2::before{display:none}
-.kl-h{font:var(--ts-title-section);text-transform:var(--type-case-title);margin:0 0 var(--space-20);padding-bottom:var(--space-12);border-bottom:1px solid var(--color-border-primary)}
+.kl-h{font:var(--ts-title-section);text-transform:var(--type-case-title);margin:0 0 var(--space-20);padding-bottom:0;border-bottom:0}
 .v-q .booking .step-head h2,.step-head h2{font:var(--ts-title-section);text-transform:var(--type-case-title)}
 
 /* ---- 1 · page titles: two levels. Top-level pages (courts, ladies hours, open games, programs, my account) keep Display;
@@ -123,3 +123,48 @@ html :is(.pg-title, .kl-h, .row2 h2, .lh h2, .sec > .head h2, #dayTitle, #planTi
 :where(.find, .map-art, .feat, .art-pic, figure.ent, .gm-photo, .top-ph, .lockup, .hero-logo, figure.msg, .vn-map-fallback){border-radius:var(--radius-8);overflow:hidden}
 :where(form.form, .dp, li.ev, aside.note, label.drop, label.pick, li.more, li.w, li.t, .demo-btn, .copied, li.key, aside.chart-note,
   .seg, section.top, a.lead, .jn, .spots, p.note, li.free, p.ph){border-radius:var(--radius-8)}
+/* Page background = the booking journey's grey on every page (Ahmed, 2026-12-02). `html body` outranks each page's own
+   body{background} rule; print keeps white. To undo, delete this block. */
+@media screen{html body{background:var(--color-bg-secondary)}html body::before{background:var(--color-bg-secondary)}}
+/* thumbnails flush inside a card: square, the card's own 8px corners clip them, so only the card's outer corners are
+   round (2026-12-02, Ahmed: "the thumbnails in card shouldn't have corner radius from bottom side") */
+html body :is(.ev > li > .ev-p, article.sp > .vp, section.top > .top-ph, figure.ex > .stage){border-radius:0}
+html body :is(ul.ev > li, article.sp, section.top, figure.ex){border-radius:var(--radius-8);overflow:hidden}
+/* every component follows the 8px corner (2026-12-02, Ahmed: "why not all the components follow the corner radius").
+   These had a square corner set on purpose in their own CSS, which outranked the :where() rules above; tags and small
+   labels are now rounded too. */
+html body :is(.card-nav__search, .card-nav__lang, a.bvq, section.bvC-st, .c3d-face, .c3d-lock, a.evb, nav.toc, span.mt-ph,
+  ul.stp > li, .stp li, .imp li, .ispec li, .ph li, .steps li, .tm figure, .lvl, .gal-count, .smp, .tg, .soon, .pin-lab, span.n,
+  .tag, .of-tag, .sample, .mi, .contact .msi, .way .msi, .c3d-mini-c, .bvC-cd){border-radius:var(--radius-8)!important}
+html body :is(section.bvC-st){overflow:hidden}
+html body .bvC-st > .bvC-cd{border-radius:0!important}   /* the countdown block is flush in the status card: the card clips it */
+:where(.input){overflow:hidden}   /* the +966 prefix follows the field's rounded corners */
+html body :is(.bv-help-l > a, .brand-nav a, nav li > a, .act > a, .svc a, figure > figcaption, summary > i, .vn-map-cover > span, .loc-cover > span, button > span.msi){border-radius:var(--radius-8)!important}
+/* ---- the bookable card (f/bk-card.js), the court card everywhere (2026-12-03). 4 across on desktop, 3 on tablets, 2 on phones */
+.bk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-16)}
+@media (max-width:1023px){.bk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:639px){.bk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{position:relative;display:grid;grid-template-rows:auto 1fr;min-width:0;height:100%;background:var(--color-bg-primary);border-radius:var(--radius-8);overflow:hidden;color:var(--color-content-primary)}
+.bk-ph{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--color-bg-tertiary)}
+.bk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.bk:hover .bk-ph img{transform:scale(1.05)}
+.bk-tags{position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;flex-wrap:wrap;gap:var(--space-4)}
+.bk-tags > *{padding:var(--space-4) var(--space-8);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-caption-1-bold);border-radius:var(--radius-8)}
+.bk-tag.w{background:var(--color-programme-women);color:var(--neutral-0)}
+.bk-tag.kids{background:var(--color-programme-youth,var(--color-brand));color:var(--neutral-0)}
+.bk-tag.full{background:var(--color-content-primary);color:var(--neutral-0)}
+.bk-tag.in{background:var(--color-brand);color:var(--neutral-0)}
+.bk-bd{display:flex;flex-direction:column;gap:var(--space-8);min-width:0;padding:var(--space-16)}
+.bk-sp{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.bk-sp .msi{font-family:"Material Symbols Outlined";font-size:var(--fs-18);line-height:1;color:var(--color-content-accent)}
+.bk-sp .mi{display:inline-block;width:18px;height:18px;background:var(--color-content-accent);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.bk-nm{margin:0;font:var(--ts-title-body);text-transform:var(--type-case-title);overflow-wrap:anywhere}
+.bk-meta{margin:0 0 var(--space-8);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.bk-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--space-4) var(--space-8);margin:auto 0 0;padding-top:var(--space-16);border-top:1px solid var(--color-border-primary)}
+.bk-pr b{font:var(--ts-title-body)}
+.bk-pr small{font:var(--ts-body-s);color:var(--color-content-secondary)}
+.bk-pr em{margin-inline-start:auto;font:var(--ts-caption-1-bold);font-style:normal;color:var(--color-content-accent)}
+.bk-pr em.off{color:var(--color-content-tertiary)}
+.bk-full .bk-ph img{filter:grayscale(.6);opacity:.8}
+.bk-lnk{position:absolute;inset:0;z-index:1}
+.bk-lnk:focus-visible{outline:2px solid var(--color-brand);outline-offset:-2px;border-radius:var(--radius-8)}
