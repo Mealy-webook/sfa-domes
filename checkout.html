@@ -1405,6 +1405,12 @@ button.who-opt:disabled small{color:var(--danger)}
 .ck-rev-pan li small{font:var(--ts-body-s);color:var(--color-content-secondary)}
 .ck-rev-pan li b{font:var(--ts-body-l-bold)}
 .ck-rev-pan li span{font:var(--ts-body-s)}
+/* grouped by subscription (2026-12-03) */
+.ck-rev-pan .sub-note{margin:0 0 var(--space-12);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.sub-g + .sub-g{margin-top:var(--space-16)}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-4) var(--space-16);margin:0 0 var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-bg-accent-subtle);border-radius:var(--radius-8)}
+.sub-h b{font:var(--ts-body-default-bold)}
+.sub-h span{font:var(--ts-body-s);color:var(--color-content-secondary)}
 @media (max-width:639px){.ck-rev-pan{padding-inline-start:var(--space-20)}.ck-rev-pan ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script>
@@ -1421,12 +1427,20 @@ button.who-opt:disabled small{color:var(--danger)}
       return (window.SFA_PROGRAM_SESSIONS(p, o.start, o.plan) || []).map(date => ({ date, start: o.time, end: o.time + (p.minutes || 90) })); }
     return [];   // programs only (Ahmed, 2026-12-02): court and ladies summaries already list every time
   }
+  // the sessions grouped by subscription, each with its dates and when access ends (f/programs-data.js SFA_PROGRAM_SUBS)
+  function subsHTML(L){
+    let o; try { o = JSON.parse(sessionStorage.getItem('sfaOrder') || 'null'); } catch (e) { o = null; }
+    const subs = window.SFA_PROGRAM_SUBS(o && o.start, o && o.plan, L), d = k => P.date(toDate(k), 'short');
+    return (subs.length > 1 ? `<p class="sub-note">${t('Each subscription starts at the next session after the previous one ends. Access ends at the last session of each subscription.')}</p>` : '')
+      + subs.map(g => `<section class="sub-g"><header class="sub-h"><b>${t('Subscription {i} of {n}', { i: g.i, n: g.of })}</b><span>${t('{from} to {to} · expires {date}', { from: d(g.first), to: d(g.last), date: P.date(toDate(g.last), 'long') })}</span></header>
+        <ol>${g.items.map((x, i) => `<li><small>${t('Session {n}', { n: i + 1 })}${x.date === today ? ' · ' + t('Today') : ''}</small><b>${d(x.date)}</b><span><bdi>${P.time(x.start)}</bdi> – <bdi>${P.time(x.end)}</bdi></span></li>`).join('')}</ol></section>`).join('');
+  }
   function paint(){
     const L = list(); let box = document.getElementById('ckRev');
     if (L.length < 2){ if (box) box.remove(); return; }
     if (!box){ box = document.createElement('section'); box.id = 'ckRev'; box.className = 'ck-rev'; main.prepend(box); }
     box.innerHTML = `<button type="button" class="ck-rev-row" aria-expanded="${open}" aria-controls="ckRevPan"><span class="ck-rev-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg></span><span><b>${t('See your sessions')}</b><small>${t('{n} sessions', { n: L.length })}</small></span><span class="ck-rev-go" aria-hidden="true"></span></button>
-      <div class="ck-rev-pan" id="ckRevPan"${open ? '' : ' hidden'}><ol>${L.map((x, i) => `<li><small>${t('Session {n}', { n: i + 1 })}${x.date === today ? ' · ' + t('Today') : ''}</small><b>${P.date(toDate(x.date), 'short')}</b><span><bdi>${P.time(x.start)}</bdi> – <bdi>${P.time(x.end)}</bdi></span></li>`).join('')}</ol></div>`;
+      <div class="ck-rev-pan" id="ckRevPan"${open ? '' : ' hidden'}>${subsHTML(L)}</div>`;
     box.querySelector('.ck-rev-row').onclick = () => { open = !open; paint(); };
   }
   new MutationObserver(paint).observe(days, { childList: true, subtree: true });

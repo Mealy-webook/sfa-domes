@@ -2,6 +2,7 @@
    {name} marks a value filled in at runtime. SFA_AR_RULES cover patterned data (court names, formats, sizes).
    Drafted for review: have a native Arabic copywriter check tone and terms before launch. */
 window.SFA_AR = {
+  'Subscription {i} of {n}': 'الاشتراك {i} من {n}', '{from} to {to} · expires {date}': 'من {from} إلى {to} · ينتهي {date}', 'Each subscription starts at the next session after the previous one ends. Access ends at the last session of each subscription.': 'يبدأ كل اشتراك من أول جلسة بعد انتهاء الاشتراك السابق، وينتهي الدخول بآخر جلسة في كل اشتراك.',
   'One ticket per person. Bring your friends.': 'تذكرة لكل شخص. أحضري صديقاتك.',
   '90-minute sessions': 'جلسات 90 دقيقة', '1 sport': 'رياضة واحدة',
   'All ages': 'كل الأعمار', 'Age': 'العمر',

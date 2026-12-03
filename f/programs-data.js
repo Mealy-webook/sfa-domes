@@ -210,6 +210,17 @@
     return e;
   };
   // a free trial is the start day's session; a plan is every training day in its 4, 8 or 12 weeks from the start day
+  // sessions grouped by subscription (Ahmed, 2026-12-03): each month of a plan is one subscription of 28 days from the start;
+  // the next one starts at the first session after the previous one ends, and access ends at its last session.
+  // dates: date keys or objects with .date → [{ i, of, items, first, last }]
+  window.SFA_PROGRAM_SUBS = (start, plan, dates) => {
+    const months = Math.max(1, (window.SFA_PROGRAM_PLANS[plan] || { months: 1 }).months), k = x => typeof x === 'string' ? x : x.date;
+    const [y, m, d] = String(start || k(dates[0] || '')).split('-').map(Number), base = new Date(y, m - 1, d);
+    const idx = x => { const [a, b, c] = k(x).split('-').map(Number); return Math.min(months - 1, Math.max(0, Math.floor((new Date(a, b - 1, c) - base) / 864e5 / 28))); };
+    const subs = Array.from({ length: months }, (_, i) => ({ i: i + 1, of: months, items: [] }));
+    dates.forEach(x => subs[idx(x)].items.push(x));
+    return subs.filter(s => s.items.length).map((s, j, all) => ({ ...s, of: all.length, i: j + 1, first: k(s.items[0]), last: k(s.items[s.items.length - 1]) }));
+  };
   window.SFA_PROGRAM_SESSIONS = (p, start, plan) => {
     const [y, m, d] = start.split('-').map(Number), day = new Date(y, m - 1, d), out = [];
     if (plan === 'trial') return [key(day)];

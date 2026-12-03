@@ -67,6 +67,12 @@ body[data-state=paid] .cf-grid{display:block}
 .o-dates small{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
 .o-dates b{font:var(--ts-body-default-bold)}
 .o-dates span{font:var(--ts-caption-1);color:var(--color-content-secondary)}
+/* program sessions grouped by subscription (2026-12-03) */
+.o-pan .sub-note{margin:0 0 var(--space-12);font:var(--ts-body-s);color:var(--color-content-secondary)}
+.sub-g + .sub-g{margin-top:var(--space-16)}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-4) var(--space-16);margin:0 0 var(--space-8);padding:var(--space-12) var(--space-16);background:var(--color-bg-accent-subtle);border-radius:var(--radius-8)}
+.sub-h b{font:var(--ts-body-default-bold)}
+.sub-h span{font:var(--ts-body-s);color:var(--color-content-secondary)}
 .o-side{position:sticky;top:calc(var(--nav) + 24px);display:grid;gap:var(--space-8);animation:up .6s var(--ease) .15s both}
 .o-side h2{margin:0 0 var(--space-8);font:var(--ts-title-body);text-transform:var(--type-case-title)}
 .o-rec{display:grid;grid-template-columns:112px minmax(0,1fr);background:var(--color-bg-primary);border:1px solid var(--color-border-primary);text-decoration:none;transition:border-color .2s}
@@ -156,7 +162,11 @@ window.RESULT_VIEW = {
         <li>${row('a', `href="${acts.tickets}"`, ICON.qr, t('View my tickets'), (m.prog ? (many ? t('{n} program cards · each QR works on training days', { n: T.people(m.b).length }) : t('Your program card · its QR works on training days')) : t(tickets > 1 ? '{n} tickets · each QR works on its session day' : 'Your QR code works on the session day', { n: tickets })), 1)}</li>
         <li>${row('a', `href="${acts.ics}" download="${acts.icsName}"`, ICON.cal, t('Add to calendar'), t(n > 1 ? 'All {n} sessions in one file' : 'Get a reminder before you play', { n }))}</li>
         ${n > 1 ? `<li>${row('button', 'type="button" aria-expanded="false" aria-controls="oDates"', LIST, t('See your sessions'), m.pattern || t('{n} sessions', { n }))}
-          <div class="o-pan" id="oDates" hidden><ol class="o-dates">${m.days.map(s => `<li><small>${t('Session {n}', { n: s.n })}${s.date === todayK ? ' · ' + t('Today') : ''}</small><b>${m.date(s, 'short')}</b><span>${m.time(s)}</span></li>`).join('')}</ol></div></li>` : ''}
+          <div class="o-pan" id="oDates" hidden>${(() => { const li = s => `<li><small>${t('Session {n}', { n: s.k })}${s.date === todayK ? ' · ' + t('Today') : ''}</small><b>${m.date(s, 'short')}</b><span>${m.time(s)}</span></li>`;
+            if (!m.prog || !window.SFA_PROGRAM_SUBS) return `<ol class="o-dates">${m.days.map(s => li({ ...s, k: s.n })).join('')}</ol>`;
+            const subs = window.SFA_PROGRAM_SUBS(m.b.order.start, m.b.order.plan, m.days), dd = k => m.date({ date: k }, 'short');
+            return (subs.length > 1 ? `<p class="sub-note">${t('Each subscription starts at the next session after the previous one ends. Access ends at the last session of each subscription.')}</p>` : '')
+              + subs.map(g => `<section class="sub-g"><header class="sub-h"><b>${t('Subscription {i} of {n}', { i: g.i, n: g.of })}</b><span>${t('{from} to {to} · expires {date}', { from: dd(g.first), to: dd(g.last), date: m.date({ date: g.last }) })}</span></header><ol class="o-dates">${g.items.map((s, i) => li({ ...s, k: i + 1 })).join('')}</ol></section>`).join(''); })()}</div></li>` : ''}
         <li>${row('button', 'type="button" aria-expanded="false" aria-controls="oPay"', RCPT, t('Booking details'), m.b.free ? t('Free of charge') : t('Paid {amount}', { amount: m.money(m.b.amount) }))}
           <div class="o-pan" id="oPay" hidden>${m.rows}</div></li>
         ${acts.more && m.prog && m.b.order.plan === 'trial' ? `<li>${row('a', `href="${acts.more.href}"`, PLUS, acts.more.label, t('Keep playing at SFA Domes'))}</li>` : ''}
