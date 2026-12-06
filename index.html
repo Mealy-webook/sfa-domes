@@ -231,7 +231,7 @@ a{color:inherit}
 .c-low .inner{display:grid;grid-template-columns:minmax(0,max-content);justify-content:start;justify-items:start;gap:var(--space-12)}  /* one column as wide as the heading, so the sub text wraps to the heading width */
 .c-low .ctas{margin-top:var(--space-12)}
 .c-low .big,.c-low .d-l{margin:0}
-.chap .sub{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);margin:0;max-width:none;width:0;min-width:100%;color:var(--neutral-0);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.chap .sub{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);margin:0;max-width:min(44ch,100%);width:auto;min-width:0;color:var(--neutral-0);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .c-low .ctas{justify-content:flex-start}
 .c-low .lede{margin-inline:0}
 .c-low .d-l{font:var(--ts-display-s);letter-spacing:0;color:var(--neutral-0);text-transform:var(--type-case-display)}
@@ -579,13 +579,13 @@ html[lang=ar] .hero-cue-ring text{font-size:13px;letter-spacing:0}
 .mq-track{display:flex;width:max-content;animation:mq 40s linear infinite}
 .mq:hover .mq-track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
-.mq-set{display:flex;flex:none}
-.mq-tile{display:flex;flex-direction:column;justify-content:center;gap:var(--space-8);width:613px;height:auto;padding:var(--space-24) var(--space-40);box-sizing:border-box;border:1px solid rgba(24,24,27,.1);margin-left:-1px}
+.mq-set{display:flex;flex:none;gap:var(--space-8);padding-inline-end:var(--space-8)}   /* separate white cards (2026-12-06) */
+.mq-tile{display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);width:360px;height:auto;padding:var(--space-16) var(--space-24);box-sizing:border-box;border:1px solid rgba(24,24,27,.1);margin-left:0}   /* tighter (Ahmed, 2026-12-06: less white space) */
 .mq-lbl{font:var(--ts-body-l-bold);text-transform:var(--type-case-label);margin:0;color:rgba(9,9,11,.7)}
 .mq-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-24)}
 .mq-num{font:var(--ts-display-m);white-space:nowrap;font-variant-numeric:tabular-nums}
-.mq-row img{width:80px;height:80px;flex:none;display:block}
-@media (max-width:639px){.mq-tile{width:86vw;padding:var(--space-20) var(--space-24)}.mq-row img{width:56px;height:56px}.mq-lbl{font:var(--ts-body-l)}}
+.mq-row img{width:48px;height:48px;flex:none;display:block}
+@media (max-width:639px){.mq-tile{width:72vw;padding:var(--space-16) var(--space-20)}.mq-row img{width:40px;height:40px}.mq-lbl{font:var(--ts-body-l)}}
 @media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-track{animation:none}.mq-set[aria-hidden]{display:none}}
 /* ---------- Why SFA Domes (Figma 96:5911): big headline + four feature cards ---------- */
 .ws{position:relative;z-index:3;background:var(--page-bg);color:var(--neutral-950);display:flex;flex-direction:column;align-items:center;gap:var(--space-56);padding:var(--space-96) clamp(var(--space-20),6.67vw,var(--space-96))}
@@ -867,6 +867,8 @@ html[dir=rtl] .act-t{padding-right:0;padding-left:var(--space-32)}
 @media (max-width:1023px){html[dir=rtl] .act-arrow{left:12px}html[dir=rtl] .act-t{padding-left:0}}
 /* tour text sits on the same bottom line as the bar */
 .c-low{bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+/* below 1024px the bar is too wide to share that line: the tour text sits above it (2026-12-06) */
+@media (max-width:1023px){.c-low{bottom:calc(48px + 56px + var(--space-16) + env(safe-area-inset-bottom,0px))}}
 /* ---------- One vertical rhythm: every content section has the same space above and below ---------- */
 :root{--sec-pad:48px}   /* user: 48px above and below every section */
 /* the menu bar stays on screen, so the sports section starts below it (and anchors land below it too) */

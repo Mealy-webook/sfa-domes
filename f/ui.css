@@ -170,13 +170,13 @@ html body :is(.bv-help-l > a, .brand-nav a, nav li > a, .act > a, .svc a, figure
 .bk-lnk:focus-visible{outline:2px solid var(--color-brand);outline-offset:-2px;border-radius:var(--radius-8)}
 /* Display type only in the home header (Ahmed, 2026-12-06: "use display in home screen header only"). Everywhere else the
    Display styles resolve to the Title styles: Display L/M → Title screen (30/34), Display S/XS → Title section (22/28),
-   title weight, no forced capitals. The home header (index.html .c-hero) and the type specimens (.ds-real-display: typography.html, brand.html type scale) get the real Display values back. To undo,
+   title weight, no forced capitals. The home header and its scroll tour (index.html #track, .c-hero) and the type specimens (.ds-real-display: typography.html, brand.html type scale) get the real Display values back. To undo,
    delete these two blocks. */
 :root,html[lang=ar],html[dir=rtl]{
   --ts-display-l:var(--ts-title-screen); --ts-display-m:var(--ts-title-screen);
   --ts-display-s:var(--ts-title-section); --ts-display-xs:var(--ts-title-section);
   --type-w-display:var(--type-w-title); --type-case-display:var(--type-case-title)}
-:is(.c-hero,.ds-real-display){--type-w-display:var(--fw-black);--type-case-display:uppercase;
+:is(#track,.c-hero,.ds-real-display){--type-w-display:var(--fw-black);--type-case-display:uppercase;
   --ts-display-l:var(--type-w-display) var(--fs-32)/36px var(--type-font); --ts-display-m:var(--type-w-display) var(--fs-32)/32px var(--type-font);
   --ts-display-s:var(--type-w-display) var(--fs-28)/32px var(--type-font); --ts-display-xs:var(--type-w-display) var(--fs-22)/26px var(--type-font)}   /* = f/fonts.css */
-html[lang=ar] :is(.c-hero,.ds-real-display),html[dir=rtl] :is(.c-hero,.ds-real-display){--type-w-display:var(--fw-extrabold);--type-case-display:none}
+html[lang=ar] :is(#track,.c-hero,.ds-real-display),html[dir=rtl] :is(#track,.c-hero,.ds-real-display){--type-w-display:var(--fw-extrabold);--type-case-display:none}
