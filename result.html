@@ -39,7 +39,9 @@ body[data-state=paid] .cf-grid{display:block}
 .o-facts dd small{display:block;margin-top:var(--space-2);font:var(--ts-body-s);color:var(--color-content-secondary)}
 .o-refrow{grid-column:1/-1;grid-template-columns:40px max-content auto!important;justify-content:start}   /* the ref spans the row; Copy sits right after it */
 .o-refrow dd bdi{white-space:nowrap}
-.o-facts > div.o-has{grid-template-columns:40px minmax(0,1fr) auto}   /* Where + Get directions (2026-12-02) */
+.o-facts > div.o-has{grid-template-columns:40px minmax(0,1fr)}   /* Where, with Get directions under the place (2026-12-06: it squeezed the name beside it) */
+.o-has .o-dir{grid-column:2;justify-self:start;margin-top:var(--space-8)}
+@media (max-width:1023px){.o-has .o-dir{width:auto!important;padding:0 var(--space-12)!important}.o-has .o-dir span{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important}}
 .o-dir{text-decoration:none}.o-dir svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
 .o-refrow dd bdi{font:var(--ts-body-l-bold)}
 .o-copy{display:inline-flex;align-items:center;gap:var(--space-4);height:40px;padding:0 var(--space-12);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);color:var(--color-content-primary);font:var(--ts-body-default-bold);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}

@@ -166,3 +166,8 @@ html[dir=rtl] .bvC-acc summary > svg{transform:rotate(90deg) scaleY(-1)}
 .bvD-link{justify-self:start;font:var(--ts-body-s-bold);color:var(--color-content-primary)}
 .bvD-acts .bv-cxb{flex:0 0 auto}
 .bvC .bvq-row{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+/* the fold-out sections sit in one white card, like the other cards on the grey page (Ahmed, 2026-12-06: "add background") */
+.bvC-accs{background:var(--color-bg-primary);border-top:0;border-radius:var(--radius-8);overflow:hidden}
+.bvC-acc summary{padding:0 var(--space-20)}
+.bvC-accb{padding-inline:var(--space-20)}
+.bvC-acc:last-child{border-bottom:0}

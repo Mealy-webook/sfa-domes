@@ -42,10 +42,10 @@ html[lang=ar],html[dir=rtl]{
    font:var(--ts-title-section); Display styles also take text-transform:var(--type-case-display). */
 :root,html[lang=ar],html[dir=rtl]{
   /* Display (Black, ALL CAPS) */
-  --ts-display-l:var(--type-w-display) var(--fs-40)/44px var(--type-font);
-  --ts-display-m:var(--type-w-display) var(--fs-40)/40px var(--type-font);
-  --ts-display-s:var(--type-w-display) var(--fs-32)/36px var(--type-font);
-  --ts-display-xs:var(--type-w-display) var(--fs-24)/28px var(--type-font);
+  --ts-display-l:var(--type-w-display) var(--fs-32)/36px var(--type-font);   /* 40/44 until 2026-12-06 (Ahmed: smaller) */
+  --ts-display-m:var(--type-w-display) var(--fs-32)/32px var(--type-font);   /* was 40/40 */
+  --ts-display-s:var(--type-w-display) var(--fs-28)/32px var(--type-font);   /* was 32/36 */
+  --ts-display-xs:var(--type-w-display) var(--fs-22)/26px var(--type-font);   /* was 24/28 */
   /* Titles (Bold) */
   --ts-title-screen:var(--type-w-title) var(--fs-30)/34px var(--type-font);
   --ts-title-section:var(--type-w-title) var(--fs-22)/28px var(--type-font);

@@ -390,7 +390,7 @@ html body ul.lv > li,html body div.rule,html body ul.files > li,html body div.fa
     </div></section>
 
     <section class="sec" id="type" aria-labelledby="tyH"><div class="in">
-      <div class="head"><h2 id="tyH">${t('Typography')}</h2><p>${t('One family for English and one for Arabic, in the same type scale. Headlines are Black and in capitals in English; labels and body text are in sentence case.')}</p></div>
+      <div class="head"><h2 id="tyH">${t('Typography')}</h2><p>${t('One family for English and one for Arabic, in the same type scale. Display (Black, capitals in English) is only for the home page header; page and section titles use the Title styles, and labels and body text are in sentence case.')}</p></div>
       <div class="faces">
         <div class="face"><span class="aa" aria-hidden="true">Aa</span><div><h3>Loew Next</h3><p>${t('English: headlines, labels and body text.')}</p>
           <ul><li><span style="font-weight:400">${t('Regular')}</span><small>400</small></li><li><span style="font-weight:500">${t('Medium')}</span><small>500</small></li><li><span style="font-weight:900">${t('Black')}</span><small>900</small></li></ul>
@@ -400,7 +400,7 @@ html body ul.lv > li,html body div.rule,html body ul.files > li,html body div.fa
           <p class="chars" dir="rtl" lang="ar">ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي</p></div></div>
       </div>
       <h3 class="sub">${t('Type scale')}</h3>
-      <ul class="scale">${SCALE.map(([n, c, s, disp]) => `<li><div class="meta"><b>${t(n)}</b><code dir="ltr">--ts-${c}</code><span dir="ltr">${spec(c)}</span></div><p class="smp" style="font:var(--ts-${c})${disp ? ';text-transform:var(--type-case-display)' : ''}">${t(s)}</p></li>`).join('')}</ul>
+      <ul class="scale ds-real-display">${SCALE.map(([n, c, s, disp]) => `<li><div class="meta"><b>${t(n)}</b><code dir="ltr">--ts-${c}</code><span dir="ltr">${spec(c)}</span></div><p class="smp" style="font:var(--ts-${c})${disp ? ';text-transform:var(--type-case-display)' : ''}">${t(s)}</p></li>`).join('')}</ul>
     </div></section>
 
     <section class="sec" id="icons" aria-labelledby="icH"><div class="in">

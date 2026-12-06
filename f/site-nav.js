@@ -155,7 +155,9 @@
     if (on) { buy(b); const col = b.closest('.kl-cols') || b.parentElement, rtl = getComputedStyle(b).direction === 'rtl', br = b.getBoundingClientRect(), cr = col.getBoundingClientRect();
       b.style.setProperty('--kl-out', Math.max(0, rtl ? br.left - cr.left : cr.right - br.right) + 'px');
       const p = b.querySelector('.kl-buy-p'), src = document.querySelector('.kl-side .hero-price'); if (p && src && p.innerHTML !== src.innerHTML) p.innerHTML = src.innerHTML; }
-    b.classList.toggle('stuck', on); }); };
+    b.classList.toggle('stuck', on);
+    // the bar carries the price and the button, so the side price card steps aside while it shows (Ahmed, 2026-12-06)
+    document.body.classList.toggle('kl-bar-on', on && !!b.querySelector('.kl-buy') && innerWidth >= 1024); }); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
   addEventListener('resize', check); addEventListener('load', check);
 })();

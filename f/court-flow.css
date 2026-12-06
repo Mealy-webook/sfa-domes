@@ -93,8 +93,8 @@ html[dir=rtl] .cf-ph-t{text-align:right}
 .cf-row{display:flex;align-items:center;gap:var(--space-16)}
 .cf-time{flex:1;min-width:0;font:var(--ts-body-s);letter-spacing:.13px;color:var(--color-content-secondary)}
 .cf-p{font:var(--ts-body-default-bold);letter-spacing:.1875px;color:var(--color-content-primary);white-space:nowrap}
-.cf-rm{display:grid;place-items:center;width:16px;height:16px;margin:0;padding:0;border:0;background:none;cursor:pointer}
-.cf-rm img{width:10.8284px;height:10.8284px}
+.cf-rm{display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:0;background:none;cursor:pointer}
+.cf-rm img{width:16px;height:16px}   /* delete icon (2026-12-06) */
 .cf-rm:hover{opacity:.6}
 .cf-empty{margin:0;font:var(--ts-body-s);color:var(--color-content-secondary)}
 .cf-line-of{display:flex;justify-content:space-between;gap:var(--space-16);padding:0 var(--space-16) var(--space-16);font:var(--ts-body-s-bold);color:var(--orange-800)}
@@ -458,3 +458,9 @@ html.cf #calGrid .day.picked{box-shadow:inset 0 0 0 2px var(--color-border-accen
 html.cf-ck .ck-who-body:has(#guest.on) .who-opt:has(input[value=other]:checked){border-bottom-width:0!important;border-radius:var(--radius-8) var(--radius-8) 0 0;padding-bottom:var(--space-8)}
 html.cf-ck .ck-who #guest .panel.form{margin-top:0;padding:var(--space-8) var(--space-16) var(--space-16);background:var(--color-bg-accent-subtle);border:2px solid var(--color-border-accent);border-top:0;border-radius:0 0 var(--radius-8) var(--radius-8)}
 html.cf-ck .ck-who #guest:not(.on) .panel.form{border-color:transparent}
+/* times follow the width of their own panel, not the screen (2026-12-06, Ahmed: "fix in responsive"): 3 per row while
+   there is room for the 17px label, 2 per row at 15px below 560px, 13px below 380px (phones). The label never spills. */
+html.cf #calGrid .cal-times{container-type:inline-size}
+@container (max-width:560px){html.cf #calGrid .slot{width:calc((100% - var(--space-8)) / 2);font:var(--ts-body-default-bold);padding:0 var(--space-8)}}
+@container (max-width:380px){html.cf #calGrid .slot{font:var(--ts-body-s-bold);padding:0 var(--space-4)}}
+@container (max-width:320px){html.cf #calGrid .slot{white-space:normal;height:auto;min-height:52px;padding:var(--space-8) var(--space-4);line-height:18px;text-align:center}}

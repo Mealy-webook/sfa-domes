@@ -869,7 +869,7 @@ button.who-opt:disabled small{color:var(--danger)}
       $('cSpecs').textContent = `${t('Ages {a}', { a: `⁦${p.ages}⁩` })} · ${tx(p.level)}`;
       $('cWhen').hidden = false; $('cWhen').innerHTML = `${P.date(toDate(order.start), 'full')} · ${range(order.time)}`;
       // one line per participant with their price and a remove (×, unticks them; the last one stays), then the add-ons
-      const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';   // delete icon (Ahmed, 2026-12-06)
       const rm = (kind, key, what) => `<button class="rm-slot" type="button" data-rm="${kind}" data-key="${esc(key)}" aria-label="${t('Remove {slot}', { slot: what })}" title="${t('Remove')}">${X}</button>`;
       const each = planPrice ? money(planPrice) : t('Free of charge'), ppl = picked();
       const people = ppl.length
@@ -877,12 +877,12 @@ button.who-opt:disabled small{color:var(--danger)}
         : `<li><span class="ln-mut">${t('No participant chosen yet')}</span><span class="slot-p">${each}</span></li>`;
       const save = planFull > planPrice ? `<li class="pk-save"><span>${renewing ? t('Renewal discount: you save {amount}', { amount: money((planFull - planPrice) * heads()) }) : t('You save {amount} against paying monthly', { amount: money((planFull - planPrice) * heads()) })}</span></li>` : '';
       const k = kitsOn().length;
-      $('days').innerHTML = `<li><b>${plan} · ${t('{n} sessions', { n })}</b><ul>${people}${save}</ul></li>`
-        + (k ? `<li><b>${t('Add-ons')}</b><ul><li><span>× ${k} ${esc(tx(K.name))}</span><span class="slot-p">${money(K.price * k)}</span>${rm('kit', 'kit', `${k} × ${tx(K.name)}`)}</li></ul></li>` : '');
+      $('days').innerHTML = `<li><b>${plan} · ${t('{n} sessions', { n })}</b><ul>${people}${renewing ? save : ''}</ul></li>`   // a plan saving shows as the hint under Plan saving in the breakdown
+        + (k ? `<li><b>${t('Add-ons')}</b><ul><li><span>${k} × ${esc(tx(K.name))}</span><span class="slot-p">${money(K.price * k)}</span>${rm('kit', 'kit', `${k} × ${tx(K.name)}`)}</li></ul></li>` : '');
       const o = offerP();
       $('ckOffers').innerHTML = planPrice && window.SFA_OFFER_UI ? window.SFA_OFFER_UI.nudge('program', { sport: p.sport, program: order.program }, picked().length, planPrice) : '';
       $('ckBreak').innerHTML = planPrice && window.SFA_OFFER_UI ? (() => { const U = window.SFA_OFFER_UI, h = heads(), kits = kitsOn().length * K.price, save = Math.round((planFull - planPrice) * h * 100) / 100;
-        return U.breakdown({ subtotal: planFull * h + kits, discounts: [save > 0 ? [t(renewing ? 'Renewal discount' : 'Plan saving'), save] : null, o ? U.offerRow({ id: o.o.id, save: o.save }) : null], total: total() }); })() : '';   // price breakdown (Ahmed, 2026-12-02)
+        return U.breakdown({ subtotal: planFull * h + kits, discounts: [save > 0 ? [t(renewing ? 'Renewal discount' : 'Plan saving'), save, renewing ? '' : t('Against paying monthly')] : null, o ? U.offerRow({ id: o.o.id, save: o.save }) : null], total: total() }); })() : '';   // price breakdown (Ahmed, 2026-12-02)
       $('total').innerHTML = total() ? (o ? `<s class="of-was">${money(total() + o.save)}</s> ` : '') + money(total()) : t('Free of charge');
       const sar = P.currency === 'SAR'; $('charge').hidden = sar || !total();
       if (!sar && total()) $('charge').innerHTML = t("You'll be charged {amount} in Saudi riyals.", { amount: `<span class="sfa-money"><span class="sfa-sar" role="img" aria-label="SAR"></span>${total().toLocaleString('en-US')}</span>` });
@@ -1110,11 +1110,11 @@ button.who-opt:disabled small{color:var(--danger)}
     $('cName').textContent = LT ? t('Courts 1 and 3') : t(name);
     $('cSpecs').textContent = LT ? t('1.5-hour session') : [kind, surface, format, size].filter(Boolean).map(x => t(x)).join(' · ');
     // each time shows its own price and a remove (×); the last one left can't be removed, so checkout always has something to pay for
-    const x = '<img src="f/flow/close-sm.svg" width="10.8284" height="10.8284" alt="">';
+    const x = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';   // delete icon (Ahmed, 2026-12-06)
     if (LT){ const d = order.days[0];
       $('days').innerHTML = `<li><b>${fmtDay(d.date)}</b><ul><li><span>${fmtSlot(d.starts[0])}</span></li></ul></li>
-        <li><b>${t('Tickets')}</b><ul><li><span>× ${order.tickets} ${t(order.tickets === 1 ? 'Ticket' : 'Tickets')}</span><span class="slot-p">${money(order.tickets * LDY.ticket)}</span></li></ul></li>`
-        + (order.kit ? `<li><b>${t('Add-ons')}</b><ul><li><span>× ${order.kit} ${esc(KIT.name[P.lang] || KIT.name.en)}</span><span class="slot-p">${money(order.kit * KIT.price)}</span><button class="rm-slot" type="button" data-lkrm="1" aria-label="${t('Remove {slot}', { slot: KIT.name[P.lang] || KIT.name.en })}" title="${t('Remove')}">${x}</button></li></ul></li>` : '');
+        <li><b>${t('Tickets')}</b><ul><li><span>${order.tickets} × ${t(order.tickets === 1 ? 'Ticket' : 'Tickets')}</span><span class="slot-p">${money(order.tickets * LDY.ticket)}</span></li></ul></li>`
+        + (order.kit ? `<li><b>${t('Add-ons')}</b><ul><li><span>${order.kit} × ${esc(KIT.name[P.lang] || KIT.name.en)}</span><span class="slot-p">${money(order.kit * KIT.price)}</span><button class="rm-slot" type="button" data-lkrm="1" aria-label="${t('Remove {slot}', { slot: KIT.name[P.lang] || KIT.name.en })}" title="${t('Remove')}">${x}</button></li></ul></li>` : '');
     } else
     $('days').innerHTML = order.days.map(d => `<li><b>${fmtDay(d.date)}</b><ul>${d.starts.map(s => `<li><span>${fmtSlot(s)}</span><span class="slot-p">${money(slotPrice)}</span>${count > 1 ? `<button class="rm-slot" type="button" data-date="${d.date}" data-s="${s}" aria-label="${t('Remove {slot}', { slot: `${fmtDay(d.date)} ${fmtSlot(s)}` })}" title="${t('Remove')}">${x}</button>` : ''}</li>`).join('')}</ul></li>`).join('');
     $('ckOffers').innerHTML = '';

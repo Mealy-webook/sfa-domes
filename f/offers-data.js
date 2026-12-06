@@ -129,7 +129,7 @@
         const ds = (o.discounts || []).filter(d => d && d[1] > 0), total = Math.max(0, o.total || 0);
         const rows = [];
         if (ds.length && o.subtotal > 0) rows.push(['', tt('Subtotal'), money(o.subtotal)]);
-        ds.forEach(([k, v]) => rows.push(['pb-off', k, '− ' + money(v)]));
+        ds.forEach(([k, v, hint]) => rows.push(['pb-off', hint ? `${k}<small class="pb-hint">${hint}</small>` : k, '− ' + money(v)]));   // [label, amount, hint?]
         if (total > 0) rows.push(['pb-vat', tt('VAT (15%) included'), money(vat(total))]);
         return rows.length ? `<dl class="pb">${rows.map(([c, k, v]) => `<div class="pb-r${c ? ' ' + c : ''}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : '';
       },

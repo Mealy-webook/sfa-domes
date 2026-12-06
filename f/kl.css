@@ -205,10 +205,13 @@ html body .kl-head h1{font:var(--ts-display-s)!important;text-transform:var(--ty
 /* stuck tab bar = a full-width white bar with the price and the main CTA on the right (desktop; f/site-nav.js builds
    .kl-buy from the side card and sets --kl-out = how far the page column runs past the tabs) */
 .kl-tabs.stuck{box-shadow:0 0 0 100vmax var(--color-bg-primary),0 1px 0 100vmax var(--color-border-primary);clip-path:inset(0 -100vmax -1px -100vmax)}
-.kl-buy{display:none}
+.kl-tabs .kl-buy{display:none;overflow:visible}   /* .kl-tabs div (the tab row) would otherwise show it before the bar sticks */
 @media (min-width:1024px){
   .kl-tabs.stuck .kl-buy{position:absolute;top:0;bottom:0;inset-inline-end:calc(-1 * var(--kl-out,0px));display:flex;align-items:center;gap:var(--space-16)}
   .kl-buy-p{font:var(--ts-body-default);color:var(--color-content-secondary);white-space:nowrap}
   .kl-buy-p b{font:var(--ts-body-l-bold);color:var(--color-content-primary)}
   .kl-buy .cta{height:40px;min-height:0;padding:0 var(--space-16);font:var(--ts-body-default-bold)}
 }
+
+/* while the stuck bar shows the price and button, the side price card is hidden (offers stay) */
+body.kl-bar-on .kl-side .kl-card{display:none}

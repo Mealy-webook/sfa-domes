@@ -96,6 +96,7 @@ Object.assign(window.SFA_AR, {
   "Errors": "الأخطاء",
   "Warning background": "خلفية التحذير",
   "Warning text": "نص التحذير",
+  "One family for English and one for Arabic, in the same type scale. Display (Black, capitals in English) is only for the home page header; page and section titles use the Title styles, and labels and body text are in sentence case.": "عائلة خطوط للإنجليزية وأخرى للعربية، بمقاييس النص نفسها. خط العرض (Display) لترويسة الصفحة الرئيسية فقط؛ وعناوين الصفحات والأقسام تستخدم أنماط العناوين، والتسميات ونص المحتوى بحالة الجملة.",
   "One family for English and one for Arabic, in the same type scale. Headlines are Black and in capitals in English; labels and body text are in sentence case.": "عائلة خطوط للإنجليزية وأخرى للعربية، بسلّم الأحجام نفسه. العناوين بالوزن الأسود وبالأحرف الكبيرة في الإنجليزية، والتسميات والنصوص بحالة الجملة العادية.",
   "English: headlines, labels and body text.": "للإنجليزية: العناوين والتسميات والنصوص.",
   "Regular": "عادي",

@@ -86,6 +86,7 @@
 .pb-r dd{white-space:nowrap;color:var(--color-content-primary)}
 .pb-off dt,.pb-off dd{font:var(--ts-body-s-bold);color:var(--orange-800)}
 .pb-vat dt,.pb-vat dd{font:var(--ts-caption-1);color:var(--color-content-tertiary)}
+.pb-hint{display:block;margin-top:var(--space-2);font:var(--ts-caption-1);color:var(--color-content-tertiary)}   /* e.g. Plan saving · Against paying monthly */
 #ckOffers .pb{margin:0 0 var(--space-12)}
 
 /* ---- the offers box: contained, opens and closes (Ahmed, 2026-12-02) ---- */

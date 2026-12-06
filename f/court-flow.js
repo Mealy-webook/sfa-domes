@@ -65,7 +65,7 @@
     const box = $('cfSum'); if (!box) return;
     const sp = D.sport, keys = [...D.picks.keys()].sort(), n = [...D.picks.values()].reduce((a, s) => a + s.size, 0), full = n * D.SLOT_PRICE;
     const OF = window.SFA_OFFER_UI, B = OF && n ? OF.best('court', { sport: D.key, court: D.court }, n, full) : null, total = B ? Math.round((full - B.save) * 100) / 100 : full;
-    const X = icon('f/flow/close-sm.svg', 10.8284, 10.8284);
+    const X = icon('f/flow/trash.svg', 16, 16);   // delete icon (Ahmed, 2026-12-06)
     box.innerHTML = `<div class="cf-photo"><img src="${window.SFA_COURT_IMG(D.key, sp.courts[D.court])}" alt=""><span class="cf-scrim" aria-hidden="true"></span>
         <div class="cf-ph-t"><small>${t(sp.name)} · ${t('SFA Domes Dammam')}</small><b>${esc(t(D.name))}</b></div></div>
       <div class="cf-lines"><p class="cf-sum-h">${t('Booking summary')}</p>${keys.length ? keys.map(k => `<div class="cf-day"><p class="cf-date">${dayFmt(D.fromKey(k))}</p>${[...D.picks.get(k)].sort((a, b) => a - b).map(s => `<div class="cf-row"><span class="cf-time">${D.fmtSlot(s)}</span><span class="cf-p">${P.money(D.SLOT_PRICE)}</span><button type="button" class="cf-rm" data-k="${k}" data-s="${s}" aria-label="${t('Remove {slot}', { slot: D.fmtSlot(s) })}">${X}</button></div>`).join('')}</div>`).join('')
