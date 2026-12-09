@@ -40,12 +40,12 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
 /* ---- the bar: three parts and Search (Airbnb's where / when / who) */
 .sb-wrap{position:relative;max-width:1040px}
 .sb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:center;min-height:72px;padding:var(--space-8);border:1px solid var(--color-border-primary);border-radius:var(--radius-8);background:var(--color-bg-primary);box-shadow:0 10px 30px -22px rgba(9,9,11,.45);transition:background-color .2s}
-.sb.on{background:var(--color-bg-secondary)}
+.sb.on{background:var(--color-bg-primary)}  /* stays white while a picker is open (2026-12-09) */
 .sb-seg{position:relative;display:grid;align-content:center;gap:var(--space-2);min-width:0;height:56px;padding:0 var(--space-20);border:0;border-radius:var(--radius-8);background:none;text-align:start;cursor:pointer;transition:background-color .2s,box-shadow .2s}
 .sb-seg + .sb-seg::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:1px;background:var(--color-border-primary)}
 .sb-seg:hover{background:var(--color-bg-secondary)}
-.sb.on .sb-seg:hover{background:var(--color-bg-tertiary)}
-.sb-seg[aria-expanded=true]{background:var(--color-bg-primary);box-shadow:0 6px 20px -10px rgba(9,9,11,.35)}
+.sb.on .sb-seg:hover{background:var(--color-bg-secondary)}
+.sb-seg[aria-expanded=true],.sb.on .sb-seg[aria-expanded=true]:hover{background:var(--color-bg-secondary);box-shadow:none}
 .sb-seg[aria-expanded=true]::before,.sb-seg[aria-expanded=true] + .sb-seg::before,.sb-seg:hover::before,.sb-seg:hover + .sb-seg::before{opacity:0}
 .sb-seg small{font:var(--ts-caption-1-bold);color:var(--color-content-primary);text-transform:var(--type-case-label)}
 .sb-seg b{overflow:hidden;font:var(--ts-body-default);color:var(--color-content-secondary);white-space:nowrap;text-overflow:ellipsis}
@@ -130,15 +130,17 @@ html.locked,html.locked body{overflow:hidden}
 .list{max-width:var(--max);margin:0 auto;padding:var(--space-32) var(--g) clamp(var(--space-56),9vh,var(--space-96))}
 .list > .cs-box{margin-top:0}
 
-.tabs{display:flex;gap:var(--space-4);margin:0 0 var(--space-32);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--color-border-primary)}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:48px;margin-bottom:-1px;padding:0 var(--space-16);border:0;border-bottom:2px solid transparent;background:none;font:var(--ts-body-default-bold);color:var(--color-content-secondary);cursor:pointer;transition:color .2s,border-color .2s}
-.tab:hover{color:var(--color-content-primary)}
-.tab small{min-width:24px;padding:var(--space-2) var(--space-8);background:var(--color-bg-secondary);font:var(--ts-caption-1-bold);color:var(--color-content-secondary);text-align:center}
-.tab[aria-selected=true]{border-bottom-color:var(--color-brand);color:var(--color-content-primary)}
-.tab[aria-selected=true] small{background:var(--color-brand);color:var(--neutral-0)}
-.tab:disabled{color:var(--color-content-disabled);cursor:default}
-.tab:disabled small{color:var(--color-content-disabled)}
+/* result types: the same filter chips as courts, programs and news (2026-12-09) */
+.chips{display:flex;gap:var(--space-8);overflow-x:auto;scrollbar-width:none;margin:-4px;padding:var(--space-4)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:var(--space-8);height:44px;padding:0 var(--space-16);border:1px solid var(--color-border-secondary);background:var(--color-bg-primary);font:var(--ts-body-default-bold);color:var(--color-content-primary);cursor:pointer;transition:border-color .2s,background-color .2s,color .2s}
+.chip:hover{border-color:var(--color-content-primary)}
+.chip small{font:var(--ts-caption-1-bold);color:var(--color-content-tertiary)}
+.chip[aria-pressed=true]{background:var(--color-content-primary);border-color:var(--color-content-primary);color:var(--neutral-0)}
+.chip[aria-pressed=true] small{color:inherit;opacity:.7}
+.chip:disabled{color:var(--color-content-disabled);cursor:default}
+.chip:disabled:hover{border-color:var(--color-border-secondary)}
+.rt{margin:-4px -4px var(--space-32)}
 
 /* top match: the sport itself, with its shortcuts */
 .top{display:grid;grid-template-columns:160px minmax(0,1fr);margin:0 0 var(--space-40);border:1px solid var(--color-border-primary);background:var(--color-bg-primary);animation:up .5s var(--ease) both}
@@ -183,7 +185,6 @@ html.locked,html.locked body{overflow:hidden}
   .spg{grid-template-columns:repeat(3,minmax(0,1fr))}
   .top{grid-template-columns:minmax(0,1fr)}.top-ph{aspect-ratio:16/7}.top-in{padding:var(--space-20)}
   .top-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.top-acts a{justify-content:center;padding:0 var(--space-8);text-align:center}.top-acts a.lead{grid-column:1/-1}
-  .tab{padding:0 var(--space-12)}
   .none{padding:var(--space-24)}
   .grp-h{flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -320,8 +321,8 @@ html body section.top,html body article.tile{background-color:var(--color-bg-pri
     said.innerHTML = (total === 1 ? t('1 result in {city}', { city: `<b>${esc(cityName(s.city))}</b>` }) : t('{n} results in {city}', { n: total, city: `<b>${esc(cityName(s.city))}</b>` })) + (what ? ` · ${esc(what)}` : '');
     if (tab !== 'all' && !(by[tab] || []).length) tab = 'all';
     if (kinds.length === 1) tab = kinds[0];
-    const tabs = kinds.length > 1 ? `<div class="tabs" role="tablist" aria-label="${t('Result types')}">${[['all', 'All'], ...kinds.map(k => [k, TAB[k]])].map(([k, label]) => { const n = k === 'all' ? total : by[k].length;
-      return `<button type="button" class="tab" role="tab" data-tab="${k}" aria-selected="${tab === k}"${n ? '' : ' disabled'}>${t(label)}<small>${n}</small></button>`; }).join('')}</div>` : '';
+    const tabs = kinds.length > 1 ? `<div class="chips rt" role="group" aria-label="${t('Result types')}">${[['all', 'All'], ...kinds.map(k => [k, TAB[k]])].map(([k, label]) => { const n = k === 'all' ? total : by[k].length;
+      return `<button type="button" class="chip" data-tab="${k}" aria-pressed="${tab === k}"${n ? '' : ' disabled'}>${t(label)}<small>${n}</small></button>`; }).join('')}</div>` : '';
     let top = '';
     if (s.sport && tab === 'all' && kinds.length > 1){ const k = s.sport, sp = S[k], nc = sp.courts.length, np = Object.values(PR).filter(p => p.sport === k).length, ng = INDEX.filter(e => e.type === 'game' && e.k === k).length;
       top = `<section class="top" aria-label="${t('Top match')}"><div class="top-ph"><img src="f/courts/${k}.jpg" alt=""></div><div class="top-in"><p class="top-k">${t('Top match')}</p>
@@ -366,7 +367,7 @@ html body section.top,html body article.tile{background-color:var(--color-bg-pri
     if (b.dataset.clear === 'type'){ draft.types = []; return paintBar(); }
     if (b.dataset.clear === 'all'){ draft = { types: [], city: C.id, sport: '' }; seg = 'type'; return paintBar(); }
     if (b.dataset.widen){ if (b.dataset.widen === 'sport') draft.sport = ''; else draft.types = []; return go(); }
-    if (b.dataset.tab){ tab = b.dataset.tab; sync(); paintResults(); if (b.classList.contains('more')) document.querySelector('.tabs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    if (b.dataset.tab){ tab = b.dataset.tab; sync(); paintResults(); if (b.classList.contains('more')) document.querySelector('.rt')?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
   });
   // clicking away or Esc closes the open part (desktop); Esc closes the sheet (phone)
   document.addEventListener('pointerdown', e => { if (seg && innerWidth > 767 && !document.getElementById('sbWrap').contains(e.target)) openSeg(''); });
