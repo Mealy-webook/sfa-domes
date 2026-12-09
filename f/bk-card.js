@@ -10,7 +10,7 @@
 (() => {
   const P = () => window.SFA_PREFS, t = (k, v) => P().t(k, v);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const icon = sp => !sp ? '' : sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => !sp ? '' : sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const SLOT = () => (window.SFA_SCHEDULE || {}).SLOT || 90;
 
   // o: { href, img, imgStyle, tags: [html], icon, eyebrow, title, label (aria), meta, price, unit, note, noteOff, cls, i, attrs }

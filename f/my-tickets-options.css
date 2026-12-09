@@ -831,3 +831,9 @@
   .bv-o-kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .bv-x-acts{grid-template-columns:minmax(0,1fr)}
 }
+
+/* the Upcoming / Past / Cancelled control scrolls sideways when it is wider than a phone, instead of widening the page (Figma review, 2026-12-09) */
+.mt-bar--stack .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.mt-bar--stack .seg::-webkit-scrollbar{display:none}
+.mt-bar--stack .seg > *{flex:none}
+@media (max-width:1023px){.mt-bar--stack .mt-kt{width:calc(100% + 2 * var(--g));max-width:none;min-width:0}}   /* sized to the column plus its edge-to-edge margins, so the chips scroll inside it rather than widening the page */

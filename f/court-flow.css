@@ -464,3 +464,6 @@ html.cf #calGrid .cal-times{container-type:inline-size}
 @container (max-width:560px){html.cf #calGrid .slot{width:calc((100% - var(--space-8)) / 2);font:var(--ts-body-default-bold);padding:0 var(--space-8)}}
 @container (max-width:380px){html.cf #calGrid .slot{font:var(--ts-body-s-bold);padding:0 var(--space-4)}}
 @container (max-width:320px){html.cf #calGrid .slot{white-space:normal;height:auto;min-height:52px;padding:var(--space-8) var(--space-4);line-height:18px;text-align:center}}
+
+/* a time never splits inside itself ("10:30 / AM"); a slot breaks only at the dash (Figma review, 2026-12-09) */
+.slot bdi{white-space:nowrap}

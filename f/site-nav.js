@@ -96,10 +96,9 @@
     const btn = form.querySelector('.card-nav__search-btn'), input = form.querySelector('input');
     const set = on => { form.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); input.tabIndex = on ? 0 : -1; if (on) setTimeout(() => input.focus(), 60); };
     btn.addEventListener('click', () => {
-      // on the search page the header icon just goes to the page's own field
-      const own = document.getElementById('sq'); if (own){ own.focus(); own.select(); return; }
-      if (form.classList.contains('open') && input.value.trim()) return form.requestSubmit ? form.requestSubmit() : form.submit();   // open with a query: search
-      set(!form.classList.contains('open'));
+      // the search is its own page now (2026-12-09, Airbnb-style Type · City · Sport): the icon goes there; on that page it opens the first part
+      if (window.SFA_SEARCH_OPEN) return window.SFA_SEARCH_OPEN();
+      location.href = 'search.html';
     });
     form.addEventListener('submit', e => { if (!input.value.trim()) e.preventDefault(); });   // Enter goes to search.html?q=… (an empty field does nothing)
     input.addEventListener('keydown', e => { if (e.key === 'Escape'){ input.value = ''; set(false); btn.focus(); } });

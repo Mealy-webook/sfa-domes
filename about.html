@@ -120,7 +120,10 @@ h1{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}
 .btn:hover{border-color:var(--color-content-primary)}
 .btn.pri{border-color:var(--color-brand);background:var(--color-brand);color:var(--neutral-0)}
 .btn.pri:hover{filter:brightness(.92)}
-.hrs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0}
+.hrs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;margin:0}
+.hrs dd{padding-inline-start:var(--space-16)!important;white-space:nowrap}   /* room so "Wednesday · Today" never runs into the time, with unbroken row lines (Figma review, 2026-12-09) */
+.hrs-t{white-space:nowrap}
+.vis dl.hrs{gap:0}   /* the row lines run unbroken; the dd padding gives the room */
 .hrs dt,.hrs dd{margin:0;padding:var(--space-12) 0;border-bottom:1px solid var(--color-border-primary);font:var(--ts-body-default)}
 .hrs dd{text-align:end;font-weight:600}
 .hrs .today{color:var(--color-content-accent);font-weight:600}
@@ -187,7 +190,7 @@ html body div.vis{background-color:var(--color-bg-primary)!important;border:0!im
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const PHONE = '+966 55 512 9139', DIRECTIONS = 'https://www.google.com/maps/dir/?api=1&destination=26.4047835,50.0250094';
   const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const courts = n => n === 1 ? t('1 court') : t('{n} courts', { n });
   const KEYS = window.SFA_TOP_SPORTS(Object.keys(S));
   const total = KEYS.reduce((a, k) => a + S[k].courts.length, 0);
@@ -195,7 +198,7 @@ html body div.vis{background-color:var(--color-bg-primary)!important;border:0!im
   // opening hours per weekday (f/courts-data.js SFA_SCHEDULE); a close past midnight reads as the next morning
   function hours(){
     const H = window.SFA_SCHEDULE.HOURS, today = new Date().getDay();
-    return [0, 1, 2, 3, 4, 5, 6].map(d => `<dt${d === today ? ' class="today"' : ''}>${new Date(2026, 0, 4 + d).toLocaleDateString(P.locale, { weekday: 'long' })}${d === today ? ` · ${t('Today')}` : ''}</dt>
+    return [0, 1, 2, 3, 4, 5, 6].map(d => `<dt${d === today ? ' class="today"' : ''}>${new Date(2026, 0, 4 + d).toLocaleDateString(P.locale, { weekday: 'long' })}${d === today ? ` <span class="hrs-t">· ${t('Today')}</span>` : ''}</dt>
       <dd${d === today ? ' class="today"' : ''}><bdi>${P.time(H[d][0])} – ${P.time(H[d][1])}</bdi></dd>`).join('');
   }
   function paint(){

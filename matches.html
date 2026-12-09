@@ -186,7 +186,7 @@ html body li.gm{background-color:var(--color-bg-primary)!important;border:0!impo
   const TOPS = window.SFA_TOP_SPORTS(Object.keys(GS)), qs = q.get('sport'), qTop = qs && (window.SFA_SPORT_GROUP(qs) || qs);
   const f = { sport: TOPS.includes(qTop) ? qTop : '', day: DAYS.includes(q.get('day')) ? q.get('day') : '' };
   let online = {};
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const fits = g => !f.sport || window.SFA_SPORT_MEMBERS(f.sport).includes(g.sport);

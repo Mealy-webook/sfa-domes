@@ -60,7 +60,7 @@
 }
 /* a listing page in a city that hasn't opened yet */
 .cs{padding:calc(90px + clamp(var(--space-32),7vh,72px)) clamp(var(--space-16),6.67vw,var(--space-96)) clamp(var(--space-56),9vh,var(--space-96))}
-.cs-in{max-width:1440px;margin:0 auto;display:grid;gap:var(--space-16)}
+.cs-in{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-16)}
 .cs-eb{display:flex;align-items:center;gap:var(--space-8);margin:0;font:var(--ts-body-l-bold)}
 .cs-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--color-brand);color:var(--neutral-0)}
 .cs-h{margin:0;font:var(--ts-display-l);text-transform:var(--type-case-display)}

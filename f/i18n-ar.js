@@ -599,6 +599,11 @@ window.SFA_AR = {
   "You're in": 'أنت مشارك', '1 spot left': 'مكان واحد متبقٍ', '{n} spots left': '{n} أماكن متبقية', '{a} of {b} players': '{a} من {b} لاعبين', 'per player': 'لكل لاعب',
   'Joined': 'منضم', 'Join game': 'انضم للمباراة', 'Join a game we run: turn up, play with others at your level, and pay for your own spot only. No team needed.': 'انضم إلى مباراة ننظمها: احضر والعب مع آخرين في مستواك، وادفع ثمن مكانك فقط. لا تحتاج إلى فريق.',
   'One spot per person': 'مكان واحد لكل شخص', 'Bibs and balls provided': 'الصدريات والكرات متوفرة', 'Sample games · the real schedule is coming': 'مباريات تجريبية · الجدول الفعلي قريبًا',
+  // Airbnb-style search (2026-12-09)
+  'Any type': 'كل الأنواع', 'Any sport': 'كل الرياضات', 'What do you want to book?': 'ماذا تريد أن تحجز؟', 'Which dome?': 'أي قبة؟', 'Which sport?': 'أي رياضة؟',
+  'Clear all': 'مسح الكل', '1 result': 'نتيجة واحدة', '{n} results': '{n} نتيجة', 'No results in {city}': 'لا نتائج في {city}',
+  'Nothing matches these picks': 'لا شيء يطابق اختياراتك', '{what} has nothing on in {city} right now. Try another sport or type.': 'لا يوجد {what} في {city} حالياً. جرّب رياضة أو نوعاً آخر.',
+  '1 result in {city}': 'نتيجة واحدة في {city}', '{n} results in {city}': '{n} نتيجة في {city}',
   'Popular searches': 'عمليات بحث شائعة', 'Browse': 'تصفّح', 'Top match': 'أفضل نتيجة', 'Result types': 'أنواع النتائج', 'Clear search': 'مسح البحث',
   'Search sports, courts, programs and games': 'ابحث عن الرياضات والملاعب والبرامج والمباريات', 'Try “padel”, “kids football” or “games today”': 'جرّب «بادل» أو «كرة القدم للأطفال» أو «مباريات اليوم»',
   '1 result for {q}': 'نتيجة واحدة لـ {q}', '{n} results for {q}': '{n} نتيجة لـ {q}', 'No results for {q}': 'لا نتائج لـ {q}', 'See all {n}': 'عرض الكل ({n})',

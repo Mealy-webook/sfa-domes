@@ -140,7 +140,7 @@ html body a.kl-mc{background-color:var(--color-bg-primary)!important;border:0!im
   let me = null;   // the signed-in account: "who" can be me or one of the children
   // sport chips follow the system's list: volleyball programs sit under Other sports (f/courts-data.js, 2026-11-19)
   const ids = Object.keys(PR), sports = window.SFA_TOP_SPORTS([...new Set(ids.map(id => PR[id].sport))]), inSport = (p, k) => window.SFA_SPORT_MEMBERS(k).includes(p.sport);
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const toDate = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };

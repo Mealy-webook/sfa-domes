@@ -33,6 +33,8 @@
     return null;
   }
   function t(s, params){
+    // "{n} sessions" with n = 1 reads "1 session" (Figma review, 2026-12-09: "1 sessions"); Arabic keeps its own wording
+    if (params && +params.n === 1 && /\{n\} sessions\b/.test(s)) { const one = s.replace(/\{n\} sessions\b/, '{n} session'); if (lang !== 'ar' || lookup(one) != null) s = one; }
     let out = lang === 'ar' ? (lookup(s) ?? s) : s;
     if (params) out = out.replace(/\{(\w+)\}/g, (m, k) => params[k] ?? m);
     return out;

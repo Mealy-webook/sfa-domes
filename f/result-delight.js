@@ -97,7 +97,7 @@
       const name = prog ? T.people(b).map(x => x.name.split(' ')[0]) : bf.type === 'me' ? null : [String(bf.name).split(' ')[0]];
       const me = await window.SFA_AUTH?.me(), first = me ? String(me.name).split(' ')[0] : '';
       $('title').textContent = name && name.length ? (name.length === 1 ? t('{name} is all set', { name: name[0] }) : t('{names} are all set', { names: name.join(P.lang === 'ar' ? ' و' : ' & ') })) : (first ? t("You're all set, {name}", { name: first }) : t("You're all set"));
-      const sp = D.sp, ic = sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+      const sp = D.sp, ic = sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
       head.insertAdjacentHTML('afterend', `<div class="rx-chips"><span>${ic}${esc(t(sp.name))}</span><span>${P.date(T.toDate(s0.date), 'full')}</span><span><bdi>${P.time(s0.start)}</bdi></span><span>${esc(D.title)}</span>${list.length > 1 ? `<span>${t('{n} sessions', { n: list.length })}</span>` : ''}</div>`);
       const BRING = { football: ['Turf shoes', 'Shin pads', 'Water bottle', 'Towel'], futsal: ['Indoor court shoes', 'Water bottle', 'Towel'], rugby: ['Turf shoes', 'Mouth guard', 'Water bottle'],
         badminton: ['Your racket', 'Indoor court shoes', 'Water bottle'], tennis: ['Your racket', 'Indoor court shoes', 'Water bottle'], 'table-tennis': ['Your bat', 'Indoor shoes', 'Water bottle'] };

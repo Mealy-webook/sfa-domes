@@ -223,7 +223,7 @@ html body .head{border-bottom:0!important;padding-bottom:0!important}
         return `<button type="button" class="lcal-day${k === dk(today) ? ' today' : ''}${k === st.day ? ' active' : ''}" data-day="${k}" aria-pressed="${k === st.day}"${open ? '' : ' disabled'} aria-label="${P.date(date, 'long')}">${date.getDate()}</button>`; }).join('')}</div>
       <div class="lcal-key" aria-hidden="true"><span><i class="k-act"></i>${t('Your day')}</span><span><i class="k-off"></i>${t('No ladies hours or full')}</span></div></div>`;
   }
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const range = (a, b) => `<bdi>${P.time(a)}</bdi> – <bdi>${P.time(b)}</bdi>`;
   const now = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
   // a day's sessions for the sport (times already started today aren't shown) and the tickets left in each
@@ -299,7 +299,7 @@ html body .head{border-bottom:0!important;padding-bottom:0!important}
     b.querySelector('#go').innerHTML = `${t('Continue')}${ARROW}`;
   }
   // ---- the listing: All + one chip per ladies sport; a card per sport (Courts 1 and 3, the ticket price)
-  const lIcon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const lIcon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   let lKey = 'all';
   const detailUrl = k => `court-details.html?sport=${encodeURIComponent(k)}&court=${L.courts[0]}&ladies=1`;
   function lCards(){ const ks = lKey === 'all' ? SPORTS : [lKey];

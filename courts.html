@@ -127,7 +127,7 @@ html body article.tile{background-color:var(--color-bg-primary)!important;border
   const domesHS = () => window.SFA_HSCROLL(root.querySelector('#domes'), { prev: t('Previous'), next: t('Next') });
   if (C && !C.open()){ const soon = () => { root.innerHTML = C.soonPage(t('Sports courts'), `<div class="domes-in">${domes()}</div>`); domesHS(); document.title = `${t('Sports courts')} · SFA Domes`; }; soon(); addEventListener('sfa:prefs', soon); return; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   // the same photo on several courts gets a different framing on each (zoomed into another part), so cards don't look identical
   const CROPS = [['50% 50%', 1], ['12% 72%', 1.45], ['88% 62%', 1.45], ['50% 92%', 1.6], ['22% 30%', 1.5], ['78% 80%', 1.5]];
   const crop = i => `transform-origin:${CROPS[i % CROPS.length][0]};scale:${CROPS[i % CROPS.length][1]}`;

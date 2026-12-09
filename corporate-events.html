@@ -290,7 +290,7 @@ html body ul.ev > li,html body article.sp,html body ul.ad > li,html body form.ca
   const ARROW = '<span class="msi fl" aria-hidden="true">arrow_forward</span>';
   const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   const msi = n => `<span class="msi" aria-hidden="true">${n}</span>`;
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const courts = n => n === 1 ? t('1 court') : t('{n} courts', { n });
   const KEYS = window.SFA_TOP_SPORTS(Object.keys(S));
   const total = KEYS.reduce((a, k) => a + S[k].courts.length, 0);

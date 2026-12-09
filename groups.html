@@ -170,7 +170,7 @@ html body article.gc{background-color:var(--color-bg-primary)!important;border:0
   const info = k => window.SFA_GROUP_SPORTS[k] || window.SFA_SPORTS[k];
   const SPORTS = [...new Set(G.map(g => g.sport))];
   const f = { sport: SPORTS.includes(q.get('sport')) ? q.get('sport') : '', who: WHO.some(w => w.key === q.get('who')) ? q.get('who') : '' };
-  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${sp.img})"></span>` : `<span class="msi">${sp.icon}</span>`;
+  const icon = sp => sp.img ? `<span class="mi" style="--m:url(${new URL(sp.img, location.href).href})"></span>` : `<span class="msi">${sp.icon}</span>`;
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   const OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
